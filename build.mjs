@@ -59,3 +59,5 @@ const html =
   js.replace(/<\/script/gi, "<\\/script") +
   `</script><script type="text/plain" id="third-party-notices">${notices}</script></body></html>`;
 fs.writeFileSync("Utility Vision.html", html);
+fs.mkdirSync("public", { recursive: true });
+fs.writeFileSync("public/index.html", html);
