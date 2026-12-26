@@ -21,7 +21,6 @@ import {
   LayoutGrid,
   Maximize,
   Minimize,
-  NotebookText,
   X,
   Play,
   Pause,
@@ -53,7 +52,6 @@ const {
   companies,
   chapters,
   titles,
-  notes,
   models,
   tracks,
   layers,
@@ -235,6 +233,23 @@ function Flow({
 
 function Hero() {
   const reduced = useReducedMotion();
+  const rowSweeps = [
+    { d: "M528 372 L985 900", c: "#8cc4ff", dur: "10.8s", delay: "-1.2s", dash: "11 89", w: 1.25 },
+    { d: "M595 326 L1195 900", c: "#b8d7ff", dur: "12.6s", delay: "-5.4s", dash: "15 85", w: 1.2 },
+    { d: "M668 312 L1360 900", c: "#62f0d5", dur: "13.4s", delay: "-3.1s", dash: "10 90", w: 1.15 },
+    { d: "M748 298 L1535 900", c: "#ffd4a3", dur: "9.8s", delay: "-7.2s", dash: "16 84", w: 1.3 },
+    { d: "M830 284 L1600 822", c: "#ff9b66", dur: "11.4s", delay: "-2.0s", dash: "13 87", w: 1.35 },
+    { d: "M924 268 L1600 690", c: "#8cc4ff", dur: "12.9s", delay: "-8.5s", dash: "11 89", w: 1.2 },
+    { d: "M1024 250 L1600 566", c: "#ffe0bd", dur: "8.9s", delay: "-4.3s", dash: "18 82", w: 1.3 },
+    { d: "M1132 232 L1600 456", c: "#ff925e", dur: "10.4s", delay: "-6.6s", dash: "14 86", w: 1.25 },
+    { d: "M1246 214 L1600 360", c: "#62f0d5", dur: "13.2s", delay: "-9.1s", dash: "10 90", w: 1.15 },
+  ];
+  const pings = [
+    { x: 902, y: 558, c: "#7fc0ff", delay: "0s", dur: "5.2s" },
+    { x: 1184, y: 454, c: "#ff9b66", delay: "-1.9s", dur: "4.8s" },
+    { x: 1094, y: 716, c: "#62f0d5", delay: "-3.4s", dur: "5.8s" },
+    { x: 1368, y: 368, c: "#ffd4a3", delay: "-0.8s", dur: "6.2s" },
+  ];
   return (
     <div className="hero">
       <img
@@ -242,11 +257,87 @@ function Hero() {
         src={media["aerial.png"]}
         alt="Solar arrays at sunset"
       />
+      <svg
+        viewBox="0 0 1600 900"
+        preserveAspectRatio="xMidYMid slice"
+        className="heroTelemetry"
+        aria-hidden="true"
+      >
+        <defs>
+          <filter id="heroBlur">
+            <feGaussianBlur stdDeviation="14" />
+          </filter>
+          <filter id="heroLineGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="2.4" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <mask id="heroArrayMask">
+            <path
+              d="M490 342 L1352 196 L1600 206 L1600 900 L868 900 Z"
+              fill="white"
+              filter="url(#heroBlur)"
+            />
+          </mask>
+        </defs>
+        <g mask="url(#heroArrayMask)">
+          {rowSweeps.map((r, i) => (
+            <g key={i}>
+              <path
+                d={r.d}
+                fill="none"
+                stroke={r.c}
+                strokeOpacity=".07"
+                strokeWidth={r.w}
+              />
+              {!reduced && (
+                <path
+                  className="rowSweepPulse"
+                  d={r.d}
+                  pathLength={100}
+                  fill="none"
+                  stroke={r.c}
+                  strokeWidth={r.w + 0.35}
+                  strokeLinecap="round"
+                  strokeDasharray={r.dash}
+                  filter="url(#heroLineGlow)"
+                  style={{
+                    animationDuration: r.dur,
+                    animationDelay: r.delay,
+                  }}
+                />
+              )}
+            </g>
+          ))}
+          {pings.map((p, i) => (
+            <g key={i} transform={`translate(${p.x},${p.y})`}>
+              {!reduced && (
+                <circle
+                  className="telemetryRing"
+                  r="4"
+                  fill="none"
+                  stroke={p.c}
+                  strokeWidth="1.2"
+                  style={{
+                    animationDuration: p.dur,
+                    animationDelay: p.delay,
+                  }}
+                />
+              )}
+              <circle
+                r="2.6"
+                fill={p.c}
+                fillOpacity={reduced ? 0.55 : 0.88}
+                filter="url(#heroLineGlow)"
+              />
+            </g>
+          ))}
+        </g>
+      </svg>
       <div className="shade" />
       <div className="heroText">
-        <div className="eyebrow">
-          <b />
-        </div>
         <h1>
           Utility Vision <br />
           as a <em>SaaS</em> Platform
@@ -256,18 +347,18 @@ function Hero() {
           understand every site with spatial intelligence, and spot maintenance
           needs early.
         </p>
-        <div className="flex gap-8 mt-12">
+        <div className="flex gap-7 mt-9">
           {layers.map((l, i) => {
             const I = layerIcons[i];
             return (
               <motion.div
                 key={l.name}
-                className="flex items-center gap-3 capability"
+                className="flex items-center gap-2.5 capability"
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: reduced ? 0 : 0.3 + i * 0.16 }}
               >
-                <I color={l.color} size={24} />
+                <I color={l.color} size={20} />
                 {l.name}
               </motion.div>
             );
@@ -1576,7 +1667,6 @@ function Roadmap() {
 function App() {
   const [slide, setSlide] = useState(0),
     [overview, setOverview] = useState(false),
-    [speaker, setSpeaker] = useState(false),
     [full, fullscreen] = useState(false),
     [scale, zoom] = useState(1),
     [help, setHelp] = useState(false);
@@ -1599,7 +1689,6 @@ function App() {
     setSlide(i);
     setOverview(false);
     setHelp(false);
-    if (i === 0) setSpeaker(false);
   }
   function next() {
     if (slide < 4) go(slide + 1);
@@ -1630,14 +1719,13 @@ function App() {
       ) {
         if (e.key === "Escape") e.target.blur();
         if (
-          !/^[nfOoN]$/i.test(e.key) &&
+          !/^[fOo]$/i.test(e.key) &&
           !["PageDown", "PageUp"].includes(e.key)
         )
           return;
       }
       const k = e.key.toLowerCase();
       if (k === "escape") {
-        setSpeaker(false);
         setOverview(false);
         setHelp(false);
         return;
@@ -1645,11 +1733,6 @@ function App() {
       if (k === "o") {
         setOverview(!overview);
         setHelp(false);
-        return;
-      }
-      if (k === "n") {
-        setSpeaker(!speaker);
-        setOverview(false);
         return;
       }
       if (k === "f") {
@@ -1731,13 +1814,6 @@ function App() {
               <LayoutGrid />
             </Tool>
             <Tool
-              label="Presenter notes (N)"
-              active={speaker}
-              onClick={() => setSpeaker(!speaker)}
-            >
-              <NotebookText />
-            </Tool>
-            <Tool
               label="Keyboard shortcuts (?)"
               active={help}
               onClick={() => setHelp(!help)}
@@ -1774,26 +1850,6 @@ function App() {
             </Tool>
           </div>
         </footer>
-        {speaker && (
-          <aside className="notes">
-            <div className="flex items-center justify-between">
-              <span className="kicker">
-                Presenter notes · {fmt(slide + 1)} / 05
-              </span>
-              <Tool label="Hide notes" onClick={() => setSpeaker(false)}>
-                <X />
-              </Tool>
-            </div>
-            <h3>{titles[slide]}</h3>
-            <p>{notes[slide] ?? "No presenter notes for this slide yet."}</p>
-            {notes[slide] && (
-              <small>
-                ≈ {Math.round(notes[slide].split(" ").length / 2.15)} seconds ·
-                N to hide
-              </small>
-            )}
-          </aside>
-        )}
         {overview && (
           <div className="overview">
             <div className="flex items-center justify-between">
@@ -1832,7 +1888,6 @@ function App() {
               {[
                 ["←   →", "Previous / next slide"],
                 ["1 – 5", "Jump to a slide"],
-                ["N", "Presenter notes"],
                 ["O", "Slide overview"],
                 ["F", "Fullscreen"],
                 ["Esc", "Dismiss panel"],

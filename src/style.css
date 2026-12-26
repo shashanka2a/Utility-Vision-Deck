@@ -393,7 +393,7 @@ h3 {
 }
 .heroText {
   position: absolute;
-  top: 245px;
+  top: 292px;
   left: 72px;
 }
 .eyebrow {
@@ -412,27 +412,27 @@ h3 {
   color: #ffffff69;
 }
 .heroText h1 {
-  font-size: 96px;
-  letter-spacing: -0.073em;
-  font-weight: 570;
-  line-height: 1.025;
-  margin: 27px 0 28px;
+  font-size: 58px;
+  letter-spacing: -0.057em;
+  font-weight: 560;
+  line-height: 1.07;
+  margin: 0 0 18px;
 }
 .heroText em {
   font-style: normal;
   color: var(--o);
 }
 .heroText p {
-  width: 663px;
-  font-size: 26px;
-  color: #dfdfe2;
-  line-height: 1.45;
-  letter-spacing: -0.022em;
+  width: 540px;
+  font-size: 21px;
+  color: #c4c9d4;
+  line-height: 1.46;
+  letter-spacing: -0.018em;
 }
 .capability {
-  font-size: 19px;
+  font-size: 16.5px;
   font-weight: 520;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
 }
 .actionPill {
   display: inline-flex;
@@ -1656,10 +1656,51 @@ li svg {
   }
 }
 .heroText h1 {
-  letter-spacing: -0.062em;
+  letter-spacing: -0.057em;
 }
-.heroText .eyebrow {
-  margin-bottom: 10px;
+.heroTelemetry {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.78;
+}
+.rowSweepPulse {
+  stroke-dashoffset: 0;
+  animation: rowSweep linear infinite;
+}
+@keyframes rowSweep {
+  0% {
+    stroke-dashoffset: -16;
+    stroke-opacity: 0;
+  }
+  12% {
+    stroke-opacity: 0.85;
+  }
+  82% {
+    stroke-opacity: 0.72;
+  }
+  100% {
+    stroke-dashoffset: 100;
+    stroke-opacity: 0;
+  }
+}
+.telemetryRing {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: telemetryPing ease-out infinite;
+}
+@keyframes telemetryPing {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(6.2);
+    opacity: 0;
+  }
 }
 
 /* Slide 1 — Multi-Site Command Hub Card */
