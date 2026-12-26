@@ -4,7 +4,7 @@
     "A working foundation at Wick’d",
     "Scaling Utility Vision Beyond Wick’d",
     "Expanding Services Through Subscriptions",
-    "Our 2027 Product & Engineering Roadmap"
+    "2027 Product & Engineering Roadmap"
   ],
   "chapters": [
     "The vision",
@@ -281,7 +281,6 @@
       "scope": [
         "Improve mobile performance and reliability",
         "Strengthen offline data synchronization",
-        "Maintain data accuracy across applications",
         "Resolve bugs and improve existing workflows"
       ],
       "needs": "Continuous feedback from field crews and operational teams.",
@@ -296,7 +295,6 @@
       "color": "#5ea8ff",
       "scope": [
         "Restructure the database for multi-tenancy",
-        "Transition Wick’d into the first company workspace",
         "Introduce Super Admin and role-based permissions",
         "Enable company onboarding and licensing"
       ],

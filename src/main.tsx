@@ -37,7 +37,6 @@ import {
   Map as MapIcon,
   SquareStack,
   ShieldCheck,
-  FileCheck2,
   HardHat,
   Flame,
   UserRoundCog,
@@ -709,18 +708,18 @@ function Architecture() {
 }
 
 const PREVIEW_BLOCKS = [
-  { name: "Q", acres: "31 ac", x: 823, y: 465, p: blocks[16].path, label: false },
+  { name: "Q", acres: "31 ac", x: 823, y: 465, p: blocks[16].path, label: true },
   { name: "P", acres: "18 ac", x: 814, y: 542, p: blocks[15].path, label: true },
   { name: "J", acres: "16/32", x: 825, y: 654, p: blocks[9].path, label: true },
-  { name: "I", acres: "31 ac", x: 826, y: 749, p: blocks[8].path, label: false },
-  { name: "K", acres: "9 ac", x: 1090, y: 600, p: blocks[10].path, label: true },
-  { name: "M", acres: "21 ac", x: 1216, y: 676, p: blocks[12].path, label: true },
-  { name: "N", acres: "16 ac", x: 1372, y: 600, p: blocks[13].path, label: true },
+  { name: "I", acres: "31 ac", x: 826, y: 749, p: blocks[8].path, label: true },
+  { name: "K", acres: "9 ac", x: 1090, y: 594, p: blocks[10].path, label: true },
+  { name: "M", acres: "21 ac", x: 1216, y: 696, p: blocks[12].path, label: true },
+  { name: "N", acres: "16 ac", x: 1372, y: 592, p: blocks[13].path, label: true },
 ];
 
 const FLIGHT_PATH =
-  "M665 508 H978 V556 H665 V626 H990 V670 H665";
-const CREW_ROUTE_PATH = "M664 714 L664 654 L826 654";
+  "M665 456 H978 V544 H665 V648 H986 V748 H665";
+const CREW_ROUTE_PATH = "M664 756 L664 654 L826 654";
 
 function ServiceMapVisual({
   service,
@@ -730,10 +729,11 @@ function ServiceMapVisual({
   reduced: boolean;
 }) {
   const m = models[service];
+  const ActiveIcon = serviceIcons[service];
   return (
     <div className={"serviceMap svcLayer" + service}>
       <svg
-        viewBox="605 478 905 220"
+        viewBox="580 356 960 492"
         preserveAspectRatio="xMidYMid slice"
         className="w-full h-full block"
         aria-label={m.badge}
@@ -849,10 +849,10 @@ function ServiceMapVisual({
           opacity={service === 3 ? 0.92 : 0.86}
         />
         <rect
-          x="605"
-          y="408"
-          width="905"
-          height="398"
+          x="580"
+          y="356"
+          width="960"
+          height="492"
           fill={
             service === 3 ? "#140438" : service === 2 ? "#031a18" : "#070b12"
           }
@@ -1023,7 +1023,7 @@ function ServiceMapVisual({
                 )}
               </g>
             ))}
-            {INVERTERS.filter(([x, y]) => y > 474 && y < 712 && x > 620).map(
+            {INVERTERS.filter(([x, y]) => y > 410 && y < 820 && x > 620).map(
               ([x, y], i) => (
                 <rect
                   key={i}
@@ -1038,7 +1038,7 @@ function ServiceMapVisual({
                 />
               ),
             )}
-            {CULVERTS.filter(([x, y]) => y > 474 && y < 712 && x > 620).map(
+            {CULVERTS.filter(([x, y]) => y > 410 && y < 820 && x > 620).map(
               ([x, y], i) => (
                 <circle
                   key={i}
@@ -1052,33 +1052,34 @@ function ServiceMapVisual({
               ),
             )}
             <rect
-              x="605"
-              y="464"
+              x="580"
+              y="356"
               width="120"
-              height="260"
+              height="492"
               fill="url(#scanSweep)"
             >
               {!reduced && (
                 <animate
                   attributeName="x"
-                  values="520;1460"
+                  values="500;1480"
                   dur="4.4s"
                   repeatCount="indefinite"
                 />
               )}
             </rect>
-            <g transform="translate(1254,496)">
+            <g transform="translate(1284,376)">
               <rect
                 width="228"
-                height="30"
-                rx="8"
-                fill="#09121ef0"
+                height="32"
+                rx="9"
+                fill="#09121ed9"
                 stroke="#549fff80"
-                strokeWidth="1.3"
+                strokeWidth="1.2"
               />
               <text
-                x="14"
-                y="20"
+                x="114"
+                y="20.5"
+                textAnchor="middle"
                 fill="#cde4ff"
                 fontSize="12.5"
                 fontWeight="600"
@@ -1092,10 +1093,10 @@ function ServiceMapVisual({
         {service === 2 && (
           <g>
             <rect
-              x="605"
-              y="464"
-              width="905"
-              height="260"
+              x="580"
+              y="356"
+              width="960"
+              height="492"
               fill="url(#svcGrid)"
             />
             {PREVIEW_BLOCKS.map((b) => (
@@ -1137,14 +1138,14 @@ function ServiceMapVisual({
               strokeOpacity=".92"
             />
             {[
-              [665, 508],
-              [978, 508],
-              [978, 556],
-              [665, 556],
-              [665, 626],
-              [990, 626],
-              [990, 670],
-              [665, 670],
+              [665, 456],
+              [978, 456],
+              [978, 544],
+              [665, 544],
+              [665, 648],
+              [986, 648],
+              [986, 748],
+              [665, 748],
             ].map(([x, y], i) => (
               <circle
                 key={i}
@@ -1156,7 +1157,7 @@ function ServiceMapVisual({
                 strokeWidth="2"
               />
             ))}
-            <g transform={reduced ? "translate(822,548)" : undefined}>
+            <g transform={reduced ? "translate(822,544)" : undefined}>
               {!reduced && (
                 <animateMotion
                   dur="9s"
@@ -1210,24 +1211,24 @@ function ServiceMapVisual({
               <circle cx="0" cy="-2.5" r="1.8" fill="#111318" />
             </g>
             <path
-              d="M1132 548 L1190 513 H1450"
+              d="M1132 548 L1190 480 H1450"
               fill="none"
               stroke="#76ffe4"
               strokeWidth="1.8"
             />
             <rect
               x="1190"
-              y="496"
+              y="464"
               width="258"
-              height="30"
+              height="32"
               rx="8"
-              fill="#071a18f2"
+              fill="#071a18ee"
               stroke="#49e2c5"
-              strokeWidth="1.4"
+              strokeWidth="1.3"
             />
             <text
               x="1208"
-              y="516"
+              y="484.5"
               fill="#d8fff6"
               fontSize="13"
               fontWeight="600"
@@ -1240,7 +1241,7 @@ function ServiceMapVisual({
         {service === 3 && (
           <g>
             <g clipPath="url(#svcArrayAll)" opacity=".4">
-              <rect x="640" y="420" width="840" height="380" fill="#5e158a" />
+              <rect x="580" y="356" width="960" height="492" fill="#5e158a" />
             </g>
             {PREVIEW_BLOCKS.map((b) => (
               <path
@@ -1273,20 +1274,20 @@ function ServiceMapVisual({
                   />
                 )}
               </circle>
-              <circle cx="1222" cy="676" r="50" fill="url(#thermalHot2)" />
-              <circle cx="944" cy="500" r="32" fill="url(#thermalHot2)" />
+              <circle cx="1222" cy="706" r="50" fill="url(#thermalHot2)" />
+              <circle cx="944" cy="468" r="34" fill="url(#thermalHot2)" />
             </g>
             <rect
-              x="605"
-              y="464"
-              width="905"
-              height="52"
+              x="580"
+              y="356"
+              width="960"
+              height="58"
               fill="url(#thermSweep)"
             >
               {!reduced && (
                 <animate
                   attributeName="y"
-                  values="420;720"
+                  values="320;850"
                   dur="3.8s"
                   repeatCount="indefinite"
                 />
@@ -1331,39 +1332,53 @@ function ServiceMapVisual({
                 ΔT +18.4°C · Cell hotspot
               </text>
             </g>
-            <g transform="translate(1446,516)">
+            <g transform="translate(1480,490)">
               <rect
                 x="-12"
-                y="-20"
+                y="-22"
                 width="46"
-                height="168"
-                rx="9"
-                fill="#0d071bf0"
+                height="264"
+                rx="10"
+                fill="#0d071be6"
                 stroke="#ffffff38"
                 strokeWidth="1"
               />
-              <text x="11" y="-5" textAnchor="middle" fill="#fff" fontSize="11" fontWeight="600">
+              <text x="11" y="-6" textAnchor="middle" fill="#fff" fontSize="11" fontWeight="600">
                 68°C
               </text>
               <rect
                 x="4"
                 y="5"
                 width="14"
-                height="116"
+                height="210"
                 rx="7"
                 fill="url(#thermalBar)"
               />
-              <text x="11" y="139" textAnchor="middle" fill="#c7b8e6" fontSize="11" fontWeight="550">
+              <text x="11" y="233" textAnchor="middle" fill="#c7b8e6" fontSize="11" fontWeight="550">
                 22°C
               </text>
             </g>
           </g>
         )}
       </svg>
+      <div className="mapHudTitle">
+        <ActiveIcon size={16} color={m.color} />
+        <span>{m.title}</span>
+      </div>
       <b>
         <span className="svcBadgeDot" style={{ background: m.color }} />
         {m.badge}
       </b>
+      {service === 1 && (
+        <div className="mapHudLegend">
+          <span>
+            <i className="legInv" /> Inverter
+          </span>
+          <span>
+            <i className="legCul" /> Culvert
+          </span>
+        </div>
+      )}
     </div>
   );
 }
@@ -1371,16 +1386,14 @@ function ServiceMapVisual({
 function Commercial() {
   const reduced = useReducedMotion();
   const [service, select] = useState(0),
-    [auto, setAuto] = useState(!reduced),
-    [report, show] = useState(false);
-  const m = models[service],
-    ActiveIcon = serviceIcons[service];
+    [auto, setAuto] = useState(!reduced);
+  const m = models[service];
 
   useEffect(() => {
-    if (!auto || report || reduced) return;
+    if (!auto || reduced) return;
     const id = setTimeout(() => select((s) => (s + 1) % models.length), 6500);
     return () => clearTimeout(id);
-  }, [service, auto, report, reduced]);
+  }, [service, auto, reduced]);
 
   return (
     <div className="page revenue" style={theme(m.color)}>
@@ -1420,7 +1433,7 @@ function Commercial() {
                   {isCore ? "Live" : "Proposed"}
                 </em>
                 <i className="svcCheck">{active && <Check size={13} />}</i>
-                {active && auto && !report && !reduced && (
+                {active && auto && !reduced && (
                   <motion.i
                     key={service + "-bar"}
                     className="loopProgress"
@@ -1436,7 +1449,12 @@ function Commercial() {
         </div>
         <div className="mock">
           <div className="mockHead">
-            <Logo size={26} />
+            <span className="winDots" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            <Logo size={22} />
             <strong>UV Dashboard</strong>
             <span className="headSep" />
             <span className="headSite">Tupelo Solar</span>
@@ -1454,58 +1472,15 @@ function Commercial() {
           </div>
           <motion.div
             key={service}
-            initial={{ opacity: 0.35, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: reduced ? 0 : 0.3 }}
-            className="preview"
+            initial={{ opacity: 0.45 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: reduced ? 0 : 0.28 }}
+            className="serviceMapStage"
           >
-            <div className="previewTitleRow">
-              <ActiveIcon size={22} color={m.color} />
-              <h2>{m.title}</h2>
-              <span className="previewTierPill">{m.badge}</span>
-            </div>
-            <div className="serviceMapWrap">
-              <ServiceMapVisual service={service} reduced={!!reduced} />
-              <div className="kpiOverlay">
-                {m.kpis.map(([val, lbl]) => (
-                  <div key={lbl}>
-                    <strong>{val}</strong>
-                    <span>{lbl}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <button onClick={() => show(true)} className="assessment">
-              <FileCheck2 />
-              {m.label}
-              <ArrowUpRight className="ml-auto" />
-            </button>
+            <ServiceMapVisual service={service} reduced={!!reduced} />
           </motion.div>
         </div>
       </div>
-      {report && (
-        <Pop close={() => show(false)} label={m.label}>
-          <div className="detail">
-            <span className="kicker" style={{ color: m.color }}>
-              Sample report · Tupelo Solar
-            </span>
-            <h2>{m.label}</h2>
-            <p>
-              {
-                [
-                  "Crews log mowing, spraying, photos and safety checks offline—with GPS routes attached. Once synced and signed, approved updates appear right in UV Dashboard.",
-                  "Block J shows 16 of 32 acres complete on the real site map. Spatial intelligence lets teams and owners search panel blocks, inverters and culverts in one place.",
-                  "Drone flights turn aerial imagery into simple maps that highlight where grass or brush is starting to grow along rows and wetlands.",
-                  "Thermal imaging spots warmer areas on solar panels so a qualified inspector knows exactly where to double-check before sending out a crew.",
-                ][service]
-              }
-            </p>
-            <div className="muted">
-              Sample preview only—no live inspection data is attached here.
-            </div>
-          </div>
-        </Pop>
-      )}
     </div>
   );
 }

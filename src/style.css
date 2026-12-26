@@ -2643,16 +2643,16 @@ li svg {
 }
 .revenue .subtitle {
   margin-top: 16px;
-  font-size: 22px;
+  font-size: 20.5px;
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.48;
   color: #c8ccd4;
 }
 .revenue .services {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
-  gap: 48px;
-  margin-top: 52px;
+  grid-template-columns: minmax(0, 1fr) 868px;
+  gap: 60px;
+  margin-top: 48px;
   align-items: start;
 }
 .revenue .servicesNav {
@@ -2667,7 +2667,7 @@ li svg {
   color: #ff6633;
 }
 .revenue .servicesNav > h2 {
-  margin: 12px 0 18px;
+  margin: 12px 0 22px;
   font-size: 34px;
   font-weight: 600;
   line-height: 1.12;
@@ -2681,7 +2681,7 @@ li svg {
   font-size: 20px;
   font-weight: 500;
   width: 100%;
-  height: 58px;
+  height: 60px;
   border-bottom: 1px solid #ffffff24;
   color: #c8ccd4;
   overflow: hidden;
@@ -2748,32 +2748,49 @@ li svg {
 .revenue .serviceDescription {
   font-size: 18px;
   font-weight: 400;
-  line-height: 1.5;
-  margin-top: 22px;
+  line-height: 1.55;
+  margin-top: 26px;
   color: #c8ccd4;
   min-height: 84px;
 }
 .revenue .mock {
   display: flex;
   flex-direction: column;
-  width: 100%;
-  height: 456px;
-  border-radius: 20px;
-  border: 1px solid #ffffff26;
-  background: #101116;
-  box-shadow: 0 24px 64px #0008;
+  width: 868px;
+  height: 488px;
+  aspect-ratio: 16 / 9;
+  justify-self: end;
+  border-radius: 15px;
+  border: 1px solid #ffffff2b;
+  background: #0b0d12;
+  box-shadow:
+    inset 0 1px 0 #ffffff14,
+    0 32px 84px #000b;
   overflow: hidden;
 }
 .revenue .mockHead {
-  height: 48px;
+  height: 44px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 0 22px;
-  background: #171921;
-  border-bottom: 1px solid #ffffff16;
-  font-size: 15.5px;
+  gap: 10px;
+  padding: 0 18px;
+  background: #14161e;
+  border-bottom: 1px solid #ffffff1a;
+  font-size: 14.5px;
+}
+.winDots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 4px;
+}
+.winDots i {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
 }
 .revenue .mockHead strong {
   font-weight: 640;
@@ -2814,49 +2831,51 @@ li svg {
   padding: 3px 10px;
   border-radius: 99px;
 }
-.revenue .preview {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  padding: 16px 24px 16px;
-}
-.previewTitleRow {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  margin-bottom: 12px;
-  flex-shrink: 0;
-}
-.revenue .preview h2 {
-  font-size: 24px;
-  margin: 0;
-}
-.previewTierPill {
-  margin-left: auto;
-  font-size: 11.5px;
-  font-weight: 620;
-  color: color-mix(in srgb, var(--accent) 76%, white);
-  background: color-mix(in srgb, var(--accent) 16%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) 46%, transparent);
-  padding: 3px 11px;
-  border-radius: 99px;
-}
-.revenue .serviceMapWrap {
+.serviceMapStage {
   flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
 }
 .revenue .serviceMap {
   flex: 1;
   min-height: 0;
-  border-radius: 14px;
-  border: 1px solid #ffffff26;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
   background: #0b0d12;
   overflow: hidden;
   position: relative;
+}
+.revenue .serviceMap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow:
+    inset 0 28px 44px -24px rgba(0, 0, 0, 0.6),
+    inset 0 -28px 44px -24px rgba(0, 0, 0, 0.6);
+}
+.mapHudTitle {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  height: 36px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border-radius: 10px;
+  background: rgba(11, 13, 18, 0.82);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #f4f6fa;
 }
 .mapPingRing {
   transform-box: fill-box;
@@ -2873,69 +2892,64 @@ li svg {
     opacity: 0;
   }
 }
-.kpiOverlay {
-  flex-shrink: 0;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-}
-.kpiOverlay > div {
-  height: 44px;
-  background: #171921;
-  border: 1px solid #ffffff20;
-  border-radius: 10px;
-  padding: 0 13px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.kpiOverlay strong {
-  font-size: 17px;
-  font-weight: 650;
-  letter-spacing: -0.025em;
-  color: color-mix(in srgb, var(--accent) 55%, white);
-  font-variant-numeric: tabular-nums;
-}
-.kpiOverlay span {
-  font-size: 12px;
-  color: #aeb5c2;
-  white-space: nowrap;
-}
 .revenue .serviceMap b {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  position: absolute;
-  left: 14px;
-  bottom: 12px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 580;
-  padding: 6px 11px;
+  padding: 6px 12px;
   border-radius: 9px;
-  background: #0b0b10e8;
-  border: 1px solid #ffffff26;
+  background: rgba(11, 13, 18, 0.82);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+  color: #e8ecf2;
+}
+.mapHudLegend {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px;
+  border-radius: 9px;
+  background: rgba(11, 13, 18, 0.82);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 12px;
+  font-weight: 550;
+  color: #cbd2de;
+}
+.mapHudLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.mapHudLegend .legInv {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: #ffd24a;
+  border: 1px solid #111;
+}
+.mapHudLegend .legCul {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2cd4ff;
+  border: 1px solid #08101b;
 }
 .svcBadgeDot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-}
-.revenue .assessment {
-  flex-shrink: 0;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 16px;
-  padding: 0 16px;
-  margin-top: 10px;
-  background: #1a1c24;
-  border: 1px solid #ffffff1a;
-  border-radius: 11px;
-}
-.revenue .assessment svg:first-child {
-  color: var(--accent);
 }
 
 /* Slide 5 — Connected Operations (Proper Map UI & Step Surface Cards) */
