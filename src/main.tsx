@@ -82,7 +82,7 @@ const fmt = (i: number) => String(i).padStart(2, "0");
 const theme = (col: string) => ({ "--accent": col }) as CSSProperties;
 const iconSet = [Smartphone, Monitor, PanelsTopLeft];
 const layerIcons = [HardHat, Layers3, Drone];
-const serviceIcons = [HardHat, MapIcon, Drone, Flame, Waypoints];
+const serviceIcons = [HardHat, MapIcon, Drone, Flame];
 
 const INVERTERS = [
   [735, 290],
@@ -340,8 +340,9 @@ function Hero() {
           as a <em>SaaS</em> Platform
         </h1>
         <p>
-          A shared platform for solar companies to manage field operations,
-          understand their assets, and anticipate maintenance needs.
+          One SaaS platform that helps solar companies run field operations,
+          understand every site with spatial intelligence, and spot maintenance
+          needs early.
         </p>
         <div className="flex gap-8 mt-12">
           {layers.map((l, i) => {
@@ -643,7 +644,8 @@ function Product() {
     <div className="page built">
       <Title i={1} />
       <p className="subtitle">
-        Field crews, management and clients on one shared system.
+        Field crews, managers and clients already work together in one shared
+        system.
       </p>
       <div className="ecosystem">
         <svg viewBox="0 0 1456 505" className="absolute inset-0">
@@ -750,37 +752,23 @@ function List({ rows }: { rows: string[] }) {
 
 function Architecture() {
   const reduced = useReducedMotion();
-  const [added, add] = useState(false),
-    [company, setCompany] = useState(0),
+  const [company, setCompany] = useState(0),
     [admin, setAdmin] = useState(false);
-  const count = added ? 4 : 3,
-    gap = 1380 / count,
-    positions = companies
-      .slice(0, count)
-      .map((_, i) => 728 + gap * (i - (count - 1) / 2));
+  const gap = 460,
+    positions = [728 - gap, 728, 728 + gap];
   const pillars = [
-    [Layers3, "Shared codebase", "One release updates all"],
-    [LockKeyhole, "Row-level isolation", "Private tenant data"],
-    [ShieldCheck, "White-label ready", "Own brand & rules"],
-    [Plus, "Fast onboarding", "Zero new servers"],
+    [Layers3, "One codebase", "Updates reach everyone at once"],
+    [LockKeyhole, "Multi-tenancy", "Each company’s data stays private"],
+    [ShieldCheck, "Your brand & rules", "Custom logo, roles & workflows"],
+    [Plus, "Easy onboarding", "Launch new companies fast"],
   ] as const;
 
   return (
     <div className="page arch">
-      <Title i={2}>
-        <button
-          className="actionPill"
-          onClick={() => {
-            add(!added);
-            setCompany(added ? 0 : 3);
-          }}
-        >
-          {added ? <RotateCcw size={15} /> : <Plus size={15} />}
-          {added ? "Reset simulation" : "Onboard a company"}
-        </button>
-      </Title>
+      <Title i={2} />
       <p className="subtitle">
-        One codebase. Isolated workspaces for every company.
+        One SaaS platform built with multi-tenancy—every company gets its own
+        private workspace.
       </p>
 
       <div className="saasCanvas">
@@ -789,7 +777,7 @@ function Architecture() {
             <Flow
               key={x}
               d={
-                "M728 96 V120 Q728 140 " +
+                "M728 92 V120 Q728 140 " +
                 (728 + Math.sign(x - 728) * 24) +
                 " 140 H" +
                 (x - Math.sign(x - 728) * 24) +
@@ -807,25 +795,17 @@ function Architecture() {
         </svg>
 
         <button className="rootNode" onClick={() => setAdmin(true)}>
-          <div className="flex items-center gap-4 w-full">
-            <Logo size={46} />
-            <div className="text-left">
-              <div className="rootTitle">Utility Vision</div>
-              <small>Super Admin</small>
-            </div>
-            <ArrowUpRight className="ml-auto rootArrow" size={20} />
+          <Logo size={46} />
+          <div className="text-left">
+            <div className="rootTitle">Utility Vision</div>
+            <small>Super Admin</small>
           </div>
-          <div className="rootTags">
-            <span>Provisioning</span>
-            <span>Billing</span>
-            <span>Flags</span>
-            <span>Support</span>
-          </div>
+          <ArrowUpRight className="ml-auto rootArrow" size={20} />
         </button>
 
         <div className="isolationPill">
           <LockKeyhole size={13} />
-          Tenant isolation · Private data
+          Multi-tenancy · Private company data
         </div>
 
         <AnimatePresence>
@@ -835,7 +815,7 @@ function Architecture() {
               <motion.button
                 key={a.name}
                 className={"tenantCard " + (company === i ? "chosen" : "")}
-                style={{ ...theme(a.color), width: count === 4 ? 320 : 418 }}
+                style={{ ...theme(a.color), width: 418 }}
                 animate={{ left: x, opacity: company === i ? 1 : 0.66, y: 0 }}
                 whileHover={{ opacity: 1 }}
                 initial={{ left: x, y: -14, opacity: 0 }}
@@ -908,8 +888,8 @@ function Architecture() {
             <h2>Utility Vision Super Admin</h2>
             <List rows={data.admin} />
             <p>
-              Company admins manage their teams. Platform support would need
-              authorized access to investigate a customer issue.
+              Company admins run their own teams day to day. Our support team
+              would only step in with permission when a customer needs help.
             </p>
           </div>
         </Pop>
@@ -930,7 +910,6 @@ const PREVIEW_BLOCKS = [
 
 const FLIGHT_PATH =
   "M665 446 H980 V496 H665 V546 H965 V628 H990 V680 H665 V736 H990";
-const CONNECTED_DRONE_PATH = "M1080 515 Q965 510 925 605 T825 655";
 const CREW_ROUTE_PATH = "M668 790 L668 654 L760 654";
 
 function ServiceMapVisual({
@@ -1057,7 +1036,7 @@ function ServiceMapVisual({
           width="2216"
           height="1411"
           filter={service === 3 ? "url(#flirMap)" : undefined}
-          opacity={service === 3 ? 0.92 : service === 4 ? 0.72 : 0.86}
+          opacity={service === 3 ? 0.92 : 0.86}
         />
         <rect
           x="605"
@@ -1065,13 +1044,7 @@ function ServiceMapVisual({
           width="905"
           height="398"
           fill={
-            service === 3
-              ? "#140438"
-              : service === 4
-                ? "#0b0918"
-                : service === 2
-                  ? "#031a18"
-                  : "#070b12"
+            service === 3 ? "#140438" : service === 2 ? "#031a18" : "#070b12"
           }
           opacity={service === 3 ? 0.34 : 0.26}
         />
@@ -1276,7 +1249,7 @@ function ServiceMapVisual({
                 fontSize="13"
                 fontWeight="600"
               >
-                337 ac · 19 blocks · GIS Active
+                337 ac · 19 blocks · Map live
               </text>
             </g>
           </g>
@@ -1417,7 +1390,7 @@ function ServiceMapVisual({
               fontSize="13.5"
               fontWeight="600"
             >
-              Vegetation alert · Encroachment
+              Overgrowth area · Review
             </text>
           </g>
         )}
@@ -1544,112 +1517,6 @@ function ServiceMapVisual({
             </g>
           </g>
         )}
-
-        {service === 4 && (
-          <g>
-            {PREVIEW_BLOCKS.map((b) => (
-              <path
-                key={b.name}
-                d={b.p}
-                fill={b.name === "J" ? "#c0a1ff" : "#549fff"}
-                fillOpacity={b.name === "J" ? 0.18 : 0.08}
-                stroke={b.name === "J" ? "#c0a1ff" : "#549fff"}
-                strokeOpacity={b.name === "J" ? 0.95 : 0.4}
-                strokeWidth={b.name === "J" ? 2.6 : 1.3}
-              />
-            ))}
-            <circle cx="944" cy="656" r="48" fill="url(#thermalHot2)" />
-            <g clipPath="url(#svcBlockJ)">
-              <rect
-                x="651"
-                y="610"
-                width="175"
-                height="90"
-                fill="#c0a1ff"
-                fillOpacity=".24"
-              />
-            </g>
-            <Flow
-              d="M1115 496 Q990 480 944 656"
-              color="#49e2c5"
-              width={2.6}
-            />
-            <Flow
-              d="M944 656 Q840 735 745 658"
-              color="#ff7847"
-              delay={-0.6}
-              width={2.6}
-            />
-            <Flow
-              d="M745 658 Q830 505 1300 676"
-              color="#c0a1ff"
-              delay={-1.2}
-              width={2.6}
-            />
-            <Flow
-              d="M1300 676 Q1375 560 1115 496"
-              color="#549fff"
-              delay={-1.8}
-              width={2.2}
-            />
-            <g>
-              {!reduced && (
-                <animateMotion
-                  dur="6s"
-                  repeatCount="indefinite"
-                  path={CONNECTED_DRONE_PATH}
-                />
-              )}
-              <circle r="13" fill="#49e2c5" fillOpacity=".24" />
-              <circle
-                r="6"
-                fill="#49e2c5"
-                stroke="#fff"
-                strokeWidth="2"
-                filter="url(#glow)"
-              />
-            </g>
-            {[
-              [1115, 496, "#49e2c5", "1 · Aerial alert"],
-              [944, 656, "#ff7847", "2 · Thermal pin"],
-              [745, 658, "#ff6633", "3 · Field dispatch"],
-              [1300, 676, "#c0a1ff", "4 · Portal synced"],
-            ].map(([x, y, col, text]) => (
-              <g
-                key={String(text)}
-                transform={`translate(${x as number},${y as number})`}
-              >
-                <circle r="11" fill={String(col)} fillOpacity=".26" />
-                <circle
-                  r="5.5"
-                  fill={String(col)}
-                  stroke="#fff"
-                  strokeWidth="2"
-                />
-                <rect
-                  x="-70"
-                  y="-40"
-                  width="140"
-                  height="27"
-                  rx="8"
-                  fill="#0e0f17f0"
-                  stroke={String(col)}
-                  strokeWidth="1.4"
-                />
-                <text
-                  x="0"
-                  y="-22"
-                  textAnchor="middle"
-                  fill="#ffffff"
-                  fontSize="12.5"
-                  fontWeight="600"
-                >
-                  {text}
-                </text>
-              </g>
-            ))}
-          </g>
-        )}
       </svg>
       <b>
         <span className="svcBadgeDot" style={{ background: m.color }} />
@@ -1677,7 +1544,7 @@ function Commercial() {
     <div className="page revenue" style={theme(m.color)}>
       <Title i={3}>
         <div className="flex items-center gap-4">
-          <span className="kicker">Proposed service offerings</span>
+          <span className="kicker">Proposed service tiers</span>
           <button
             className="actionPill"
             onClick={() => setAuto(!auto)}
@@ -1690,8 +1557,8 @@ function Commercial() {
       </Title>
       <div className="services">
         <div>
-          <div className="kicker">Company admin · client access</div>
-          <h2>Modular service layers</h2>
+          <div className="kicker">Pick a service</div>
+          <h2>Grow service by service</h2>
           {models.map((a, i) => {
             const Icon = serviceIcons[i];
             const active = service === i;
@@ -1723,8 +1590,7 @@ function Commercial() {
         <div className="mock">
           <div className="mockHead">
             <Logo size={30} />
-            Client Portal{" "}
-            <span className="ml-auto">Simulated preview · Illustrative KPIs</span>
+            UV Dashboard <span className="ml-auto">Simulated preview</span>
           </div>
           <div className="mockBody">
             <aside>
@@ -1788,23 +1654,21 @@ function Commercial() {
         <Pop close={() => show(false)} label={m.label}>
           <div className="detail">
             <span className="kicker" style={{ color: m.color }}>
-              Illustrative client report · Tupelo Solar
+              Sample report · Tupelo Solar
             </span>
             <h2>{m.label}</h2>
             <p>
               {
                 [
-                  "Crews log mowing, spraying, photos and safety checks offline. Once synced and signed, approved daily activity flows straight to the client view.",
-                  "Block J shows 16 of 32 acres complete on the real site geometry. Supervisors and clients can search panel blocks, inverters and culverts in one view.",
-                  "Autonomous drone surveys generate RGB and multispectral layers that flag vegetation encroachment along perimeter rows and wetlands.",
-                  "A radiometric thermal layer surfaces potential cell hotspots with temperature delta callouts for qualified inspector review before dispatching work.",
-                  "Connected Ops ties every layer together — drone alert, thermal pin, crew dispatch, updated block progress and approved client reporting in one closed loop.",
+                  "Crews log mowing, spraying, photos and safety checks offline—with GPS routes attached. Once synced and signed, approved updates appear right in UV Dashboard.",
+                  "Block J shows 16 of 32 acres complete on the real site map. Spatial intelligence lets teams and owners search panel blocks, inverters and culverts in one place.",
+                  "Drone flights turn aerial imagery into simple maps that highlight where grass or brush is starting to grow along rows and wetlands.",
+                  "Thermal imaging spots warmer areas on solar panels so a qualified inspector knows exactly where to double-check before sending out a crew.",
                 ][service]
               }
             </p>
             <div className="muted">
-              Concept preview only. No inspection data has been collected for
-              this example.
+              Sample preview only—no live inspection data is attached here.
             </div>
           </div>
         </Pop>
@@ -2356,8 +2220,8 @@ function Roadmap() {
     <div className="page roadmap">
       <Title i={5} />
       <p className="subtitle">
-        Company architecture and subscriptions can start together while the
-        drone team defines requirements.
+        We can build the SaaS foundation and subscriptions together while the
+        drone team aligns on what they need.
       </p>
       <div className="roadGrid">
         <div>
@@ -2556,9 +2420,12 @@ function App() {
           </motion.section>
         </AnimatePresence>
         <header>
-          <button className="wordmark" onClick={() => go(0)}>
-            <Logo />
-            Utility Vision
+          <button
+            className="wordmark"
+            onClick={() => go(0)}
+            aria-label="Utility Vision"
+          >
+            <img src={media["wordmark.png"]} alt="Utility Vision" />
           </button>
           <div className="chapter" aria-live="polite">
             {chapters[slide]}
