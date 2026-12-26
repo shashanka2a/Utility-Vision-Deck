@@ -49,6 +49,7 @@ import {
   Search,
   Flame,
   Waypoints,
+  UserRoundCog,
   House,
   ChartNoAxesCombined,
   Images,
@@ -277,93 +278,41 @@ function Hero() {
         />
         <svg viewBox="0 0 1600 900" className="absolute inset-0 w-full h-full">
           <motion.path
-            initial={{ pathLength: 0, fillOpacity: 0 }}
-            animate={{ pathLength: 1, fillOpacity: 0.05 }}
-            transition={{ duration: reduced ? 0 : 2 }}
+            initial={{ pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: reduced ? 0 : 1.8, ease: "easeOut" }}
             d="M 805,252 L 1305,186 1598,208 1598,573 1248,645 808,331 765,294 Z"
-            fill="#69adff"
-            stroke="#74baff"
-            strokeWidth="1.8"
-          />
-          <path
-            d="M 805 252 L1248 645 M808 331L1400 214"
-            opacity=".48"
-            stroke="#74baff"
             fill="none"
-            strokeWidth="1.2"
-          />
-          <path
-            d="M980 269 L1330 216 1496 258 1109 322 1191 370 1542 309 1570 371 1281 422 1370 480 1560 447"
-            fill="none"
-            stroke="#62ffe0"
+            stroke="#ff8a5c"
+            strokeOpacity=".78"
             strokeWidth="2"
-            strokeDasharray="7 7"
-            opacity=".85"
-            className="surveyline"
+            strokeLinejoin="round"
           />
-          {[
-            [805, 252],
-            [1305, 186],
-            [1248, 645],
-            [808, 331],
-            [765, 294],
-          ].map(([x, y]) => (
-            <circle
-              cx={x}
-              cy={y}
-              r="4"
-              fill="white"
-              stroke="#66adff"
-              key={x}
-            />
-          ))}
           {wide && (
             <motion.g
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: reduced ? 0 : 0.6, duration: 1.4 }}
+              transition={{ delay: reduced ? 0 : 0.45, duration: 1.1 }}
             >
-              <Flow d="M1215 420 Q980 76 797 170" color="#ff9963" />
+              <Flow d="M1215 420 Q980 120 797 170" color="#ff8a5c" />
               <Flow
-                d="M1215 420 Q1430 220 1456 510"
-                color="#ff9963"
+                d="M1215 420 Q1415 265 1456 510"
+                color="#ff8a5c"
                 delay={-0.9}
               />
               <Flow
-                d="M1215 420 Q989 280 964 559"
-                color="#ff9963"
+                d="M1215 420 Q1005 320 964 559"
+                color="#ff8a5c"
                 delay={-0.5}
               />
             </motion.g>
           )}
         </svg>
-        <div className="crew" style={{ left: 1028, top: 317 }}>
-          <HardHat size={19} />
-        </div>
-        <div className="crew" style={{ left: 1378, top: 553 }}>
-          <HardHat size={19} />
-        </div>
-        <motion.div
-          className="crew drone"
-          animate={
-            reduced
-              ? {}
-              : { x: [0, 166, -221, -139, 212], y: [0, 42, 106, 154, 93] }
-          }
-          transition={{
-            duration: 18,
-            repeat: Infinity,
-            repeatType: "reverse",
-            ease: "linear",
-          }}
-        >
-          <Drone size={24} />
-        </motion.div>
         {wide && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: reduced ? 0 : 0.8, duration: 1 }}
+            transition={{ delay: reduced ? 0 : 0.65, duration: 0.9 }}
           >
             {[
               ["Tupelo", 797, 170],
@@ -376,7 +325,7 @@ function Hero() {
               </span>
             ))}
             <div className="core">
-              <Logo size={68} />
+              <Logo size={64} />
             </div>
           </motion.div>
         )}
@@ -413,13 +362,13 @@ function Hero() {
         </div>
       </div>
       <button
-        className="network"
+        className="actionPill network"
         onClick={() => {
           manual.current = true;
           setWide(!wide);
         }}
       >
-        <Waypoints size={18} />
+        <Waypoints size={16} />
         {wide ? "View single site" : "Connect sites"}
       </button>
     </div>
@@ -698,14 +647,14 @@ function Product() {
       </p>
       <div className="ecosystem">
         <svg viewBox="0 0 1456 505" className="absolute inset-0">
-          <Flow d="M362 142H418 Q444 142 444 168 V226 Q444 252 470 252 H520" />
-          <Flow d="M520 252 H362" color="#61a5ff" delay={-0.5} />
+          <Flow d="M363 142 C442 142, 442 252, 520 252" />
+          <Flow d="M363 252 L520 252" color="#5ea8ff" delay={-0.5} />
           <Flow
-            d="M520 252 H470 Q444 252 444 278 V336 Q444 362 418 362 H362"
-            color="#50dfc1"
+            d="M363 362 C442 362, 442 252, 520 252"
+            color="#48e8cb"
             delay={-1.3}
           />
-          <Flow d="M624 252H790" color={layers[app].color} />
+          <Flow d="M624 252 L808 252" color={layers[app].color} />
         </svg>
         <div className="appList">
           {apps.map((a, i) => {
@@ -772,9 +721,10 @@ function Product() {
           )}
         </motion.div>
         <div className="shotbar">
-          <button onClick={() => setScreen(0)} className="textLink">
-            <Images />
-            Explore 6 screens <ArrowUpRight size={18} />
+          <button onClick={() => setScreen(0)} className="actionPill">
+            <Images size={16} />
+            Explore 6 screens
+            <ArrowUpRight size={15} />
           </button>
         </div>
       </div>
@@ -819,13 +769,13 @@ function Architecture() {
     <div className="page arch">
       <Title i={2}>
         <button
-          className="outline onboardBtn"
+          className="actionPill"
           onClick={() => {
             add(!added);
             setCompany(added ? 0 : 3);
           }}
         >
-          {added ? <RotateCcw size={18} /> : <Plus size={18} />}
+          {added ? <RotateCcw size={15} /> : <Plus size={15} />}
           {added ? "Reset simulation" : "Onboard a company"}
         </button>
       </Title>
@@ -834,7 +784,7 @@ function Architecture() {
       </p>
 
       <div className="saasCanvas">
-        <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1456 432">
+        <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1456 438">
           {positions.map((x, i) => (
             <Flow
               key={x}
@@ -886,7 +836,8 @@ function Architecture() {
                 key={a.name}
                 className={"tenantCard " + (company === i ? "chosen" : "")}
                 style={{ ...theme(a.color), width: count === 4 ? 320 : 418 }}
-                animate={{ left: x, opacity: 1, y: 0 }}
+                animate={{ left: x, opacity: company === i ? 1 : 0.66, y: 0 }}
+                whileHover={{ opacity: 1 }}
                 initial={{ left: x, y: -14, opacity: 0 }}
                 exit={{ opacity: 0 }}
                 transition={{
@@ -907,12 +858,12 @@ function Architecture() {
                 </div>
                 <div className="companyRole">Company Admin</div>
                 <div className="tenantRows">
-                  <div>
-                    <small>Roles</small>
+                  <div className="tenantIconRow" title="Roles">
+                    <UserRoundCog size={14} />
                     <span>{a.roles}</span>
                   </div>
-                  <div>
-                    <small>Services</small>
+                  <div className="tenantIconRow" title="Services">
+                    <Layers3 size={14} />
                     <div className="chipRow">
                       {a.services.map((s) => (
                         <i key={s} className="svcChip">
@@ -921,8 +872,8 @@ function Architecture() {
                       ))}
                     </div>
                   </div>
-                  <div>
-                    <small>Controls</small>
+                  <div className="tenantIconRow" title="Controls">
+                    <ShieldCheck size={14} />
                     <p>{a.controls}</p>
                   </div>
                 </div>
@@ -1728,11 +1679,11 @@ function Commercial() {
         <div className="flex items-center gap-4">
           <span className="kicker">Proposed service offerings</span>
           <button
-            className="outline loopBtn"
+            className="actionPill"
             onClick={() => setAuto(!auto)}
             aria-label={auto ? "Pause service loop" : "Play service loop"}
           >
-            {auto ? <Pause size={16} /> : <Play size={16} fill="currentColor" />}
+            {auto ? <Pause size={14} /> : <Play size={14} fill="currentColor" />}
             {auto ? "Looping" : "Paused"}
           </button>
         </div>
@@ -1772,7 +1723,8 @@ function Commercial() {
         <div className="mock">
           <div className="mockHead">
             <Logo size={30} />
-            Client Portal <span className="ml-auto">Simulated preview</span>
+            Client Portal{" "}
+            <span className="ml-auto">Simulated preview · Illustrative KPIs</span>
           </div>
           <div className="mockBody">
             <aside>
@@ -1812,7 +1764,17 @@ function Commercial() {
                 <ActiveIcon size={24} color={m.color} />
                 <h2>{m.title}</h2>
               </div>
-              <ServiceMapVisual service={service} reduced={!!reduced} />
+              <div className="serviceMapWrap">
+                <ServiceMapVisual service={service} reduced={!!reduced} />
+                <div className="kpiOverlay">
+                  {m.kpis.map(([val, lbl]) => (
+                    <div key={lbl}>
+                      <strong>{val}</strong>
+                      <span>{lbl}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
               <button onClick={() => show(true)} className="assessment">
                 <FileCheck2 />
                 {m.label}
@@ -2243,10 +2205,10 @@ function Intelligence() {
           })}
         </div>
         <p>{phase.details}</p>
-        <button className="textLink" onClick={() => show(true)}>
-          <Smartphone />
+        <button className="actionPill mt-3" onClick={() => show(true)}>
+          <Smartphone size={15} />
           View original map prototype
-          <ArrowUpRight />
+          <ArrowUpRight size={15} />
         </button>
       </div>
       <div className="mapLocation">
@@ -2426,12 +2388,12 @@ function Roadmap() {
                   transition={{ duration: 1 + i * 0.14, ease: "easeOut" }}
                   style={{ width: (a.quarters / 3) * 100 + "%" }}
                 >
-                  {i === 0
+                  {a.id === "Track 0"
                     ? "Continuous"
-                    : i === 3
+                    : a.id === "Phase 1B"
                       ? "Discovery → development"
                       : ""}
-                  {i === 0 && <ArrowRight size={18} />}
+                  {a.id === "Track 0" && <ArrowRight size={18} />}
                 </motion.div>
               </div>
             </button>
@@ -2601,13 +2563,27 @@ function App() {
           <div className="chapter" aria-live="polite">
             {chapters[slide]}
           </div>
-          <div className="ml-auto flex gap-2">
+          <div className="utilCluster ml-auto">
             <Tool
               label="Slide overview (O)"
               onClick={() => setOverview(!overview)}
               active={overview}
             >
               <LayoutGrid />
+            </Tool>
+            <Tool
+              label="Presenter notes (N)"
+              active={speaker}
+              onClick={() => setSpeaker(!speaker)}
+            >
+              <NotebookText />
+            </Tool>
+            <Tool
+              label="Keyboard shortcuts (?)"
+              active={help}
+              onClick={() => setHelp(!help)}
+            >
+              <span className="help">?</span>
             </Tool>
             <Tool label="Fullscreen (F)" onClick={fs}>
               {full ? <Minimize /> : <Maximize />}
@@ -2631,21 +2607,6 @@ function App() {
             ))}
           </div>
           <div className="ml-auto flex items-center gap-3">
-            <Tool
-              label="Presenter notes (N)"
-              active={speaker}
-              onClick={() => setSpeaker(!speaker)}
-              className="footerSubtle"
-            >
-              <NotebookText />
-            </Tool>
-            <Tool
-              label="Keyboard shortcuts (?)"
-              onClick={() => setHelp(true)}
-              className="footerSubtle"
-            >
-              <span className="help">?</span>
-            </Tool>
             <Tool label="Previous" onClick={prev} disabled={slide === 0}>
               <ArrowLeft />
             </Tool>

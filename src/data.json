@@ -140,39 +140,64 @@
       "label": "Signed field activity report",
       "badge": "Field layer",
       "color": "#ff6633",
-      "features": "Offline logs, mowing & chemical metrics, crew GPS tracks, safety forms and signed daily reports."
+      "features": "Offline logs, mowing & chemical metrics, crew GPS tracks, safety forms and signed daily reports.",
+      "kpis": [
+        ["98.4%", "On-time logs"],
+        ["4 ac", "Logged today"],
+        ["0", "Missed checks"]
+      ]
     },
     {
       "name": "Spatial",
       "title": "Block-level progress map",
       "label": "Spatial coverage report",
       "badge": "Spatial layer",
-      "color": "#549fff",
-      "features": "Interactive block boundaries, inverter & culvert asset search, completion shading and geospatial exports."
+      "color": "#5ea8ff",
+      "features": "Interactive block boundaries, inverter & culvert asset search, completion shading and geospatial exports.",
+      "kpis": [
+        ["337 ac", "Mapped site"],
+        ["19", "Panel blocks"],
+        ["50%", "Block J done"]
+      ]
     },
     {
       "name": "Aerial",
       "title": "Drone vegetation survey",
       "label": "Vegetation compliance map",
       "badge": "Aerial layer",
-      "color": "#49e2c5",
-      "features": "Automated flight lines, RGB and multispectral imagery, overgrowth detection and compliance zones."
+      "color": "#48e8cb",
+      "features": "Automated flight lines, RGB and multispectral imagery, overgrowth detection and compliance zones.",
+      "kpis": [
+        ["94%", "Compliance"],
+        ["3", "Overgrowth zones"],
+        ["1.2 cm", "Imagery GSD"]
+      ]
     },
     {
       "name": "Thermal",
       "title": "Radiometric thermal inspection",
       "label": "Thermal assessment report",
       "badge": "Thermal layer",
-      "color": "#ff7847",
-      "features": "False-color thermal scans, cell hotspot detection, temperature delta callouts and review workflows."
+      "color": "#ff7a47",
+      "features": "False-color thermal scans, cell hotspot detection, temperature delta callouts and review workflows.",
+      "kpis": [
+        ["99.2%", "Site uptime"],
+        ["2", "Open alerts"],
+        ["+18.4°C", "Peak ΔT"]
+      ]
     },
     {
       "name": "Connected Ops",
       "title": "End-to-end connected site",
       "label": "Unified operations briefing",
       "badge": "Unified loop",
-      "color": "#c0a1ff",
-      "features": "Drone alerts, thermal reviews, field dispatches, block progress and approved client reporting in one loop."
+      "color": "#c8aeff",
+      "features": "Drone alerts, thermal reviews, field dispatches, block progress and approved client reporting in one loop.",
+      "kpis": [
+        ["99.2%", "Site uptime"],
+        ["2", "Open alerts"],
+        ["100%", "Synced loop"]
+      ]
     }
   ],
   "layers": [
@@ -245,7 +270,7 @@
       "name": "Protect existing operations",
       "when": "Continuous priority",
       "quarters": 3,
-      "color": "#ebedf2",
+      "color": "#eef1f6",
       "scope": [
         "Mobile reliability",
         "Offline synchronization",
@@ -256,26 +281,11 @@
       "outcome": "Crews can keep working throughout the transition."
     },
     {
-      "id": "Project 2",
-      "name": "SaaS architecture and Super Admin",
-      "when": "Proposed Q1–Q3 2027",
-      "quarters": 3,
-      "color": "#ff6633",
-      "scope": [
-        "Multi-tenant database and data isolation",
-        "Migrate Wick’d as Company 1",
-        "Super Admin, roles and permissions",
-        "Company onboarding and licensing"
-      ],
-      "needs": "Leadership approval, a company data model and tested migration safeguards.",
-      "outcome": "A second company can join without a separate software deployment."
-    },
-    {
-      "id": "Project 1A",
+      "id": "Phase 1A",
       "name": "Client subscriptions and administration",
       "when": "Proposed Q1 2027",
       "quarters": 1,
-      "color": "#549fff",
+      "color": "#5ea8ff",
       "scope": [
         "Subscription management",
         "Configurable feature access",
@@ -286,11 +296,11 @@
       "outcome": "Admins can change client access without an engineering release."
     },
     {
-      "id": "Project 1B",
+      "id": "Phase 1B",
       "name": "Drone and spatial integration",
       "when": "Discovery and development · Q1–Q2 2027",
       "quarters": 2,
-      "color": "#49e2c5",
+      "color": "#48e8cb",
       "scope": [
         "Processing workflows",
         "Sample files and formats",
@@ -299,6 +309,21 @@
       ],
       "needs": "Nate, Kyle, Quang and Savannah define deliverables, sample data, user experience and integration requirements before development.",
       "outcome": "A validated path from a survey file to an actionable site assessment."
+    },
+    {
+      "id": "Phase 2",
+      "name": "SaaS architecture and Super Admin",
+      "when": "Proposed Q1–Q3 2027",
+      "quarters": 3,
+      "color": "#ff703d",
+      "scope": [
+        "Multi-tenant database and data isolation",
+        "Migrate Wick’d as Company 1",
+        "Super Admin, roles and permissions",
+        "Company onboarding and licensing"
+      ],
+      "needs": "Leadership approval, a company data model and tested migration safeguards.",
+      "outcome": "A second company can join without a separate software deployment."
     }
   ],
   "notes": [
