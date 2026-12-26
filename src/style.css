@@ -393,7 +393,7 @@ h3 {
 }
 .heroText {
   position: absolute;
-  top: 292px;
+  top: 268px;
   left: 72px;
 }
 .eyebrow {
@@ -412,26 +412,26 @@ h3 {
   color: #ffffff69;
 }
 .heroText h1 {
-  font-size: 58px;
-  letter-spacing: -0.057em;
-  font-weight: 560;
-  line-height: 1.07;
-  margin: 0 0 18px;
+  font-size: 76px;
+  letter-spacing: -0.064em;
+  font-weight: 565;
+  line-height: 1.04;
+  margin: 0 0 24px;
 }
 .heroText em {
   font-style: normal;
   color: var(--o);
 }
 .heroText p {
-  width: 540px;
-  font-size: 21px;
-  color: #c4c9d4;
+  width: 615px;
+  font-size: 24px;
+  color: #cbd0da;
   line-height: 1.46;
-  letter-spacing: -0.018em;
+  letter-spacing: -0.02em;
 }
 .capability {
-  font-size: 16.5px;
-  font-weight: 520;
+  font-size: 18px;
+  font-weight: 525;
   letter-spacing: -0.025em;
 }
 .actionPill {
@@ -1656,7 +1656,7 @@ li svg {
   }
 }
 .heroText h1 {
-  letter-spacing: -0.057em;
+  letter-spacing: -0.064em;
 }
 .heroTelemetry {
   position: absolute;

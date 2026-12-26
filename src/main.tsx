@@ -347,18 +347,18 @@ function Hero() {
           understand every site with spatial intelligence, and spot maintenance
           needs early.
         </p>
-        <div className="flex gap-7 mt-9">
+        <div className="flex gap-8 mt-11">
           {layers.map((l, i) => {
             const I = layerIcons[i];
             return (
               <motion.div
                 key={l.name}
-                className="flex items-center gap-2.5 capability"
+                className="flex items-center gap-3 capability"
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: reduced ? 0 : 0.3 + i * 0.16 }}
               >
-                <I color={l.color} size={20} />
+                <I color={l.color} size={22} />
                 {l.name}
               </motion.div>
             );
