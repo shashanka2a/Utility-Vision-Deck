@@ -132,11 +132,11 @@
       ]
     },
     {
-      "name": "Solar O&M Contractor",
-      "code": "OM",
-      "tier": "Tenant 02 · Archetype example",
+      "name": "Solar Maintenance Co.",
+      "code": "SM",
+      "tier": "Tenant 02 · Example company",
       "color": "#5ea8ff",
-      "roles": "Admin · Leads · Owners",
+      "roles": "Admin · Supervisors · Owners",
       "apps": [
         "Mobile",
         "Dashboard",
@@ -146,7 +146,7 @@
         "Field Ops",
         "Aerial"
       ],
-      "controls": "Custom logo · Weekly summaries",
+      "controls": "Custom logo · Weekly reports",
       "storage": "Isolated DB & surveys",
       "schema": "tenant_om",
       "roleMatrix": [
@@ -157,16 +157,16 @@
           "portal": "Configure"
         },
         {
-          "role": "Site Leads",
+          "role": "Supervisors",
           "mobile": "Log & inspect",
           "dashboard": "Assigned sites",
           "portal": "—"
         },
         {
-          "role": "Asset Owners",
+          "role": "Owners",
           "mobile": "—",
           "dashboard": "—",
-          "portal": "Summaries & maps"
+          "portal": "Reports & maps"
         }
       ],
       "sampleTables": [
@@ -177,9 +177,9 @@
       ]
     },
     {
-      "name": "Utility EPC / Asset Owner",
-      "code": "EP",
-      "tier": "Tenant 03 · Archetype example",
+      "name": "Solar Farm Owner",
+      "code": "SF",
+      "tier": "Tenant 03 · Example company",
       "color": "#48e8cb",
       "roles": "Admin · Inspectors · Clients",
       "apps": [
@@ -192,7 +192,7 @@
         "Spatial",
         "Thermal"
       ],
-      "controls": "Report sign-off · Visibility rules",
+      "controls": "Report approvals · Client access",
       "storage": "Isolated DB & thermal",
       "schema": "tenant_epc",
       "roleMatrix": [
@@ -209,7 +209,7 @@
           "portal": "—"
         },
         {
-          "role": "Stakeholders",
+          "role": "Clients",
           "mobile": "—",
           "dashboard": "—",
           "portal": "Approved reports"

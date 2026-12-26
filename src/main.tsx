@@ -551,12 +551,11 @@ function Product({ printMode = false }: { printMode?: boolean }) {
                 <span className="appCardBody">
                   <strong>{a.name}</strong>
                   <small>{a.sub}</small>
-                  <span className="appCardMeta">
-                    <span className="appCardSite">{a.shortSite}</span>
-                    {!printMode && (
+                  {!printMode && (
+                    <span className="appCardMeta">
                       <em className="screenCountBadge">View ↗</em>
-                    )}
-                  </span>
+                    </span>
+                  )}
                 </span>
                 <ChevronRight className="appChevron" />
               </button>
@@ -581,9 +580,7 @@ function Product({ printMode = false }: { printMode?: boolean }) {
               style={theme(appColors[app])}
               onClick={() => setGalleryGroup(app)}
             >
-              <span>
-                {activeApp.name} · {activeApp.site}
-              </span>
+              <span>{activeApp.name}</span>
               <strong>View ↗</strong>
             </button>
           )}
@@ -621,7 +618,6 @@ function Product({ printMode = false }: { printMode?: boolean }) {
               src={pictures[app][0]}
               alt={activeApp.screens[0]}
               caption={activeApp.name}
-              badge={activeApp.site}
               className="soloLaptop"
               onClick={() => setGalleryGroup(app)}
             />
@@ -724,7 +720,7 @@ function Architecture({ printMode = false }: { printMode?: boolean }) {
       </p>
 
       <div className="saasCanvas">
-        <svg className="archLines" viewBox="0 0 1456 438" aria-hidden="true">
+        <svg className="archLines" viewBox="0 0 1456 400" aria-hidden="true">
           {positions.map((x, i) => (
             <Flow
               key={x}
@@ -757,9 +753,6 @@ function Architecture({ printMode = false }: { printMode?: boolean }) {
             <div className="rootTitle">Utility Vision</div>
             <small>Super Admin</small>
           </div>
-          <span className="rootCue">
-            View controls <ArrowUpRight size={14} />
-          </span>
         </button>
 
         <div className="tenantGrid">
@@ -814,13 +807,6 @@ function Architecture({ printMode = false }: { printMode?: boolean }) {
                     <ShieldCheck size={14} />
                     <p>{a.controls}</p>
                   </div>
-                </div>
-                <div className="tenantFoot">
-                  <Database size={13} />
-                  <span>{a.storage}</span>
-                  <span className="tenantInspect">
-                    Preview <ArrowUpRight size={13} />
-                  </span>
                 </div>
               </motion.button>
             );
