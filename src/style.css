@@ -680,14 +680,6 @@ h3 {
   width: 165px;
   border-radius: 26px;
 }
-.mobile .shot0 {
-  left: 111px;
-  rotate: -7deg;
-}
-.mobile .shot1 {
-  right: 111px;
-  rotate: 7deg;
-}
 .mobile .shot2 {
   width: 202px;
   border-radius: 31px;
@@ -1702,25 +1694,85 @@ li svg {
   align-items: center;
   justify-content: center;
 }
-.desktopFrame {
-  width: 676px;
-  aspect-ratio: 1440 / 900;
-  border-radius: 18px;
-  border: 3px solid #36363d;
-  overflow: hidden;
-  background: #141416;
-  box-shadow: 0 22px 62px #000c;
-  display: block;
-  transition: transform 0.3s;
+.laptopFrame {
+  width: 656px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  background: none;
+  border: 0;
+  transition: transform 0.3s ease;
 }
-.desktopFrame:hover {
+.laptopFrame:hover {
   transform: translateY(-5px);
 }
-.desktopFrame img {
+.laptopLid {
+  width: 604px;
+  padding: 13px 11px 11px;
+  border-radius: 17px 17px 5px 5px;
+  background: linear-gradient(180deg, #1b1d24, #0d0e12);
+  border: 2px solid #484b57;
+  box-shadow:
+    inset 0 1px 0 #ffffff24,
+    0 18px 46px #000b;
+  position: relative;
+}
+.laptopCam {
+  position: absolute;
+  top: 4.5px;
+  left: 50%;
+  translate: -50% 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #2e323d;
+  border: 1px solid #565b6b;
+}
+.laptopViewport {
+  width: 100%;
+  aspect-ratio: 1440 / 900;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #141416;
+  border: 1px solid #ffffff16;
+}
+.laptopViewport img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
+}
+.laptopBase {
+  width: 656px;
+  height: 14px;
+  border-radius: 2px 2px 13px 13px;
+  background: linear-gradient(
+    180deg,
+    #666b7a 0%,
+    #3d414d 45%,
+    #22252d 85%,
+    #181a20 100%
+  );
+  border-top: 1px solid #8a90a2;
+  position: relative;
+  box-shadow:
+    0 24px 48px -6px #000e,
+    0 8px 16px #0009;
+}
+.laptopBase::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: 86px;
+  height: 5px;
+  border-radius: 0 0 6px 6px;
+  background: #242730;
+  border: 1px solid #16181e;
+  border-top: 0;
 }
 .built .mobile {
   background: radial-gradient(ellipse, #ff5d2a1c, transparent 66%);
@@ -1763,6 +1815,7 @@ li svg {
   width: 192px;
   left: 52px;
   top: 26px;
+  rotate: 0deg;
   z-index: 1;
   filter: brightness(0.92);
 }
@@ -1770,6 +1823,7 @@ li svg {
   width: 192px;
   right: 52px;
   top: 26px;
+  rotate: 0deg;
   z-index: 1;
   filter: brightness(0.88);
 }

@@ -715,10 +715,16 @@ function Product() {
           ) : (
             <button
               aria-label={"Open " + apps[app].screens[0]}
-              className="desktopFrame"
+              className="laptopFrame"
               onClick={() => setScreen(0)}
             >
-              <img src={pictures[app][0]} alt={apps[app].screens[0]} />
+              <div className="laptopLid">
+                <span className="laptopCam" aria-hidden="true" />
+                <div className="laptopViewport">
+                  <img src={pictures[app][0]} alt={apps[app].screens[0]} />
+                </div>
+              </div>
+              <div className="laptopBase" aria-hidden="true" />
             </button>
           )}
         </motion.div>
