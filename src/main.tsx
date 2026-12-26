@@ -41,7 +41,6 @@ import {
   HardHat,
   Flame,
   UserRoundCog,
-  House,
   ChartNoAxesCombined,
 } from "lucide-react";
 import data from "./data.json";
@@ -767,18 +766,18 @@ function Architecture() {
 }
 
 const PREVIEW_BLOCKS = [
-  { name: "Q", acres: "31 ac", x: 823, y: 465, p: blocks[16].path },
-  { name: "P", acres: "18 ac", x: 814, y: 542, p: blocks[15].path },
-  { name: "J", acres: "16/32", x: 825, y: 654, p: blocks[9].path },
-  { name: "I", acres: "31 ac", x: 826, y: 749, p: blocks[8].path },
-  { name: "K", acres: "9 ac", x: 1090, y: 600, p: blocks[10].path },
-  { name: "M", acres: "21 ac", x: 1216, y: 712, p: blocks[12].path },
-  { name: "N", acres: "16 ac", x: 1372, y: 600, p: blocks[13].path },
+  { name: "Q", acres: "31 ac", x: 823, y: 465, p: blocks[16].path, label: false },
+  { name: "P", acres: "18 ac", x: 814, y: 542, p: blocks[15].path, label: true },
+  { name: "J", acres: "16/32", x: 825, y: 654, p: blocks[9].path, label: true },
+  { name: "I", acres: "31 ac", x: 826, y: 749, p: blocks[8].path, label: false },
+  { name: "K", acres: "9 ac", x: 1090, y: 600, p: blocks[10].path, label: true },
+  { name: "M", acres: "21 ac", x: 1216, y: 690, p: blocks[12].path, label: true },
+  { name: "N", acres: "16 ac", x: 1372, y: 600, p: blocks[13].path, label: true },
 ];
 
 const FLIGHT_PATH =
-  "M665 446 H980 V496 H665 V546 H965 V628 H990 V680 H665 V736 H990";
-const CREW_ROUTE_PATH = "M668 790 L668 654 L760 654";
+  "M665 496 H978 V548 H665 V628 H990 V682 H665";
+const CREW_ROUTE_PATH = "M664 714 L664 654 L826 654";
 
 function ServiceMapVisual({
   service,
@@ -791,7 +790,7 @@ function ServiceMapVisual({
   return (
     <div className={"serviceMap svcLayer" + service}>
       <svg
-        viewBox="605 408 905 398"
+        viewBox="605 464 905 260"
         preserveAspectRatio="xMidYMid slice"
         className="w-full h-full block"
         aria-label={m.badge}
@@ -924,25 +923,26 @@ function ServiceMapVisual({
                 key={b.name}
                 d={b.p}
                 fill={b.name === "J" ? "#ff6633" : "#ffffff"}
-                fillOpacity={b.name === "J" ? 0.16 : 0.03}
+                fillOpacity={b.name === "J" ? 0.14 : 0.03}
                 stroke={b.name === "J" ? "#ff7a49" : "#ffffff"}
-                strokeOpacity={b.name === "J" ? 0.95 : 0.28}
-                strokeWidth={b.name === "J" ? 2.6 : 1.2}
+                strokeOpacity={b.name === "J" ? 0.92 : 0.25}
+                strokeWidth={b.name === "J" ? 2.4 : 1.1}
               />
             ))}
             <g clipPath="url(#svcBlockJ)">
               <rect
                 x="651"
-                y="610"
+                y="611"
                 width="175"
-                height="90"
+                height="88"
                 fill="url(#svcHatchOrange)"
               >
                 {!reduced && (
                   <animate
                     attributeName="width"
-                    values="110;210;110"
-                    dur="6s"
+                    values="0;175;175;0"
+                    keyTimes="0;0.58;0.9;1"
+                    dur="4.6s"
                     repeatCount="indefinite"
                   />
                 )}
@@ -952,70 +952,89 @@ function ServiceMapVisual({
               d={CREW_ROUTE_PATH}
               fill="none"
               stroke="#ff9666"
-              strokeWidth="3.2"
-              strokeDasharray="10 8"
+              strokeOpacity=".55"
+              strokeWidth="2.4"
+              strokeDasharray="6 6"
               strokeLinecap="round"
-              className="pulsepath"
-              pathLength={100}
+              strokeLinejoin="round"
             />
-            <g transform="translate(760,654)">
+            <path
+              d={CREW_ROUTE_PATH}
+              fill="none"
+              stroke="#ffb28f"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              pathLength={100}
+              strokeDasharray="16 84"
+              className="pulsepath"
+            />
+            <g transform="translate(826,654)">
               {!reduced && (
-                <animateMotion
-                  dur="6s"
-                  repeatCount="indefinite"
-                  path="M0 0 H185 V28 H0 Z"
+                <circle
+                  className="mapPingRing"
+                  r="8"
+                  fill="none"
+                  stroke="#ff7a49"
+                  strokeWidth="2"
                 />
               )}
-              <circle r="18" fill="#ff6633" fillOpacity=".28" />
+              <circle r="13" fill="#ff6633" fillOpacity=".24" />
               <circle
-                r="8"
+                r="6.5"
                 fill="#ff6633"
                 stroke="#fff"
-                strokeWidth="2.5"
+                strokeWidth="2.2"
                 filter="url(#glow)"
               />
-            </g>
-            <g transform="translate(778,616)">
-              <rect
-                x="0"
-                y="-34"
-                width="180"
-                height="30"
-                rx="8"
-                fill="#0d0f14ee"
-                stroke="#ff6633"
+              <line
+                x1="0"
+                y1="-10"
+                x2="0"
+                y2="-40"
+                stroke="#ff8a5c"
                 strokeWidth="1.5"
               />
-              <circle cx="14" cy="-19" r="4" fill="#ff6633" />
+              <rect
+                x="-82"
+                y="-70"
+                width="164"
+                height="30"
+                rx="8"
+                fill="#0d1016f2"
+                stroke="#ff7a49"
+                strokeWidth="1.4"
+              />
+              <circle cx="-68" cy="-55" r="3.8" fill="#ff7a49" />
               <text
-                x="26"
-                y="-14"
+                x="-56"
+                y="-50"
                 fill="#ffffff"
-                fontSize="14"
+                fontSize="12.5"
                 fontWeight="600"
               >
-                Crew A · 4 ac logged
+                Crew A · +4 ac logged
               </text>
             </g>
-            <g transform="translate(1196,706)">
-              <circle r="14" fill="#49e2c5" fillOpacity=".2" />
-              <circle r="6" fill="#49e2c5" stroke="#fff" strokeWidth="2" />
+            <g transform="translate(1214,678)">
+              <circle r="11" fill="#49e2c5" fillOpacity=".2" />
+              <circle r="5.5" fill="#49e2c5" stroke="#fff" strokeWidth="2" />
               <rect
                 x="14"
                 y="-14"
-                width="138"
+                width="142"
                 height="28"
-                rx="7"
-                fill="#0d0f14e8"
-                stroke="#49e2c566"
+                rx="8"
+                fill="#0d1016f0"
+                stroke="#49e2c570"
                 strokeWidth="1.2"
               />
               <text
-                x="25"
-                y="5"
-                fill="#e8fdf8"
-                fontSize="13"
-                fontWeight="500"
+                x="26"
+                y="4.5"
+                fill="#e6fdf7"
+                fontSize="12.5"
+                fontWeight="550"
               >
                 GPS · Signed PDF
               </text>
@@ -1033,88 +1052,92 @@ function ServiceMapVisual({
                   fillOpacity={b.name === "J" ? 1 : 0.14}
                   stroke={b.name === "J" ? "#91c4ff" : "#549fff"}
                   strokeOpacity={b.name === "J" ? 1 : 0.78}
-                  strokeWidth={b.name === "J" ? 3 : 1.8}
+                  strokeWidth={b.name === "J" ? 3 : 1.7}
                 />
-                <rect
-                  x={b.x - 42}
-                  y={b.y - 13}
-                  width="84"
-                  height="26"
-                  rx="6"
-                  fill="#08101be8"
-                  stroke={b.name === "J" ? "#77b5ff" : "#549fff66"}
-                  strokeWidth="1.2"
-                />
-                <text
-                  x={b.x}
-                  y={b.y + 5}
-                  textAnchor="middle"
-                  fill="#fff"
-                  fontSize="13"
-                  fontWeight="600"
-                >
-                  {b.name} · {b.acres}
-                </text>
+                {b.label && (
+                  <>
+                    <rect
+                      x={b.x - 42}
+                      y={b.y - 13}
+                      width="84"
+                      height="26"
+                      rx="6"
+                      fill="#08101be8"
+                      stroke={b.name === "J" ? "#77b5ff" : "#549fff66"}
+                      strokeWidth="1.2"
+                    />
+                    <text
+                      x={b.x}
+                      y={b.y + 4.5}
+                      textAnchor="middle"
+                      fill="#fff"
+                      fontSize="12.5"
+                      fontWeight="600"
+                    >
+                      {b.name} · {b.acres}
+                    </text>
+                  </>
+                )}
               </g>
             ))}
-            {INVERTERS.filter(([x, y]) => y > 410 && y < 800 && x > 620).map(
+            {INVERTERS.filter(([x, y]) => y > 474 && y < 712 && x > 620).map(
               ([x, y], i) => (
                 <rect
                   key={i}
-                  x={x - 5}
-                  y={y - 5}
-                  width="10"
-                  height="10"
+                  x={x - 4.5}
+                  y={y - 4.5}
+                  width="9"
+                  height="9"
                   rx="2"
                   fill="#ffd24a"
                   stroke="#111"
-                  strokeWidth="1.4"
+                  strokeWidth="1.3"
                 />
               ),
             )}
-            {CULVERTS.filter(([x, y]) => y > 410 && y < 800 && x > 620).map(
+            {CULVERTS.filter(([x, y]) => y > 474 && y < 712 && x > 620).map(
               ([x, y], i) => (
                 <circle
                   key={i}
                   cx={x}
                   cy={y}
-                  r="5.5"
+                  r="5"
                   fill="#2cd4ff"
                   stroke="#08101b"
-                  strokeWidth="1.6"
+                  strokeWidth="1.5"
                 />
               ),
             )}
             <rect
               x="605"
-              y="408"
+              y="464"
               width="120"
-              height="398"
+              height="260"
               fill="url(#scanSweep)"
             >
               {!reduced && (
                 <animate
                   attributeName="x"
-                  values="520;1450"
+                  values="520;1460"
                   dur="4.4s"
                   repeatCount="indefinite"
                 />
               )}
             </rect>
-            <g transform="translate(1248,434)">
+            <g transform="translate(1254,482)">
               <rect
                 width="228"
-                height="32"
+                height="30"
                 rx="8"
-                fill="#09121ee8"
+                fill="#09121ef0"
                 stroke="#549fff80"
-                strokeWidth="1.4"
+                strokeWidth="1.3"
               />
               <text
                 x="14"
-                y="21"
+                y="20"
                 fill="#cde4ff"
-                fontSize="13"
+                fontSize="12.5"
                 fontWeight="600"
               >
                 337 ac · 19 blocks · Map live
@@ -1127,9 +1150,9 @@ function ServiceMapVisual({
           <g>
             <rect
               x="605"
-              y="408"
+              y="464"
               width="905"
-              height="398"
+              height="260"
               fill="url(#svcGrid)"
             />
             {PREVIEW_BLOCKS.map((b) => (
@@ -1144,20 +1167,20 @@ function ServiceMapVisual({
               />
             ))}
             <path
-              d="M998 548 C1035 512 1140 508 1175 552 C1195 578 1172 642 1135 662 C1088 680 1018 655 998 612 Z"
+              d="M998 548 C1035 516 1140 512 1175 552 C1195 578 1172 640 1135 658 C1088 674 1018 652 998 612 Z"
               fill="#49e2c5"
-              fillOpacity=".26"
+              fillOpacity=".24"
               stroke="#76ffe4"
-              strokeWidth="2.4"
+              strokeWidth="2.2"
               strokeDasharray="6 4"
             />
             <ellipse
               cx="940"
               cy="656"
               rx="42"
-              ry="28"
+              ry="26"
               fill="#ffae42"
-              fillOpacity=".32"
+              fillOpacity=".3"
               stroke="#ffbe63"
               strokeWidth="2"
               strokeDasharray="5 4"
@@ -1166,25 +1189,25 @@ function ServiceMapVisual({
               d={FLIGHT_PATH}
               fill="none"
               stroke="#b7fff0"
-              strokeWidth="2.4"
+              strokeWidth="2.2"
               strokeDasharray="8 7"
               strokeOpacity=".92"
             />
             {[
-              [665, 446],
-              [980, 446],
-              [980, 496],
-              [665, 546],
-              [965, 546],
+              [665, 496],
+              [978, 496],
+              [978, 548],
+              [665, 548],
+              [665, 628],
               [990, 628],
-              [665, 680],
-              [990, 736],
+              [990, 682],
+              [665, 682],
             ].map(([x, y], i) => (
               <circle
                 key={i}
                 cx={x}
                 cy={y}
-                r="4.5"
+                r="4"
                 fill="#fff"
                 stroke="#49e2c5"
                 strokeWidth="2"
@@ -1199,63 +1222,63 @@ function ServiceMapVisual({
                   path={FLIGHT_PATH}
                 />
               )}
-              <circle r="22" fill="#49e2c5" fillOpacity=".16" />
+              <circle r="20" fill="#49e2c5" fillOpacity=".16" />
               <line
-                x1="-12"
-                y1="-12"
-                x2="12"
-                y2="12"
+                x1="-11"
+                y1="-11"
+                x2="11"
+                y2="11"
                 stroke="#e8fff9"
-                strokeWidth="2.6"
+                strokeWidth="2.4"
               />
               <line
-                x1="12"
-                y1="-12"
-                x2="-12"
-                y2="12"
+                x1="11"
+                y1="-11"
+                x2="-11"
+                y2="11"
                 stroke="#e8fff9"
-                strokeWidth="2.6"
+                strokeWidth="2.4"
               />
               {[
-                [-12, -12],
-                [12, -12],
-                [-12, 12],
-                [12, 12],
+                [-11, -11],
+                [11, -11],
+                [-11, 11],
+                [11, 11],
               ].map(([rx, ry], i) => (
                 <circle
                   key={i}
                   cx={rx}
                   cy={ry}
-                  r="6"
+                  r="5.5"
                   fill="none"
                   stroke="#49e2c5"
-                  strokeWidth="2"
+                  strokeWidth="1.9"
                   strokeDasharray="5 3"
                 />
               ))}
-              <circle r="4.5" fill="#fff" />
+              <circle r="4" fill="#fff" />
             </g>
             <path
-              d="M1125 545 L1190 486 H1448"
+              d="M1132 542 L1190 499 H1450"
               fill="none"
               stroke="#76ffe4"
-              strokeWidth="2"
+              strokeWidth="1.8"
             />
             <rect
               x="1190"
-              y="454"
-              width="260"
-              height="32"
+              y="482"
+              width="258"
+              height="30"
               rx="8"
-              fill="#071a18ee"
+              fill="#071a18f2"
               stroke="#49e2c5"
-              strokeWidth="1.5"
+              strokeWidth="1.4"
             />
             <text
-              x="1205"
-              y="475"
+              x="1208"
+              y="502"
               fill="#d8fff6"
-              fontSize="13.5"
+              fontSize="13"
               fontWeight="600"
             >
               Overgrowth area · Review
@@ -1279,40 +1302,40 @@ function ServiceMapVisual({
               />
             ))}
             <g>
-              <circle cx="888" cy="656" r="88" fill="url(#thermalHot1)">
+              <circle cx="888" cy="656" r="82" fill="url(#thermalHot1)">
                 {!reduced && (
                   <animate
                     attributeName="r"
-                    values="78;98;78"
+                    values="74;92;74"
                     dur="2.8s"
                     repeatCount="indefinite"
                   />
                 )}
               </circle>
-              <circle cx="776" cy="542" r="54" fill="url(#thermalHot2)">
+              <circle cx="776" cy="542" r="52" fill="url(#thermalHot2)">
                 {!reduced && (
                   <animate
                     attributeName="r"
-                    values="48;60;48"
+                    values="46;58;46"
                     dur="3.4s"
                     repeatCount="indefinite"
                   />
                 )}
               </circle>
-              <circle cx="1222" cy="708" r="58" fill="url(#thermalHot2)" />
-              <circle cx="944" cy="466" r="38" fill="url(#thermalHot2)" />
+              <circle cx="1222" cy="676" r="50" fill="url(#thermalHot2)" />
+              <circle cx="944" cy="500" r="32" fill="url(#thermalHot2)" />
             </g>
             <rect
               x="605"
-              y="408"
+              y="464"
               width="905"
-              height="68"
+              height="52"
               fill="url(#thermSweep)"
             >
               {!reduced && (
                 <animate
                   attributeName="y"
-                  values="350;780"
+                  values="420;720"
                   dur="3.8s"
                   repeatCount="indefinite"
                 />
@@ -1320,66 +1343,66 @@ function ServiceMapVisual({
             </rect>
             <g transform="translate(888,656)">
               <circle
-                r="34"
+                r="32"
                 fill="none"
                 stroke="#fff"
-                strokeWidth="2.2"
+                strokeWidth="2.1"
                 strokeDasharray="10 6"
               />
-              <line x1="-46" y1="0" x2="-24" y2="0" stroke="#fff" strokeWidth="2" />
-              <line x1="24" y1="0" x2="46" y2="0" stroke="#fff" strokeWidth="2" />
-              <line x1="0" y1="-46" x2="0" y2="-24" stroke="#fff" strokeWidth="2" />
-              <line x1="0" y1="24" x2="0" y2="46" stroke="#fff" strokeWidth="2" />
+              <line x1="-44" y1="0" x2="-22" y2="0" stroke="#fff" strokeWidth="1.9" />
+              <line x1="22" y1="0" x2="44" y2="0" stroke="#fff" strokeWidth="1.9" />
+              <line x1="0" y1="-44" x2="0" y2="-22" stroke="#fff" strokeWidth="1.9" />
+              <line x1="0" y1="22" x2="0" y2="44" stroke="#fff" strokeWidth="1.9" />
               <path
-                d="M28 -28 L88 -90 H306"
+                d="M26 -26 L86 -88 H306"
                 fill="none"
                 stroke="#fff"
-                strokeWidth="2"
+                strokeWidth="1.9"
               />
               <rect
-                x="88"
-                y="-124"
-                width="244"
-                height="34"
+                x="86"
+                y="-120"
+                width="242"
+                height="32"
                 rx="8"
-                fill="#170a2cee"
+                fill="#170a2cf2"
                 stroke="#ff9c42"
-                strokeWidth="1.6"
+                strokeWidth="1.5"
               />
-              <circle cx="104" cy="-107" r="4.5" fill="#ffe14a" />
+              <circle cx="102" cy="-104" r="4.2" fill="#ffe14a" />
               <text
-                x="116"
-                y="-102"
+                x="114"
+                y="-99"
                 fill="#ffffff"
-                fontSize="14"
+                fontSize="13.5"
                 fontWeight="600"
               >
                 ΔT +18.4°C · Cell hotspot
               </text>
             </g>
-            <g transform="translate(1446,456)">
+            <g transform="translate(1446,502)">
               <rect
                 x="-12"
-                y="-18"
+                y="-20"
                 width="46"
-                height="218"
+                height="196"
                 rx="9"
-                fill="#0d071be8"
-                stroke="#ffffff35"
+                fill="#0d071bf0"
+                stroke="#ffffff38"
                 strokeWidth="1"
               />
-              <text x="11" y="-2" textAnchor="middle" fill="#fff" fontSize="11">
+              <text x="11" y="-4" textAnchor="middle" fill="#fff" fontSize="11" fontWeight="600">
                 68°C
               </text>
               <rect
                 x="4"
-                y="8"
+                y="6"
                 width="14"
-                height="164"
+                height="142"
                 rx="7"
                 fill="url(#thermalBar)"
               />
-              <text x="11" y="190" textAnchor="middle" fill="#c7b8e6" fontSize="11">
+              <text x="11" y="166" textAnchor="middle" fill="#c7b8e6" fontSize="11" fontWeight="550">
                 22°C
               </text>
             </g>
@@ -1423,13 +1446,12 @@ function Commercial() {
         </div>
       </Title>
       <p className="subtitle">
-        Companies can start with field reporting and expand into spatial
-        mapping, drone surveys and thermal inspections as their needs evolve.
+        Start with field reporting. Add maps, drones and thermal as you grow.
       </p>
       <div className="services">
         <div>
           <div className="kicker">Explore services</div>
-          <h2>What each service offers</h2>
+          <h2>What’s included</h2>
           {models.map((a, i) => {
             const Icon = serviceIcons[i];
             const active = service === i;
@@ -1460,65 +1482,46 @@ function Commercial() {
         </div>
         <div className="mock">
           <div className="mockHead">
-            <Logo size={30} />
-            UV Dashboard <span className="ml-auto">Simulated preview</span>
+            <Logo size={26} />
+            <strong>UV Dashboard</strong>
+            <span className="headSep" />
+            <span className="headSite">Tupelo Solar</span>
+            <div className="ml-auto flex items-center gap-3">
+              <span className="headEnabled">
+                <CheckCheck size={14} /> Access enabled
+              </span>
+              <span className="headBadge">Simulated preview</span>
+            </div>
           </div>
-          <div className="mockBody">
-            <aside>
-              <div className="navDim">
-                <House size={17} />
-                Overview
+          <motion.div
+            key={service}
+            initial={{ opacity: 0.35, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reduced ? 0 : 0.3 }}
+            className="preview"
+          >
+            <div className="previewTitleRow">
+              <ActiveIcon size={22} color={m.color} />
+              <h2>{m.title}</h2>
+              <span className="previewTierPill">{m.badge}</span>
+            </div>
+            <div className="serviceMapWrap">
+              <ServiceMapVisual service={service} reduced={!!reduced} />
+              <div className="kpiOverlay">
+                {m.kpis.map(([val, lbl]) => (
+                  <div key={lbl}>
+                    <strong>{val}</strong>
+                    <span>{lbl}</span>
+                  </div>
+                ))}
               </div>
-              {models.map((item, i) => {
-                const Icon = serviceIcons[i];
-                return (
-                  <button
-                    key={item.name}
-                    style={theme(item.color)}
-                    className={service === i ? "highlight" : ""}
-                    onClick={() => select(i)}
-                  >
-                    <Icon size={17} />
-                    {item.name}
-                  </button>
-                );
-              })}
-            </aside>
-            <motion.div
-              key={service}
-              initial={{ opacity: 0.35, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: reduced ? 0 : 0.32 }}
-              className="preview"
-            >
-              <div className="flex items-center justify-between">
-                <span className="kicker">Tupelo Solar</span>
-                <small>
-                  <CheckCheck size={15} /> Access enabled
-                </small>
-              </div>
-              <div className="flex items-center gap-3 mt-1 mb-3">
-                <ActiveIcon size={24} color={m.color} />
-                <h2>{m.title}</h2>
-              </div>
-              <div className="serviceMapWrap">
-                <ServiceMapVisual service={service} reduced={!!reduced} />
-                <div className="kpiOverlay">
-                  {m.kpis.map(([val, lbl]) => (
-                    <div key={lbl}>
-                      <strong>{val}</strong>
-                      <span>{lbl}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <button onClick={() => show(true)} className="assessment">
-                <FileCheck2 />
-                {m.label}
-                <ArrowUpRight className="ml-auto" />
-              </button>
-            </motion.div>
-          </div>
+            </div>
+            <button onClick={() => show(true)} className="assessment">
+              <FileCheck2 />
+              {m.label}
+              <ArrowUpRight className="ml-auto" />
+            </button>
+          </motion.div>
         </div>
       </div>
       {report && (
@@ -1555,9 +1558,7 @@ function Roadmap() {
     <div className="page roadmap">
       <Title i={4} />
       <p className="subtitle">
-        Our next phase focuses on expanding the platform to support multiple
-        companies, introducing subscription-based services and preparing for
-        drone integration.
+        Multi-tenant SaaS, subscription tiers and drone readiness—in parallel.
       </p>
       <div className="masterRoad">
         <div className="roadLeft">
