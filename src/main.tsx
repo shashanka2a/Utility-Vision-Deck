@@ -1408,8 +1408,8 @@ function Commercial() {
         </button>
       </Title>
       <p className="subtitle">
-        Start with core field reporting, then unlock spatial intelligence, drone
-        surveys and thermal inspections as add-on subscriptions.
+        Each service can be offered independently or bundled to match what a
+        client needs.
       </p>
       <div className="services">
         <div className="servicesNav">
@@ -1449,11 +1449,6 @@ function Commercial() {
         </div>
         <div className="mock">
           <div className="mockHead">
-            <span className="winDots" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
             <Logo size={22} />
             <strong>UV Dashboard</strong>
             <span className="headSep" />

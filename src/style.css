@@ -2779,19 +2779,6 @@ li svg {
   border-bottom: 1px solid #ffffff1a;
   font-size: 14.5px;
 }
-.winDots {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-right: 4px;
-}
-.winDots i {
-  display: block;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.16);
-}
 .revenue .mockHead strong {
   font-weight: 640;
   color: #f4f6fa;
