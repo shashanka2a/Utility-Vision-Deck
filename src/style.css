@@ -565,17 +565,19 @@ h3 {
 
 .heroCue {
   position: absolute;
-  right: 70px;
+  right: 126px;
+  translate: 50% 0;
   bottom: 92px;
   z-index: 9;
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 8px 14px;
-  min-height: 40px;
+  gap: 7px;
+  padding: 7px 12px;
+  min-height: 38px;
   border-radius: 99px;
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 520;
+  white-space: nowrap;
   color: #cfd5df;
   background: rgba(10, 12, 16, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -635,8 +637,6 @@ h3 {
 
 .built .appList button > svg:first-child {
   color: var(--accent);
-  align-self: flex-start;
-  margin-top: 3px;
 }
 
 .appCardBody {
@@ -658,25 +658,6 @@ h3 {
   font-size: 14px;
   color: var(--dim);
   font-weight: 450;
-}
-
-.appCardMeta {
-  margin-top: 6px;
-  padding-top: 7px;
-  border-top: 1px solid rgba(255, 255, 255, 0.09);
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 8px;
-}
-
-.screenCountBadge {
-  font-style: normal;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: color-mix(in srgb, var(--accent) 82%, white);
-  white-space: nowrap;
-  flex-shrink: 0;
 }
 
 .appChevron {
@@ -2135,160 +2116,6 @@ h3 {
 }
 
 /* =========================================================
-   Slide 06 — Closing / Proof & Next Steps
-   ========================================================= */
-.closingBg {
-  filter: brightness(0.42) saturate(0.85);
-}
-
-.closingShade {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(6, 7, 11, 0.88) 0%, rgba(8, 10, 15, 0.72) 50%, rgba(5, 6, 10, 0.94) 100%),
-    linear-gradient(90deg, rgba(5, 7, 11, 0.78), rgba(5, 7, 11, 0.35));
-}
-
-.closingPage {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.closingPage > .kicker {
-  font-size: 12.5px;
-  margin-bottom: 10px;
-}
-
-.closingPage h1 {
-  font-weight: 580;
-  font-size: 56px;
-  line-height: 1.06;
-  letter-spacing: -0.052em;
-}
-
-.closingLead {
-  max-width: 900px;
-  margin-top: 12px;
-  font-size: 21px;
-  color: #cbd1dc;
-}
-
-.proofGrid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-top: 30px;
-}
-
-.proofCard {
-  padding: 20px 22px;
-  border-radius: 16px;
-  background: rgba(14, 16, 23, 0.84);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-top: 3px solid var(--accent);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.proofCard strong {
-  font-size: 40px;
-  font-weight: 640;
-  letter-spacing: -0.045em;
-  line-height: 1.05;
-  color: #ffffff;
-  font-variant-numeric: tabular-nums;
-}
-
-.proofCard span {
-  font-size: 16px;
-  font-weight: 600;
-  color: color-mix(in srgb, var(--accent) 82%, white);
-  margin-top: 2px;
-}
-
-.proofCard small {
-  font-size: 13px;
-  line-height: 1.38;
-  color: #b4bbc8;
-  margin-top: 2px;
-}
-
-.nextStepsHead {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 30px 0 14px;
-}
-
-.nextStepsHead h2 {
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: #f4f6fa;
-}
-
-.decisionGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-
-.decisionCard {
-  padding: 20px 22px;
-  border-radius: 16px;
-  background: rgba(16, 18, 25, 0.86);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.decisionTag {
-  font-size: 11px;
-  font-weight: 680;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--accent) 86%, white);
-}
-
-.decisionCard h3 {
-  font-size: 20px;
-  font-weight: 610;
-  color: #ffffff;
-}
-
-.decisionCard p {
-  font-size: 14.5px;
-  line-height: 1.44;
-  color: #c8ceda;
-}
-
-.closingFoot {
-  margin-top: auto;
-  padding: 22px 0 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.closingActions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.closingDisclaimer {
-  font-size: 13px;
-  color: #a9b0bc;
-}
-
-/* =========================================================
    Dialogs, Gallery, Overview & Shortcuts
    ========================================================= */
 dialog {
@@ -2667,6 +2494,7 @@ dialog::backdrop {
     position: relative;
     right: auto;
     bottom: auto;
+    translate: none;
     align-self: flex-start;
     margin-top: 20px;
     min-height: 44px;
@@ -2679,14 +2507,12 @@ dialog::backdrop {
     padding: 22px 20px 28px;
   }
 
-  main.compactStage .title h1,
-  main.compactStage .closingPage h1 {
+  main.compactStage .title h1 {
     font-size: clamp(28px, 6.8vw, 40px);
     line-height: 1.1;
   }
 
-  main.compactStage .subtitle,
-  main.compactStage .closingLead {
+  main.compactStage .subtitle {
     font-size: 16px;
     margin-top: 10px;
   }
@@ -2926,41 +2752,6 @@ dialog::backdrop {
     padding: 20px;
   }
 
-  /* Slide 06 stacked */
-  main.compactStage .closingSlide .closingPage {
-    padding: 22px 0 0;
-  }
-
-  main.compactStage .proofGrid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    margin-top: 20px;
-  }
-
-  main.compactStage .proofCard {
-    padding: 14px 16px;
-  }
-
-  main.compactStage .proofCard strong {
-    font-size: 28px;
-  }
-
-  main.compactStage .decisionGrid {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  main.compactStage .closingActions {
-    width: 100%;
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  main.compactStage .closingBtn {
-    min-height: 48px;
-    width: 100%;
-  }
-
   /* Sticky compact footer */
   main.compactStage footer {
     position: sticky;
@@ -3046,7 +2837,7 @@ dialog::backdrop {
 }
 
 /* =========================================================
-   Print Export — All 6 Slides as 16:9 Landscape PDF Pages
+   Print Export — All 5 Slides as 16:9 Landscape PDF Pages
    ========================================================= */
 @page {
   size: 1600px 900px;
@@ -3113,9 +2904,5 @@ dialog::backdrop {
   .printSlide .page {
     print-color-adjust: exact !important;
     -webkit-print-color-adjust: exact !important;
-  }
-
-  .printDeck .screenCountBadge {
-    display: none !important;
   }
 }

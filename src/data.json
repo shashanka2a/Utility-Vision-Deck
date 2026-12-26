@@ -4,16 +4,14 @@
     "A Working Foundation at Wick’d",
     "Scaling Utility Vision Beyond Wick’d",
     "Modular Services on One Platform",
-    "2027 Product & Engineering Roadmap",
-    "From Foundation to Multi-Tenant SaaS"
+    "2027 Product & Engineering Roadmap"
   ],
   "chapters": [
     "The vision",
     "Current product",
     "Platform architecture",
     "Service offerings",
-    "Engineering roadmap",
-    "Proof & next steps"
+    "Engineering roadmap"
   ],
   "apps": [
     {
@@ -427,55 +425,5 @@
       "needs": "Signed-off tenancy architecture and a tested data migration plan.",
       "outcome": "New companies launch in isolated workspaces with zero separate deployments."
     }
-  ],
-  "closing": {
-    "kicker": "Foundation & next steps",
-    "lead": "Utility Vision already runs real field operations inside Wick’d—now ready to evolve into a modular multi-tenant SaaS platform.",
-    "metrics": [
-      {
-        "value": "3",
-        "label": "Integrated apps",
-        "detail": "Mobile, Dashboard & Client Portal on one database",
-        "color": "#ff6b35"
-      },
-      {
-        "value": "24",
-        "label": "Product screens",
-        "detail": "18 core screens + 6 spatial map prototype views",
-        "color": "#5ea8ff"
-      },
-      {
-        "value": "337 ac",
-        "label": "Mapped prototype",
-        "detail": "19 solar blocks modeled in Tupelo Solar overlay",
-        "color": "#48e8cb"
-      },
-      {
-        "value": "4",
-        "label": "Modular services",
-        "detail": "Field Ops live today; Spatial, Aerial & Thermal planned",
-        "color": "#c084fc"
-      }
-    ],
-    "nextSteps": [
-      {
-        "tag": "Decision 01",
-        "title": "Confirm SaaS architecture",
-        "detail": "Align on tenant isolation, schema strategy and Super Admin permission boundaries.",
-        "color": "#ff6b35"
-      },
-      {
-        "tag": "Decision 02",
-        "title": "Define service tiers",
-        "detail": "Lock module bundles, approval gates and client portal visibility rules for Q1.",
-        "color": "#48e8cb"
-      },
-      {
-        "tag": "Decision 03",
-        "title": "Greenlight pilot datasets",
-        "detail": "Select sample RGB and thermal drone flights to validate Q2–Q3 inspection views.",
-        "color": "#5ea8ff"
-      }
-    ]
-  }
+  ]
 }

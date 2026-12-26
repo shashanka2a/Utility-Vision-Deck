@@ -42,9 +42,6 @@ import {
   Flame,
   UserRoundCog,
   ChartNoAxesCombined,
-  Printer,
-  RotateCcw,
-  Flag,
 } from "lucide-react";
 import data from "./data.json";
 import blocks from "./blocks.json";
@@ -56,7 +53,6 @@ const {
   titles,
   models,
   tracks,
-  closing,
 } = data;
 
 const TOTAL_SLIDES = titles.length;
@@ -551,11 +547,6 @@ function Product({ printMode = false }: { printMode?: boolean }) {
                 <span className="appCardBody">
                   <strong>{a.name}</strong>
                   <small>{a.sub}</small>
-                  {!printMode && (
-                    <span className="appCardMeta">
-                      <em className="screenCountBadge">View ↗</em>
-                    </span>
-                  )}
                 </span>
                 <ChevronRight className="appChevron" />
               </button>
@@ -1917,90 +1908,6 @@ function Roadmap({
   );
 }
 
-function Closing({
-  onRestart,
-  printMode = false,
-}: {
-  onRestart?: () => void;
-  printMode?: boolean;
-}) {
-  return (
-    <div className="hero closingSlide">
-      <img
-        className="heroBg closingBg"
-        src={media["aerial.png"]}
-        alt=""
-        aria-hidden="true"
-      />
-      <div className="closingShade" />
-      <div className="page closingPage">
-        <span className="kicker">{closing.kicker}</span>
-        <h1>{titles[5]}</h1>
-        <p className="subtitle closingLead">{closing.lead}</p>
-
-        <div className="proofGrid">
-          {closing.metrics.map((item) => (
-            <div
-              key={item.label}
-              className="proofCard"
-              style={theme(item.color)}
-            >
-              <strong>{item.value}</strong>
-              <span>{item.label}</span>
-              <small>{item.detail}</small>
-            </div>
-          ))}
-        </div>
-
-        <div className="nextStepsHead">
-          <Flag size={16} color="#ff6b35" />
-          <h2>Next steps & key decisions</h2>
-        </div>
-        <div className="decisionGrid">
-          {closing.nextSteps.map((step) => (
-            <div
-              key={step.tag}
-              className="decisionCard"
-              style={theme(step.color)}
-            >
-              <span className="decisionTag">{step.tag}</span>
-              <h3>{step.title}</h3>
-              <p>{step.detail}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="closingFoot">
-          {!printMode && (
-            <div className="closingActions">
-              <button
-                type="button"
-                className="outline closingBtn"
-                onClick={onRestart}
-              >
-                <RotateCcw size={16} />
-                Restart deck
-              </button>
-              <button
-                type="button"
-                className="primary closingBtn"
-                onClick={() => window.print()}
-              >
-                <Printer size={16} />
-                Print / Export PDF
-              </button>
-            </div>
-          )}
-          <span className="closingDisclaimer">
-            Product screens & prototype scope are illustrated locally · No
-            pricing or delivery dates committed.
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function App() {
   const [slide, setSlide] = useState<number>(readInitialHashSlide);
   const [overview, setOverview] = useState(false);
@@ -2158,7 +2065,6 @@ function App() {
       loopPaused={loopPaused}
       onToggleLoop={toggleLoop}
     />,
-    <Closing key="closing" onRestart={() => go(0)} />,
   ];
 
   const overviewIcons = [
@@ -2167,7 +2073,6 @@ function App() {
     Layers3,
     SquareStack,
     ChartNoAxesCombined,
-    Flag,
   ];
 
   return (
@@ -2302,7 +2207,7 @@ function App() {
               <h2>Keyboard shortcuts</h2>
               {[
                 ["←   →", "Previous / next slide"],
-                ["1 – 6", "Jump to a slide"],
+                ["1 – 5", "Jump to a slide"],
                 ["O", "Slide overview"],
                 ["F", "Fullscreen"],
                 ["Esc", "Dismiss panel"],
@@ -2331,7 +2236,6 @@ function App() {
             printMode
           />,
           <Roadmap key="p4" loopPaused onToggleLoop={() => {}} printMode />,
-          <Closing key="p5" printMode />,
         ].map((el, i) => (
           <div className="printSlide" key={i}>
             <div className="printHeader">
