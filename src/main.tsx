@@ -1540,10 +1540,12 @@ function Roadmap() {
                 <small>Team &amp; Lead</small>
                 <p>{t.owners}</p>
               </div>
-              <div>
-                <small>Outcome</small>
-                <p>{t.outcome}</p>
-              </div>
+              {"outcome" in t && t.outcome && (
+                <div>
+                  <small>Outcome</small>
+                  <p>{t.outcome}</p>
+                </div>
+              )}
             </div>
           </motion.div>
 
@@ -1783,11 +1785,13 @@ function App() {
               </Tool>
             </div>
             <h3>{titles[slide]}</h3>
-            <p>{notes[slide]}</p>
-            <small>
-              ≈ {Math.round(notes[slide].split(" ").length / 2.15)} seconds · N
-              to hide
-            </small>
+            <p>{notes[slide] ?? "No presenter notes for this slide yet."}</p>
+            {notes[slide] && (
+              <small>
+                ≈ {Math.round(notes[slide].split(" ").length / 2.15)} seconds ·
+                N to hide
+              </small>
+            )}
           </aside>
         )}
         {overview && (
