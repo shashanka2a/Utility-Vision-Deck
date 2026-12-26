@@ -273,63 +273,103 @@
   "tracks": [
     {
       "id": "Track 0",
-      "name": "Keep today’s operations running smoothly",
-      "when": "Ongoing priority",
+      "name": "Core App Stability & Bugs",
+      "when": "Continuous",
+      "gate": "Active · Top priority",
+      "start": 0,
       "quarters": 3,
+      "dashed": false,
+      "barLabel": "Continuous · Always first",
       "color": "#eef1f6",
+      "owners": "Engineering · Coord: Savannah",
       "scope": [
-        "Reliable mobile app in the field",
-        "Smooth offline syncing",
-        "Accurate job and GPS records",
-        "Everyday speed and bug fixes"
+        "Protect daily logs, photo uploads & offline sync",
+        "Preempts active feature sprints when crews are impacted"
       ],
-      "needs": "Regular feedback from crews working out on real sites.",
-      "outcome": "Crews never lose momentum while we build the next version."
     },
     {
-      "id": "Phase 1A",
-      "name": "Client subscriptions and admin controls",
-      "when": "Proposed Q1 2027",
+      "id": "Project 1A",
+      "name": "Client Portal Tiers & Admin",
+      "when": "Q1 2027",
+      "gate": "Gated on 1B Spec-Lock",
+      "start": 0,
       "quarters": 1,
+      "dashed": false,
+      "barLabel": "Q1 · Tier UI",
       "color": "#5ea8ff",
+      "owners": "Engineering · Spec: Savannah, Quang",
       "scope": [
-        "Simple subscription setup",
-        "Toggle features per company or client",
-        "Review and approve before sharing",
-        "Cleaner, curated client views"
+        "Internal approval gating before client visibility",
+        "Client UI for Aerial, Thermal & future Acoustic views"
       ],
-      "needs": "Quick alignment on roles and who signs off on what clients see.",
-      "outcome": "Teams can turn services on or off without waiting on a code release."
     },
     {
-      "id": "Phase 1B",
-      "name": "Drone and spatial intelligence setup",
-      "when": "Discovery & build · Q1–Q2 2027",
+      "id": "Project 1B",
+      "name": "Drone Pipeline & Field Ops",
+      "when": "Jan – Q2 2027",
+      "gate": "Discovery & FAA Prep",
+      "start": 0,
       "quarters": 2,
+      "dashed": false,
+      "barLabel": "Discovery · FAA prep · Pipeline",
       "color": "#48e8cb",
+      "owners": "Lead: Kyle · Field: Gavin, Andrew · Arch: Quang",
       "scope": [
-        "Confirm drone file formats and workflow",
-        "Test with real sample survey data",
-        "Bring spatial intelligence maps into the product",
-        "Add thermal imaging and clear inspection views"
+        "Complete FAA licensing prep & stockpile crew flight data",
+        "Lock processing pipeline (3rd-party vs. in-house)"
       ],
-      "needs": "Nate, Kyle, Quang and Savannah share sample files, goals and what a great report looks like before we start building.",
-      "outcome": "A clear, reliable path from a drone flight to useful site insights."
     },
     {
-      "id": "Phase 2",
-      "name": "Multi-tenant SaaS & Super Admin",
-      "when": "Proposed Q1–Q3 2027",
+      "id": "Project 2",
+      "name": "Multi-Tenant SaaS & Super Admin",
+      "when": "Q1 – Q3 2027",
+      "gate": "Concurrent Schema",
+      "start": 0,
       "quarters": 3,
+      "dashed": false,
+      "barLabel": "Schema → Multi-tenant SaaS",
       "color": "#ff703d",
+      "owners": "Arch: Quang · Ops: Savannah · Engineering",
       "scope": [
-        "Multi-tenancy so every company’s data stays private",
-        "Move Wick’d on as our first tenant",
-        "Super Admin console, roles and permissions",
-        "Self-contained onboarding for new companies"
+        "Separate UV Super Admin from Wick’d workspace",
+        "Cross-company analytics, onboarding & support tools"
       ],
-      "needs": "Leadership sign-off on the SaaS direction and careful migration testing.",
-      "outcome": "Onboarding a new solar company takes minutes—no separate app to maintain."
+    },
+    {
+      "id": "Improvements",
+      "name": "UV Improvements List",
+      "when": "Rolling",
+      "gate": "Standby filler queue",
+      "start": 0,
+      "quarters": 3,
+      "dashed": true,
+      "barLabel": "Rolling · Filler queue",
+      "color": "#c8aeff",
+      "owners": "Queue: Savannah · Engineering",
+      "scope": [
+        "Prioritized UX and workflow refinements",
+        "Covers both internal field tools and portal views",
+        "Pulled only when P1 bugs are zero & core builds pause"
+      ],
+      "outcome": "Steady polish without derailing core roadmap velocity."
+    },
+    {
+      "id": "CEO Track",
+      "name": "AeroTerra & CEO Vision",
+      "when": "Jan 2027 & Rolling",
+      "gate": "Direction gate",
+      "start": 0,
+      "quarters": 3,
+      "dashed": true,
+      "barLabel": "Jan gate · Rolling after sign-off",
+      "color": "#f5b951",
+      "owners": "Decision: Nate · Brief: Quang, Savannah",
+      "scope": [
+        "Consolidate AeroTerra umbrella brand (Wick’d, UV, Drones, Civil)",
+        "Add additional CEO-directed company tech tasks",
+        "Enters schedule only after written scope sign-off"
+      ],
+      "outcome": "Clear umbrella web presence aligned with leadership vision."
     }
   ],
   "notes": [
@@ -337,6 +377,5 @@
     "Here is what is already up and running at Wick’d. Crews log daily work offline, capture GPS-backed metrics and sign reports in the Mobile App. Managers track progress in the Management Dashboard, and clients check updates in the Client Portal. All three share one foundation, so we can build on what already works instead of starting over.",
     "With multi-tenancy, every company shares the same SaaS platform while keeping its own private workspace. Utility Vision’s Super Admin sits on top to handle setup, billing, access and support. Wick’d is Tenant 01, and each company only ever sees its own people, projects and data.",
     "Instead of shipping separate products, we can offer four straightforward service tiers inside the UV Dashboard preview: Field Ops, Spatial, Aerial and Thermal. Every company starts with Field Ops for offline logs, GPS tracking and signed reports. From there, they can layer on spatial intelligence maps, drone vegetation checks and thermal imaging as they need them—without waiting on engineering.",
-    "We’ll keep today’s mobile app rock-solid the whole way through. In Q1, we can kick off client subscriptions and multi-tenancy planning while the drone team aligns on sample files and what a great assessment looks like. Every phase gets us closer to serving our second, tenth and hundredth solar company smoothly."
   ]
 }

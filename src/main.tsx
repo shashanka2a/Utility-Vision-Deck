@@ -1455,70 +1455,117 @@ function Commercial() {
 }
 
 function Roadmap() {
-  const [track, set] = useState(1),
+  const [track, set] = useState(2),
     t = tracks[track];
+  const waterfall = [
+    ["P1", "Live bugs", "Preempts sprints", "#eef1f6"],
+    ["P2", "Core 1 & 2", "Primary build", "#ff703d"],
+    ["P3a", "Improvements", "Filler queue", "#c8aeff"],
+    ["P3b*", "CEO / AeroTerra", "After sign-off", "#f5b951"],
+  ] as const;
   return (
     <div className="page roadmap">
       <Title i={4} />
       <p className="subtitle">
-        We can build the SaaS foundation and subscriptions together while the
-        drone team aligns on what they need.
+        Protect field reliability first, lock drone specs in Q1, and build
+        multi-tenancy into the schema from day one.
       </p>
-      <div className="roadGrid">
-        <div>
+      <div className="masterRoad">
+        <div className="roadLeft">
           <div className="roadHeader">
-            <span>Proposed workstreams</span>
+            <span>Workstream</span>
             <div>
               <span>Q1 2027</span>
               <span>Q2 2027</span>
               <span>Q3 2027</span>
             </div>
           </div>
-          {tracks.map((a, i) => (
-            <button
-              className="track"
-              style={theme(a.color)}
-              aria-pressed={track === i}
-              key={i}
-              onClick={() => set(i)}
-            >
-              <div>
-                <small>{a.id}</small>
-                {a.name}
-              </div>
-              <div className="barGrid">
-                <motion.div
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ duration: 1 + i * 0.14, ease: "easeOut" }}
-                  style={{ width: (a.quarters / 3) * 100 + "%" }}
-                >
-                  {a.id === "Track 0"
-                    ? "Continuous"
-                    : a.id === "Phase 1B"
-                      ? "Discovery → development"
-                      : ""}
-                  {a.id === "Track 0" && <ArrowRight size={18} />}
-                </motion.div>
-              </div>
-            </button>
-          ))}
+          <div className="trackList">
+            {tracks.map((a, i) => (
+              <button
+                className={"track " + (a.dashed ? "dashed" : "")}
+                style={theme(a.color)}
+                aria-pressed={track === i}
+                key={a.id}
+                onClick={() => set(i)}
+              >
+                <div className="trackMeta">
+                  <small>{a.id}</small>
+                  <strong>{a.name}</strong>
+                </div>
+                <div className="barGrid">
+                  <motion.div
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{
+                      duration: 0.65 + i * 0.08,
+                      ease: "easeOut",
+                    }}
+                    style={{ width: (a.quarters / 3) * 100 + "%" }}
+                  >
+                    <span>{a.barLabel}</span>
+                    {a.id === "Track 0" && <ArrowRight size={14} />}
+                  </motion.div>
+                </div>
+              </button>
+            ))}
+          </div>
+          <div className="specGateBar">
+            <span className="gateTag">Priority Gate</span>
+            <p>
+              <strong>Drone-to-UV Spec-Lock:</strong> Kyle, Nate, Quang &amp;
+              Savannah (+ Gavin) lock tier deliverables, processing pipeline,
+              ingestion &amp; map UX before coding Project 1A views.
+            </p>
+          </div>
         </div>
-        <motion.div
-          className="workDetail"
-          style={theme(t.color)}
-          key={track}
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
-          <div className="kicker">{t.id}</div>
-          <h3>{t.when}</h3>
-          <List rows={t.scope} />
-          <small>Depends on</small>
-          <p>{t.needs}</p>
-          <small>Expected outcome</small>
-          <p>{t.outcome}</p>
-        </motion.div>
+
+        <div className="roadRight">
+          <motion.div
+            className="workDetail"
+            style={theme(t.color)}
+            key={t.id}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <div className="detailTop">
+              <span className="kicker">{t.id}</span>
+              <span className="gatePill">{t.gate}</span>
+            </div>
+            <h3>{t.when}</h3>
+            <List rows={t.scope} />
+            <div className="detailFoot">
+              <div>
+                <small>Team &amp; Lead</small>
+                <p>{t.owners}</p>
+              </div>
+              <div>
+                <small>Outcome</small>
+                <p>{t.outcome}</p>
+              </div>
+            </div>
+          </motion.div>
+
+          <div className="execRules">
+            <div className="archRule">
+              <LockKeyhole size={14} />
+              <span>
+                <strong>Upfront rule:</strong> Attach Project 1 tiers to Project
+                2’s <code>Company ID</code> from day one — zero rework later.
+              </span>
+            </div>
+            <div className="waterfallGrid">
+              {waterfall.map(([code, label, note, col]) => (
+                <div key={code} style={theme(col)}>
+                  <b>{code}</b>
+                  <strong>{label}</strong>
+                  <span>{note}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
