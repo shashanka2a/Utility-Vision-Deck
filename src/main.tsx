@@ -694,19 +694,18 @@ function Product() {
     <div className="page built">
       <Title i={1} />
       <p className="subtitle">
-        Utility Vision already connects field crews, management and clients
-        through a shared operational system.
+        Field crews, management and clients on one shared system.
       </p>
       <div className="ecosystem">
         <svg viewBox="0 0 1456 505" className="absolute inset-0">
-          <Flow d="M362 142H412 Q442 142 442 172 V222 Q442 252 472 252 H500" />
-          <Flow d="M500 252 H362" color="#61a5ff" delay={-0.5} />
+          <Flow d="M362 142H418 Q444 142 444 168 V226 Q444 252 470 252 H520" />
+          <Flow d="M520 252 H362" color="#61a5ff" delay={-0.5} />
           <Flow
-            d="M500 252 H472 Q442 252 442 282 V332 Q442 362 412 362 H362"
+            d="M520 252 H470 Q444 252 444 278 V336 Q444 362 418 362 H362"
             color="#50dfc1"
             delay={-1.3}
           />
-          <Flow d="M584 252H800" color={layers[app].color} />
+          <Flow d="M624 252H790" color={layers[app].color} />
         </svg>
         <div className="appList">
           {apps.map((a, i) => {
@@ -810,22 +809,10 @@ function Architecture() {
       .slice(0, count)
       .map((_, i) => 728 + gap * (i - (count - 1) / 2));
   const pillars = [
-    [Layers3, "Shared codebase", "One release upgrades every company at once."],
-    [
-      LockKeyhole,
-      "Row-level isolation",
-      "Tenant ID enforced in the database and every API call.",
-    ],
-    [
-      ShieldCheck,
-      "White-label control",
-      "Each company owns its brand, roles, workflows and clients.",
-    ],
-    [
-      Plus,
-      "Rapid onboarding",
-      "New tenants launch in minutes without separate servers.",
-    ],
+    [Layers3, "Shared codebase", "One release updates all"],
+    [LockKeyhole, "Row-level isolation", "Private tenant data"],
+    [ShieldCheck, "White-label ready", "Own brand & rules"],
+    [Plus, "Fast onboarding", "Zero new servers"],
   ] as const;
 
   return (
@@ -843,8 +830,7 @@ function Architecture() {
         </button>
       </Title>
       <p className="subtitle">
-        One product to maintain. Each company runs inside its own isolated SaaS
-        workspace with its own people, brand, data and services.
+        One codebase. Isolated workspaces for every company.
       </p>
 
       <div className="saasCanvas">
@@ -875,21 +861,21 @@ function Architecture() {
             <Logo size={46} />
             <div className="text-left">
               <div className="rootTitle">Utility Vision</div>
-              <small>Super Admin · Control Plane</small>
+              <small>Super Admin</small>
             </div>
             <ArrowUpRight className="ml-auto rootArrow" size={20} />
           </div>
           <div className="rootTags">
             <span>Provisioning</span>
-            <span>Subscriptions</span>
-            <span>Feature flags</span>
+            <span>Billing</span>
+            <span>Flags</span>
             <span>Support</span>
           </div>
         </button>
 
         <div className="isolationPill">
           <LockKeyhole size={13} />
-          Strict tenant isolation · Tenant ID on every record
+          Tenant isolation · Private data
         </div>
 
         <AnimatePresence>
@@ -922,11 +908,11 @@ function Architecture() {
                 <div className="companyRole">Company Admin</div>
                 <div className="tenantRows">
                   <div>
-                    <small>People &amp; Roles</small>
+                    <small>Roles</small>
                     <span>{a.roles}</span>
                   </div>
                   <div>
-                    <small>Enabled Services</small>
+                    <small>Services</small>
                     <div className="chipRow">
                       {a.services.map((s) => (
                         <i key={s} className="svcChip">
@@ -936,7 +922,7 @@ function Architecture() {
                     </div>
                   </div>
                   <div>
-                    <small>Apps &amp; Controls</small>
+                    <small>Controls</small>
                     <p>{a.controls}</p>
                   </div>
                 </div>

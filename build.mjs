@@ -46,8 +46,13 @@ const js = (
 const notices = fs
   .readFileSync("THIRD-PARTY-NOTICES.txt", "utf8")
   .replace(/<\/script/gi, "<\\/script");
+const favicon = encode("src/favicon.png", "image/png");
 const html =
-  '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Utility Vision | SaaS platform vision</title><style>' +
+  '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Utility Vision | SaaS platform vision</title><link rel="icon" type="image/png" href="' +
+  favicon +
+  '"><link rel="apple-touch-icon" href="' +
+  favicon +
+  '"><style>' +
   mapcss +
   "@font-face{font-family:Inter;src:url(" +
   font +

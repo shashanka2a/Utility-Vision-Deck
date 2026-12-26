@@ -83,46 +83,46 @@
     {
       "name": "Wick’d",
       "code": "W",
-      "tier": "Tenant 01 · First company",
+      "tier": "Tenant 01",
       "color": "#ff6633",
-      "roles": "Admin · Supervisors · Crews · Clients",
+      "roles": "Admin · Crews · Clients",
       "apps": ["Mobile", "Dashboard", "Portal"],
       "services": ["Field Ops", "Spatial"],
-      "controls": "Custom branding, safety review gates & approved photo releases",
-      "storage": "Isolated records & media bucket"
+      "controls": "Custom brand · Safety reviews",
+      "storage": "Isolated DB & media"
     },
     {
       "name": "Company 2",
       "code": "C2",
-      "tier": "Tenant 02 · Solar operator",
+      "tier": "Tenant 02",
       "color": "#569bff",
-      "roles": "Admin · Regional Leads · Crews · Owners",
+      "roles": "Admin · Leads · Owners",
       "apps": ["Mobile", "Dashboard", "Portal"],
       "services": ["Field Ops", "Aerial"],
-      "controls": "Weekly client summaries, site-level permissions & custom logo",
-      "storage": "Isolated records & survey archive"
+      "controls": "Custom logo · Weekly summaries",
+      "storage": "Isolated DB & surveys"
     },
     {
       "name": "Company 3",
       "code": "C3",
-      "tier": "Tenant 03 · O&M provider",
+      "tier": "Tenant 03",
       "color": "#48dfbf",
-      "roles": "Admin · Inspectors · Supervisors · Clients",
+      "roles": "Admin · Inspectors · Clients",
       "apps": ["Mobile", "Dashboard", "Portal"],
       "services": ["Field Ops", "Spatial", "Thermal"],
-      "controls": "Mandatory report sign-off, anomaly queues & client visibility rules",
-      "storage": "Isolated records & thermal layer"
+      "controls": "Report sign-off · Visibility rules",
+      "storage": "Isolated DB & thermal"
     },
     {
       "name": "Company 4",
       "code": "C4",
-      "tier": "New Tenant · Simulated",
+      "tier": "New tenant",
       "color": "#c0a1ff",
-      "roles": "Company Admin · Invite pending",
+      "roles": "Admin · Invite pending",
       "apps": ["Mobile", "Dashboard", "Portal"],
       "services": ["Field Ops", "Configurable"],
-      "controls": "Default security policy, role templates & onboarding checklist",
-      "storage": "Clean isolated workspace ready"
+      "controls": "Default roles · Ready",
+      "storage": "Empty workspace ready"
     }
   ],
   "admin": [

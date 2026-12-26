@@ -591,7 +591,11 @@ h3 {
   font-weight: 520;
   width: 160px;
   position: absolute;
-  top: 128px;
+  top: 124px;
+  left: 50%;
+  translate: -50% 0;
+  text-align: center;
+  white-space: nowrap;
 }
 .productView {
   position: absolute;
@@ -628,10 +632,6 @@ h3 {
 .mobile .shot {
   width: 165px;
   border-radius: 26px;
-}
-.mobile img {
-  width: 120%;
-  margin: -2% -10%;
 }
 .mobile .shot0 {
   left: 111px;
@@ -1629,7 +1629,7 @@ li svg {
 }
 .built .db {
   top: 200px;
-  left: 480px;
+  left: 520px;
   translate: none;
 }
 .built .productView {
@@ -1688,27 +1688,30 @@ li svg {
   display: block;
   width: 100%;
   height: 100%;
+  margin: 0;
   object-fit: cover;
 }
 .phoneFrame.shot0 {
   width: 188px;
-  left: 52px;
+  left: 16px;
   top: 28px;
-  rotate: -6deg;
+  rotate: -5deg;
   z-index: 1;
 }
 .phoneFrame.shot1 {
   width: 188px;
-  right: 52px;
+  right: 16px;
   top: 28px;
-  rotate: 6deg;
+  rotate: 5deg;
   z-index: 1;
 }
 .phoneFrame.shot2 {
   width: 214px;
   top: 0;
-  left: 50%;
-  translate: -50% 0;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  translate: none;
   z-index: 2;
   border-color: #46464f;
 }
@@ -2186,9 +2189,9 @@ li svg {
   position: absolute;
   top: 174px;
   translate: -50% 0;
-  height: 256px;
+  height: 248px;
   text-align: left;
-  padding: 18px 22px 14px;
+  padding: 20px 22px 15px;
   border-radius: 20px;
   border: 1px solid #ffffff24;
   background: linear-gradient(
@@ -2305,12 +2308,12 @@ li svg {
 }
 .archPillars > div {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
   background: #121216;
   border: 1px solid #ffffff1c;
   border-radius: 15px;
-  padding: 13px 15px;
+  padding: 14px 16px;
 }
 .pillarIcon {
   width: 34px;
