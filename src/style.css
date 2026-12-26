@@ -1667,26 +1667,6 @@ li svg {
   mix-blend-mode: screen;
   opacity: 0.78;
 }
-.rowSweepPulse {
-  stroke-dashoffset: 0;
-  animation: rowSweep linear infinite;
-}
-@keyframes rowSweep {
-  0% {
-    stroke-dashoffset: -16;
-    stroke-opacity: 0;
-  }
-  12% {
-    stroke-opacity: 0.85;
-  }
-  82% {
-    stroke-opacity: 0.72;
-  }
-  100% {
-    stroke-dashoffset: 100;
-    stroke-opacity: 0;
-  }
-}
 .telemetryRing {
   transform-box: fill-box;
   transform-origin: center;

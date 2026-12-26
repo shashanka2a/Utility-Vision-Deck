@@ -232,17 +232,6 @@ function Flow({
 
 function Hero() {
   const reduced = useReducedMotion();
-  const rowSweeps = [
-    { d: "M528 372 L985 900", c: "#8cc4ff", dur: "10.8s", delay: "-1.2s", dash: "11 89", w: 1.25 },
-    { d: "M595 326 L1195 900", c: "#b8d7ff", dur: "12.6s", delay: "-5.4s", dash: "15 85", w: 1.2 },
-    { d: "M668 312 L1360 900", c: "#62f0d5", dur: "13.4s", delay: "-3.1s", dash: "10 90", w: 1.15 },
-    { d: "M748 298 L1535 900", c: "#ffd4a3", dur: "9.8s", delay: "-7.2s", dash: "16 84", w: 1.3 },
-    { d: "M830 284 L1600 822", c: "#ff9b66", dur: "11.4s", delay: "-2.0s", dash: "13 87", w: 1.35 },
-    { d: "M924 268 L1600 690", c: "#8cc4ff", dur: "12.9s", delay: "-8.5s", dash: "11 89", w: 1.2 },
-    { d: "M1024 250 L1600 566", c: "#ffe0bd", dur: "8.9s", delay: "-4.3s", dash: "18 82", w: 1.3 },
-    { d: "M1132 232 L1600 456", c: "#ff925e", dur: "10.4s", delay: "-6.6s", dash: "14 86", w: 1.25 },
-    { d: "M1246 214 L1600 360", c: "#62f0d5", dur: "13.2s", delay: "-9.1s", dash: "10 90", w: 1.15 },
-  ];
   const pings = [
     { x: 902, y: 558, c: "#7fc0ff", delay: "0s", dur: "5.2s" },
     { x: 1184, y: 454, c: "#ff9b66", delay: "-1.9s", dur: "4.8s" },
@@ -263,77 +252,37 @@ function Hero() {
         aria-hidden="true"
       >
         <defs>
-          <filter id="heroBlur">
-            <feGaussianBlur stdDeviation="14" />
-          </filter>
-          <filter id="heroLineGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <filter id="heroLineGlow" x="-40%" y="-40%" width="180%" height="180%">
             <feGaussianBlur stdDeviation="2.4" result="b" />
             <feMerge>
               <feMergeNode in="b" />
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
-          <mask id="heroArrayMask">
-            <path
-              d="M490 342 L1352 196 L1600 206 L1600 900 L868 900 Z"
-              fill="white"
-              filter="url(#heroBlur)"
-            />
-          </mask>
         </defs>
-        <g mask="url(#heroArrayMask)">
-          {rowSweeps.map((r, i) => (
-            <g key={i}>
-              <path
-                d={r.d}
-                fill="none"
-                stroke={r.c}
-                strokeOpacity=".07"
-                strokeWidth={r.w}
-              />
-              {!reduced && (
-                <path
-                  className="rowSweepPulse"
-                  d={r.d}
-                  pathLength={100}
-                  fill="none"
-                  stroke={r.c}
-                  strokeWidth={r.w + 0.35}
-                  strokeLinecap="round"
-                  strokeDasharray={r.dash}
-                  filter="url(#heroLineGlow)"
-                  style={{
-                    animationDuration: r.dur,
-                    animationDelay: r.delay,
-                  }}
-                />
-              )}
-            </g>
-          ))}
-          {pings.map((p, i) => (
-            <g key={i} transform={`translate(${p.x},${p.y})`}>
-              {!reduced && (
-                <circle
-                  className="telemetryRing"
-                  r="4"
-                  fill="none"
-                  stroke={p.c}
-                  strokeWidth="1.2"
-                  style={{
-                    animationDuration: p.dur,
-                    animationDelay: p.delay,
-                  }}
-                />
-              )}
+        {pings.map((p, i) => (
+          <g key={i} transform={`translate(${p.x},${p.y})`}>
+            {!reduced && (
               <circle
-                r="2.6"
-                fill={p.c}
-                fillOpacity={reduced ? 0.55 : 0.88}
-                filter="url(#heroLineGlow)"
+                className="telemetryRing"
+                r="4"
+                fill="none"
+                stroke={p.c}
+                strokeWidth="1.2"
+                style={{
+                  animationDuration: p.dur,
+                  animationDelay: p.delay,
+                }}
               />
-            </g>
-          ))}
-        </g>
+            )}
+            <circle
+              r="2.6"
+              fill={p.c}
+              fillOpacity={reduced ? 0.55 : 0.88}
+              filter="url(#heroLineGlow)"
+            />
+          </g>
+        ))}
       </svg>
       <div className="shade" />
       <div className="heroText">
@@ -941,7 +890,7 @@ function ServiceMapVisual({
                     attributeName="width"
                     values="0;175;175;0"
                     keyTimes="0;0.58;0.9;1"
-                    dur="4.6s"
+                    dur="6.5s"
                     repeatCount="indefinite"
                   />
                 )}
@@ -1221,64 +1170,49 @@ function ServiceMapVisual({
                   path={FLIGHT_PATH}
                 />
               )}
-              <circle
-                r="26"
-                fill="#061916d8"
-                stroke="#48e8cb"
-                strokeOpacity=".65"
-                strokeWidth="1.4"
-              />
-              <circle r="34" fill="#48e8cb" fillOpacity=".14" />
               <line
-                x1="-14"
-                y1="-14"
-                x2="14"
-                y2="14"
-                stroke="#f0fffa"
-                strokeWidth="3.2"
+                x1="-11"
+                y1="-11"
+                x2="11"
+                y2="11"
+                stroke="#ffffff"
+                strokeWidth="2.4"
                 strokeLinecap="round"
               />
               <line
-                x1="14"
-                y1="-14"
-                x2="-14"
-                y2="14"
-                stroke="#f0fffa"
-                strokeWidth="3.2"
+                x1="11"
+                y1="-11"
+                x2="-11"
+                y2="11"
+                stroke="#ffffff"
+                strokeWidth="2.4"
                 strokeLinecap="round"
               />
               {[
-                [-14, -14],
-                [14, -14],
-                [-14, 14],
-                [14, 14],
+                [-11, -11],
+                [11, -11],
+                [-11, 11],
+                [11, 11],
               ].map(([rx, ry], i) => (
-                <g key={i}>
-                  <circle
-                    cx={rx}
-                    cy={ry}
-                    r="7.5"
-                    fill="#48e8cb"
-                    fillOpacity=".18"
-                    stroke="#7ffce5"
-                    strokeWidth="2.1"
-                    strokeDasharray="6 3"
-                  />
-                  <circle cx={rx} cy={ry} r="2.2" fill="#ffffff" />
-                </g>
+                <circle
+                  key={i}
+                  cx={rx}
+                  cy={ry}
+                  r="5.5"
+                  fill="#0b0d1266"
+                  stroke="#ffffff"
+                  strokeWidth="1.4"
+                />
               ))}
               <rect
-                x="-6"
-                y="-9"
-                width="12"
-                height="18"
-                rx="4"
-                fill="#eafffa"
-                stroke="#48e8cb"
-                strokeWidth="1.8"
+                x="-4.5"
+                y="-6.5"
+                width="9"
+                height="13"
+                rx="3"
+                fill="#ffffff"
               />
-              <circle cx="0" cy="-4" r="2.5" fill="#061916" />
-              <circle cx="0" cy="4.5" r="2" fill="#48e8cb" />
+              <circle cx="0" cy="-2.5" r="1.8" fill="#111318" />
             </g>
             <path
               d="M1132 548 L1190 513 H1450"
@@ -1449,7 +1383,7 @@ function Commercial() {
 
   useEffect(() => {
     if (!auto || report || reduced) return;
-    const id = setTimeout(() => select((s) => (s + 1) % models.length), 4600);
+    const id = setTimeout(() => select((s) => (s + 1) % models.length), 6500);
     return () => clearTimeout(id);
   }, [service, auto, report, reduced]);
 
@@ -1498,7 +1432,7 @@ function Commercial() {
                     className="loopProgress"
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: 1 }}
-                    transition={{ duration: 4.6, ease: "linear" }}
+                    transition={{ duration: 6.5, ease: "linear" }}
                   />
                 )}
               </button>
@@ -1590,7 +1524,7 @@ function Roadmap() {
 
   useEffect(() => {
     if (!auto || reduced) return;
-    const id = setTimeout(() => set((s) => (s + 1) % tracks.length), 4600);
+    const id = setTimeout(() => set((s) => (s + 1) % tracks.length), 6500);
     return () => clearTimeout(id);
   }, [track, auto, reduced]);
 
@@ -1655,7 +1589,7 @@ function Roadmap() {
                       className="loopProgress"
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: 1 }}
-                      transition={{ duration: 4.6, ease: "linear" }}
+                      transition={{ duration: 6.5, ease: "linear" }}
                     />
                   )}
                 </button>
