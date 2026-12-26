@@ -617,7 +617,7 @@ function Architecture() {
     {
       title: "Flexible Subscriptions",
       desc: "Enable services based on business needs",
-      color: "#c8aeff",
+      color: "#9ca3af",
       icon: (
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <rect x="2.6" y="4" width="14.8" height="5" rx="2.5" stroke="currentColor" strokeWidth="1.55" />
@@ -680,10 +680,9 @@ function Architecture() {
             return (
               <motion.button
                 key={a.name}
-                className={"tenantCard " + (company === i ? "chosen" : "")}
+                className="tenantCard chosen"
                 style={{ ...theme(a.color), width: 418 }}
-                animate={{ left: x, opacity: company === i ? 1 : 0.66, y: 0 }}
-                whileHover={{ opacity: 1 }}
+                animate={{ left: x, opacity: 1, y: 0 }}
                 initial={{ left: x, y: -14, opacity: 0 }}
                 exit={{ opacity: 0 }}
                 transition={{
@@ -1213,50 +1212,73 @@ function ServiceMapVisual({
                 strokeWidth="2"
               />
             ))}
-            <g>
+            <g transform={reduced ? "translate(822,548)" : undefined}>
               {!reduced && (
                 <animateMotion
-                  dur="10s"
+                  dur="9s"
                   repeatCount="indefinite"
                   rotate="auto"
                   path={FLIGHT_PATH}
                 />
               )}
-              <circle r="20" fill="#49e2c5" fillOpacity=".16" />
+              <circle
+                r="26"
+                fill="#061916d8"
+                stroke="#48e8cb"
+                strokeOpacity=".65"
+                strokeWidth="1.4"
+              />
+              <circle r="34" fill="#48e8cb" fillOpacity=".14" />
               <line
-                x1="-11"
-                y1="-11"
-                x2="11"
-                y2="11"
-                stroke="#e8fff9"
-                strokeWidth="2.4"
+                x1="-14"
+                y1="-14"
+                x2="14"
+                y2="14"
+                stroke="#f0fffa"
+                strokeWidth="3.2"
+                strokeLinecap="round"
               />
               <line
-                x1="11"
-                y1="-11"
-                x2="-11"
-                y2="11"
-                stroke="#e8fff9"
-                strokeWidth="2.4"
+                x1="14"
+                y1="-14"
+                x2="-14"
+                y2="14"
+                stroke="#f0fffa"
+                strokeWidth="3.2"
+                strokeLinecap="round"
               />
               {[
-                [-11, -11],
-                [11, -11],
-                [-11, 11],
-                [11, 11],
+                [-14, -14],
+                [14, -14],
+                [-14, 14],
+                [14, 14],
               ].map(([rx, ry], i) => (
-                <circle
-                  key={i}
-                  cx={rx}
-                  cy={ry}
-                  r="5.5"
-                  fill="none"
-                  stroke="#49e2c5"
-                  strokeWidth="1.9"
-                  strokeDasharray="5 3"
-                />
+                <g key={i}>
+                  <circle
+                    cx={rx}
+                    cy={ry}
+                    r="7.5"
+                    fill="#48e8cb"
+                    fillOpacity=".18"
+                    stroke="#7ffce5"
+                    strokeWidth="2.1"
+                    strokeDasharray="6 3"
+                  />
+                  <circle cx={rx} cy={ry} r="2.2" fill="#ffffff" />
+                </g>
               ))}
-              <circle r="4" fill="#fff" />
+              <rect
+                x="-6"
+                y="-9"
+                width="12"
+                height="18"
+                rx="4"
+                fill="#eafffa"
+                stroke="#48e8cb"
+                strokeWidth="1.8"
+              />
+              <circle cx="0" cy="-4" r="2.5" fill="#061916" />
+              <circle cx="0" cy="4.5" r="2" fill="#48e8cb" />
             </g>
             <path
               d="M1132 542 L1190 499 H1450"
@@ -1552,11 +1574,29 @@ function Commercial() {
 }
 
 function Roadmap() {
-  const [track, set] = useState(1),
+  const reduced = useReducedMotion();
+  const [track, set] = useState(0),
+    [auto, setAuto] = useState(!reduced),
     t = tracks[track];
+
+  useEffect(() => {
+    if (!auto || reduced) return;
+    const id = setTimeout(() => set((s) => (s + 1) % tracks.length), 4600);
+    return () => clearTimeout(id);
+  }, [track, auto, reduced]);
+
   return (
     <div className="page roadmap">
-      <Title i={4} />
+      <Title i={4}>
+        <button
+          className="actionPill"
+          onClick={() => setAuto(!auto)}
+          aria-label={auto ? "Pause roadmap loop" : "Play roadmap loop"}
+        >
+          {auto ? <Pause size={14} /> : <Play size={14} fill="currentColor" />}
+          {auto ? "Looping" : "Paused"}
+        </button>
+      </Title>
       <p className="subtitle">
         Multi-tenant SaaS, subscription tiers and drone readiness—in parallel.
       </p>
@@ -1571,34 +1611,46 @@ function Roadmap() {
             </div>
           </div>
           <div className="trackList">
-            {tracks.map((a, i) => (
-              <button
-                className="track"
-                style={theme(a.color)}
-                aria-pressed={track === i}
-                key={a.id}
-                onClick={() => set(i)}
-              >
-                <div className="trackMeta">
-                  <small>{a.id}</small>
-                  <strong>{a.name}</strong>
-                </div>
-                <div className="barGrid">
-                  <motion.div
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: 1 }}
-                    transition={{
-                      duration: 0.65 + i * 0.1,
-                      ease: "easeOut",
-                    }}
-                    style={{ width: (a.quarters / 3) * 100 + "%" }}
-                  >
-                    <span>{a.barLabel}</span>
-                    {a.id === "Track 0" && <ArrowRight size={15} />}
-                  </motion.div>
-                </div>
-              </button>
-            ))}
+            {tracks.map((a, i) => {
+              const active = track === i;
+              return (
+                <button
+                  className="track"
+                  style={theme(a.color)}
+                  aria-pressed={active}
+                  key={a.id}
+                  onClick={() => set(i)}
+                >
+                  <div className="trackMeta">
+                    <small>{a.id}</small>
+                    <strong>{a.name}</strong>
+                  </div>
+                  <div className="barGrid">
+                    <motion.div
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{
+                        duration: 0.65 + i * 0.1,
+                        ease: "easeOut",
+                      }}
+                      style={{ width: (a.quarters / 3) * 100 + "%" }}
+                    >
+                      <span>{a.barLabel}</span>
+                      {a.id === "Track 0" && <ArrowRight size={15} />}
+                    </motion.div>
+                  </div>
+                  {active && auto && !reduced && (
+                    <motion.i
+                      key={track + "-roadbar"}
+                      className="loopProgress"
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{ duration: 4.6, ease: "linear" }}
+                    />
+                  )}
+                </button>
+              );
+            })}
           </div>
         </div>
 
