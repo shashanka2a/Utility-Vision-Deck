@@ -3,8 +3,7 @@
     "Utility Vision as a SaaS Platform",
     "A working foundation at Wick’d",
     "Scaling Utility Vision Beyond Wick’d",
-    "Services that scale",
-    "Building Utility Vision for Scale"
+    "Expanding Services Through Subscriptions",
   ],
   "chapters": [
     "The vision",
@@ -277,59 +276,59 @@
       "when": "Ongoing",
       "quarters": 3,
       "barLabel": "Ongoing",
-      "color": "#eef1f6",
+      "color": "#ff6633",
       "scope": [
         "Improve mobile performance and reliability",
-      "Strengthen offline data synchronization",
-      "Maintain data accuracy across applications",
-      "Resolve bugs and improve existing workflows"
-    ],
-    "needs": "Continuous feedback from field crews and operational teams.",
-    "outcome": "Reliable day-to-day operations as the platform evolves."
-  },
-  {
-    "id": "Project 2",
-    "name": "Multi-Tenant SaaS & Super Admin",
-    "when": "Q1–Q3 2027",
-    "quarters": 3,
-    "barLabel": "Q1–Q3 2027",
-    "color": "#ff703d",
-    "scope": [
+        "Strengthen offline data synchronization",
+        "Maintain data accuracy across applications",
+        "Resolve bugs and improve existing workflows"
+      ],
+      "needs": "Continuous feedback from field crews and operational teams.",
+      "outcome": "Reliable day-to-day operations as the platform evolves."
+    },
+    {
+      "id": "Project 2",
+      "name": "Multi-Tenant SaaS & Super Admin",
+      "when": "Q1–Q3 2027",
+      "quarters": 3,
+      "barLabel": "Q1–Q3 2027",
+      "color": "#5ea8ff",
+      "scope": [
         "Restructure the database for multi-tenancy",
-    "Transition Wick’d into the first company workspace",
-    "Introduce Super Admin and role-based permissions",
-    "Enable company onboarding and licensing"
-  ],
-  "needs": "Agreement on the platform architecture and a tested data migration plan.",
-  "outcome": "New companies can join Utility Vision with their own private workspace, without requiring a separate software deployment."
-},
-{
-  "id": "Project 1A",
-  "name": "Service Subscriptions & Access Control",
-  "when": "Q1 2027",
-  "quarters": 1,
-  "barLabel": "Q1 2027",
-  "color": "#5ea8ff",
-  "scope": [
-    "Enable service activation and upgrades",
-    "Manage client access and permissions",
-    "Introduce internal review and approval workflows"
-  ],
-  "outcome": "Administrators can manage subscriptions and control what clients see directly through the dashboard."
-},
-{
-  "id": "Project 1B",
-  "name": "Drone Integration & Spatial Intelligence",
-  "when": "Q1–Q2 2027",
-  "quarters": 2,
-  "barLabel": "Q1–Q2 2027",
-  "color": "#48e8cb",
-  "scope": [
-    "Evaluate third-party software integrations",
-    "Integrate aerial imagery and geospatial data",
-    "Develop interactive inspection and assessment views"
-  ],
-  "outcome": "Teams can combine aerial insights with field data to identify issues, prioritize maintenance and verify completed work."
-}
-]
+        "Transition Wick’d into the first company workspace",
+        "Introduce Super Admin and role-based permissions",
+        "Enable company onboarding and licensing"
+      ],
+      "needs": "Agreement on the platform architecture and a tested data migration plan.",
+      "outcome": "New companies can join Utility Vision with their own private workspace, without requiring a separate software deployment."
+    },
+    {
+      "id": "Project 1A",
+      "name": "Service Subscriptions & Access Control",
+      "when": "Q1 2027",
+      "quarters": 1,
+      "barLabel": "Q1 2027",
+      "color": "#48e8cb",
+      "scope": [
+        "Enable service activation and upgrades",
+        "Manage client access and permissions",
+        "Introduce internal review and approval workflows"
+      ],
+      "outcome": "Administrators can manage subscriptions and control what clients see directly through the dashboard."
+    },
+    {
+      "id": "Project 1B",
+      "name": "Drone Integration & Spatial Intelligence",
+      "when": "Q1–Q2 2027",
+      "quarters": 2,
+      "barLabel": "Q1–Q2 2027",
+      "color": "#9ca3af",
+      "scope": [
+        "Evaluate third-party software integrations",
+        "Integrate aerial imagery and geospatial data",
+        "Develop interactive inspection and assessment views"
+      ],
+      "outcome": "Teams can combine aerial insights with field data to identify issues, prioritize maintenance and verify completed work."
+    }
+  ]
 }

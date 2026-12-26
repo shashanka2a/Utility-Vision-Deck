@@ -775,7 +775,7 @@ const PREVIEW_BLOCKS = [
 ];
 
 const FLIGHT_PATH =
-  "M665 496 H978 V548 H665 V628 H990 V682 H665";
+  "M665 508 H978 V556 H665 V626 H990 V670 H665";
 const CREW_ROUTE_PATH = "M664 714 L664 654 L826 654";
 
 function ServiceMapVisual({
@@ -789,7 +789,7 @@ function ServiceMapVisual({
   return (
     <div className={"serviceMap svcLayer" + service}>
       <svg
-        viewBox="605 464 905 260"
+        viewBox="605 478 905 220"
         preserveAspectRatio="xMidYMid slice"
         className="w-full h-full block"
         aria-label={m.badge}
@@ -1123,7 +1123,7 @@ function ServiceMapVisual({
                 />
               )}
             </rect>
-            <g transform="translate(1254,482)">
+            <g transform="translate(1254,496)">
               <rect
                 width="228"
                 height="30"
@@ -1193,14 +1193,14 @@ function ServiceMapVisual({
               strokeOpacity=".92"
             />
             {[
-              [665, 496],
-              [978, 496],
-              [978, 548],
-              [665, 548],
-              [665, 628],
-              [990, 628],
-              [990, 682],
-              [665, 682],
+              [665, 508],
+              [978, 508],
+              [978, 556],
+              [665, 556],
+              [665, 626],
+              [990, 626],
+              [990, 670],
+              [665, 670],
             ].map(([x, y], i) => (
               <circle
                 key={i}
@@ -1281,14 +1281,14 @@ function ServiceMapVisual({
               <circle cx="0" cy="4.5" r="2" fill="#48e8cb" />
             </g>
             <path
-              d="M1132 542 L1190 499 H1450"
+              d="M1132 548 L1190 513 H1450"
               fill="none"
               stroke="#76ffe4"
               strokeWidth="1.8"
             />
             <rect
               x="1190"
-              y="482"
+              y="496"
               width="258"
               height="30"
               rx="8"
@@ -1298,7 +1298,7 @@ function ServiceMapVisual({
             />
             <text
               x="1208"
-              y="502"
+              y="516"
               fill="#d8fff6"
               fontSize="13"
               fontWeight="600"
@@ -1402,29 +1402,29 @@ function ServiceMapVisual({
                 ΔT +18.4°C · Cell hotspot
               </text>
             </g>
-            <g transform="translate(1446,502)">
+            <g transform="translate(1446,516)">
               <rect
                 x="-12"
                 y="-20"
                 width="46"
-                height="196"
+                height="168"
                 rx="9"
                 fill="#0d071bf0"
                 stroke="#ffffff38"
                 strokeWidth="1"
               />
-              <text x="11" y="-4" textAnchor="middle" fill="#fff" fontSize="11" fontWeight="600">
+              <text x="11" y="-5" textAnchor="middle" fill="#fff" fontSize="11" fontWeight="600">
                 68°C
               </text>
               <rect
                 x="4"
-                y="6"
+                y="5"
                 width="14"
-                height="142"
+                height="116"
                 rx="7"
                 fill="url(#thermalBar)"
               />
-              <text x="11" y="166" textAnchor="middle" fill="#c7b8e6" fontSize="11" fontWeight="550">
+              <text x="11" y="139" textAnchor="middle" fill="#c7b8e6" fontSize="11" fontWeight="550">
                 22°C
               </text>
             </g>
@@ -1456,27 +1456,28 @@ function Commercial() {
   return (
     <div className="page revenue" style={theme(m.color)}>
       <Title i={3}>
-        <div className="flex items-center gap-4">
-          <button
-            className="actionPill"
-            onClick={() => setAuto(!auto)}
-            aria-label={auto ? "Pause service loop" : "Play service loop"}
-          >
-            {auto ? <Pause size={14} /> : <Play size={14} fill="currentColor" />}
-            {auto ? "Looping" : "Paused"}
-          </button>
-        </div>
+        <button
+          className="actionPill"
+          onClick={() => setAuto(!auto)}
+          aria-label={auto ? "Pause service loop" : "Play service loop"}
+        >
+          {auto ? <Pause size={14} /> : <Play size={14} fill="currentColor" />}
+          {auto ? "Looping" : "Paused"}
+        </button>
       </Title>
       <p className="subtitle">
-        Start with field reporting. Add maps, drones and thermal as you grow.
+        Companies can offer field reporting as a core subscription and expand
+        client access to spatial intelligence, drone surveys and thermal
+        inspections.
       </p>
       <div className="services">
-        <div>
-          <div className="kicker">Explore services</div>
-          <h2>What’s included</h2>
+        <div className="servicesNav">
+          <div className="kicker">Available modules</div>
+          <h2>Explore services</h2>
           {models.map((a, i) => {
             const Icon = serviceIcons[i];
             const active = service === i;
+            const isCore = i === 0;
             return (
               <button
                 className="serviceItem"
@@ -1485,11 +1486,14 @@ function Commercial() {
                 aria-pressed={active}
                 onClick={() => select(i)}
               >
-                <Icon />
-                {a.name}
-                <span className="svcCheck">{active && <Check size={14} />}</span>
+                <Icon size={20} />
+                <span>{a.name}</span>
+                <em className={"svcStatus " + (isCore ? "live" : "proposed")}>
+                  {isCore ? "Live" : "Proposed"}
+                </em>
+                <i className="svcCheck">{active && <Check size={13} />}</i>
                 {active && auto && !report && !reduced && (
-                  <motion.i
+                  <motion.span
                     key={service + "-bar"}
                     className="loopProgress"
                     initial={{ scaleX: 0 }}
@@ -1509,8 +1513,13 @@ function Commercial() {
             <span className="headSep" />
             <span className="headSite">Tupelo Solar</span>
             <div className="ml-auto flex items-center gap-3">
-              <span className="headEnabled">
-                <CheckCheck size={14} /> Access enabled
+              <span
+                className={
+                  "headEnabled " + (service === 0 ? "isLive" : "isProposed")
+                }
+              >
+                <CheckCheck size={14} />{" "}
+                {service === 0 ? "Existing core" : "Proposed add-on"}
               </span>
               <span className="headBadge">Simulated preview</span>
             </div>
@@ -1598,7 +1607,8 @@ function Roadmap() {
         </button>
       </Title>
       <p className="subtitle">
-        Multi-tenant SaaS, subscription tiers and drone readiness—in parallel.
+        Running stability, subscriptions, drone readiness and multi-tenancy in
+        parallel.
       </p>
       <div className="masterRoad">
         <div className="roadLeft">
@@ -1670,10 +1680,12 @@ function Roadmap() {
             <h3>{t.name}</h3>
             <List rows={t.scope} />
             <div className="detailFoot">
-              <div>
-                <small>What we need</small>
-                <p>{t.needs}</p>
-              </div>
+              {"needs" in t && t.needs && (
+                <div>
+                  <small>What we need</small>
+                  <p>{t.needs}</p>
+                </div>
+              )}
               <div>
                 <small>Expected outcome</small>
                 <p>{t.outcome}</p>

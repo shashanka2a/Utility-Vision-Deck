@@ -2697,56 +2697,95 @@ li svg {
   margin-top: 3px;
 }
 
-/* Slide 4 — Service Subscriptions & Looping Enhanced SVGs */
-.loopBtn {
-  height: 40px;
-  padding: 0 16px;
-  font-size: 14px;
-  gap: 8px;
-  border-color: color-mix(in srgb, var(--accent) 55%, #ffffff40);
+/* Slide 4 — Service Offerings (30/70 Grid, Fixed Height, #FF6633 Accent) */
+.page.revenue {
+  --o: #ff6633;
+  inset: 118px 70px 96px;
+  display: flex;
+  flex-direction: column;
 }
-.loopBtn svg {
-  width: 15px;
-  height: 15px;
-  color: var(--accent);
+.page.revenue .title h1 {
+  font-size: 56px;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
 }
 .revenue .subtitle {
-  margin-top: 10px;
-  font-size: 21px;
-  line-height: 1.38;
+  margin-top: 16px;
+  max-width: 1180px;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #c8ccd4;
 }
 .revenue .services {
   display: grid;
-  grid-template-columns: 380px 1fr;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
   gap: 48px;
-  margin-top: 30px;
+  margin-top: 52px;
   align-items: start;
 }
-.revenue .services h2 {
-  margin: 10px 0 18px;
-  font-size: 36px;
+.revenue .servicesNav {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.revenue .servicesNav > .kicker {
+  font-size: 13px;
+  line-height: 1;
+  margin: 0;
+  color: #ff6633;
+}
+.revenue .servicesNav > h2 {
+  margin: 12px 0 18px;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
 }
 .revenue .serviceItem {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   font-size: 20px;
+  font-weight: 500;
   width: 100%;
   height: 58px;
-  border-bottom: 1px solid var(--line);
-  color: #cbccd1;
-  font-weight: 500;
+  border-bottom: 1px solid #ffffff24;
+  color: #c8ccd4;
   overflow: hidden;
+  text-align: left;
 }
 .revenue .serviceItem[aria-pressed="true"] {
-  color: white;
+  color: #ffffff;
 }
 .revenue .serviceItem[aria-pressed="true"] > svg {
   color: var(--accent);
 }
-.revenue .serviceItem .svcCheck {
+.svcStatus {
   margin-left: auto;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2.5px 8px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+.svcStatus.live {
+  color: #68e0b0;
+  border: 1px solid rgba(104, 224, 176, 0.42);
+  background: rgba(104, 224, 176, 0.1);
+}
+.svcStatus.proposed {
+  color: #b4bac6;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+}
+.revenue .serviceItem .svcCheck {
+  flex-shrink: 0;
   border: 1px solid #ffffff45;
   width: 22px;
   height: 22px;
@@ -2757,7 +2796,7 @@ li svg {
 .revenue .serviceItem[aria-pressed="true"] .svcCheck {
   background: var(--accent);
   border-color: var(--accent);
-  color: #111216;
+  color: #0b0d12;
 }
 .loopProgress {
   position: absolute;
@@ -2769,26 +2808,34 @@ li svg {
   transform-origin: left center;
 }
 .revenue .serviceDescription {
-  font-size: 18.5px;
-  line-height: 1.44;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.5;
   margin-top: 22px;
-  color: #c8cbd3;
-  min-height: 82px;
+  color: #c8ccd4;
+  min-height: 84px;
 }
 .revenue .mock {
-  border-radius: 22px;
-  border: 1px solid #ffffff29;
-  box-shadow: 0 26px 80px #0008;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 456px;
+  border-radius: 20px;
+  border: 1px solid #ffffff26;
+  background: #101116;
+  box-shadow: 0 24px 64px #0008;
+  overflow: hidden;
 }
 .revenue .mockHead {
-  height: 52px;
+  height: 48px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 11px;
   padding: 0 22px;
   background: #171921;
   border-bottom: 1px solid #ffffff16;
-  font-size: 16px;
+  font-size: 15.5px;
 }
 .revenue .mockHead strong {
   font-weight: 640;
@@ -2811,9 +2858,14 @@ li svg {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 12.5px;
-  font-weight: 550;
+  font-size: 12px;
+  font-weight: 560;
+}
+.headEnabled.isLive {
   color: #68e0b0;
+}
+.headEnabled.isProposed {
+  color: #b8bec9;
 }
 .headBadge {
   font-size: 11.5px;
@@ -2825,16 +2877,21 @@ li svg {
   border-radius: 99px;
 }
 .revenue .preview {
-  padding: 18px 24px 18px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 16px 24px 16px;
 }
 .previewTitleRow {
   display: flex;
   align-items: center;
   gap: 11px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
+  flex-shrink: 0;
 }
 .revenue .preview h2 {
-  font-size: 25px;
+  font-size: 24px;
   margin: 0;
 }
 .previewTierPill {
@@ -2844,18 +2901,21 @@ li svg {
   color: color-mix(in srgb, var(--accent) 76%, white);
   background: color-mix(in srgb, var(--accent) 16%, transparent);
   border: 1px solid color-mix(in srgb, var(--accent) 46%, transparent);
-  padding: 3.5px 11px;
+  padding: 3px 11px;
   border-radius: 99px;
 }
 .revenue .serviceMapWrap {
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 .revenue .serviceMap {
-  height: 278px;
-  border-radius: 15px;
-  border: 1px solid #ffffff2b;
+  flex: 1;
+  min-height: 0;
+  border-radius: 14px;
+  border: 1px solid #ffffff26;
   background: #0b0d12;
   overflow: hidden;
   position: relative;
@@ -2876,22 +2936,24 @@ li svg {
   }
 }
 .kpiOverlay {
+  flex-shrink: 0;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
 }
 .kpiOverlay > div {
+  height: 44px;
   background: #171921;
-  border: 1px solid #ffffff24;
-  border-radius: 11px;
-  padding: 9px 13px;
+  border: 1px solid #ffffff20;
+  border-radius: 10px;
+  padding: 0 13px;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
 .kpiOverlay strong {
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 650;
   letter-spacing: -0.025em;
   color: color-mix(in srgb, var(--accent) 55%, white);
@@ -2908,10 +2970,10 @@ li svg {
   gap: 8px;
   position: absolute;
   left: 14px;
-  bottom: 13px;
-  font-size: 13.5px;
+  bottom: 12px;
+  font-size: 13px;
   font-weight: 580;
-  padding: 7px 12px;
+  padding: 6px 11px;
   border-radius: 9px;
   background: #0b0b10e8;
   border: 1px solid #ffffff26;
@@ -2922,9 +2984,17 @@ li svg {
   border-radius: 50%;
 }
 .revenue .assessment {
-  padding: 12px 16px;
-  margin-top: 12px;
-  border: 1px solid #ffffff14;
+  flex-shrink: 0;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  padding: 0 16px;
+  margin-top: 10px;
+  background: #1a1c24;
+  border: 1px solid #ffffff1a;
+  border-radius: 11px;
 }
 .revenue .assessment svg:first-child {
   color: var(--accent);
