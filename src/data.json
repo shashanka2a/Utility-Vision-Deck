@@ -3,7 +3,7 @@
     "Utility Vision as a SaaS Platform",
     "A working foundation at Wick’d",
     "One platform for multiple companies",
-    "Two subscription models for Utility Vision",
+    "Service subscriptions on one platform",
     "Connecting fieldwork, maps and aerial intelligence",
     "Our path to a commercial SaaS product"
   ],
@@ -82,35 +82,47 @@
   "companies": [
     {
       "name": "Wick’d",
+      "code": "W",
+      "tier": "Tenant 01 · First company",
       "color": "#ff6633",
-      "project": "Tupelo Solar",
-      "client": "Site owner",
-      "access": "Crew lead · submit field logs",
-      "settings": "Safety review required"
+      "roles": "Admin · Supervisors · Crews · Clients",
+      "apps": ["Mobile", "Dashboard", "Portal"],
+      "services": ["Field Ops", "Spatial"],
+      "controls": "Custom branding, safety review gates & approved photo releases",
+      "storage": "Isolated records & media bucket"
     },
     {
       "name": "Company 2",
+      "code": "C2",
+      "tier": "Tenant 02 · Solar operator",
       "color": "#569bff",
-      "project": "North Ridge",
-      "client": "Regional utility",
-      "access": "Supervisor · approve reports",
-      "settings": "Weekly client summary"
+      "roles": "Admin · Regional Leads · Crews · Owners",
+      "apps": ["Mobile", "Dashboard", "Portal"],
+      "services": ["Field Ops", "Aerial"],
+      "controls": "Weekly client summaries, site-level permissions & custom logo",
+      "storage": "Isolated records & survey archive"
     },
     {
       "name": "Company 3",
+      "code": "C3",
+      "tier": "Tenant 03 · O&M provider",
       "color": "#48dfbf",
-      "project": "River Bend",
-      "client": "Solar operator",
-      "access": "Client · approved reports only",
-      "settings": "Photo approval required"
+      "roles": "Admin · Inspectors · Supervisors · Clients",
+      "apps": ["Mobile", "Dashboard", "Portal"],
+      "services": ["Field Ops", "Spatial", "Thermal"],
+      "controls": "Mandatory report sign-off, anomaly queues & client visibility rules",
+      "storage": "Isolated records & thermal layer"
     },
     {
       "name": "Company 4",
+      "code": "C4",
+      "tier": "New Tenant · Simulated",
       "color": "#c0a1ff",
-      "project": "No projects yet",
-      "client": "No clients yet",
-      "access": "Company admin · invite team",
-      "settings": "Default settings"
+      "roles": "Company Admin · Invite pending",
+      "apps": ["Mobile", "Dashboard", "Portal"],
+      "services": ["Field Ops", "Configurable"],
+      "controls": "Default security policy, role templates & onboarding checklist",
+      "storage": "Clean isolated workspace ready"
     }
   ],
   "admin": [
@@ -123,34 +135,44 @@
   ],
   "models": [
     {
-      "name": "Base",
-      "title": "Site health",
-      "label": "Approved activity",
-      "features": "Field reporting, approved photos, schedules and site health."
+      "name": "Field Ops",
+      "title": "Daily field operations",
+      "label": "Signed field activity report",
+      "badge": "Field layer",
+      "color": "#ff6633",
+      "features": "Offline logs, mowing & chemical metrics, crew GPS tracks, safety forms and signed daily reports."
     },
     {
       "name": "Spatial",
-      "title": "Block-level progress",
-      "label": "Spatial report",
-      "features": "Map assets, track progress by block and export geospatial reports."
+      "title": "Block-level progress map",
+      "label": "Spatial coverage report",
+      "badge": "Spatial layer",
+      "color": "#549fff",
+      "features": "Interactive block boundaries, inverter & culvert asset search, completion shading and geospatial exports."
     },
     {
       "name": "Aerial",
-      "title": "Vegetation survey",
-      "label": "Compliance map",
-      "features": "Inspect drone imagery, analyze vegetation and map compliance."
+      "title": "Drone vegetation survey",
+      "label": "Vegetation compliance map",
+      "badge": "Aerial layer",
+      "color": "#49e2c5",
+      "features": "Automated flight lines, RGB and multispectral imagery, overgrowth detection and compliance zones."
     },
     {
       "name": "Thermal",
-      "title": "Thermal inspection",
+      "title": "Radiometric thermal inspection",
       "label": "Thermal assessment report",
-      "features": "Inspect a thermal layer and review potential solar anomalies."
+      "badge": "Thermal layer",
+      "color": "#ff7847",
+      "features": "False-color thermal scans, cell hotspot detection, temperature delta callouts and review workflows."
     },
     {
-      "name": "Future services",
-      "title": "Predictive maintenance",
-      "label": "Inspection outlook",
-      "features": "Combine acoustic assessments and LiDAR with maintenance forecasts."
+      "name": "Connected Ops",
+      "title": "End-to-end connected site",
+      "label": "Unified operations briefing",
+      "badge": "Unified loop",
+      "color": "#c0a1ff",
+      "features": "Drone alerts, thermal reviews, field dispatches, block progress and approved client reporting in one loop."
     }
   ],
   "layers": [
@@ -279,26 +301,12 @@
       "outcome": "A validated path from a survey file to an actionable site assessment."
     }
   ],
-  "decisions": [
-    [
-      "Approve the SaaS direction",
-      "Make Wick’d the first company on a multi-tenant Utility Vision platform."
-    ],
-    [
-      "Authorize foundational engineering",
-      "Begin database restructuring, company isolation, Super Admin and subscription infrastructure."
-    ],
-    [
-      "Finalize the drone product vision",
-      "Nate, Kyle, Quang and Savannah define deliverables, sample data, user experience and integration requirements before drone development begins."
-    ]
-  ],
   "notes": [
-    "I’m Shashank, the developer behind Utility Vision. I want to start with a decision that will shape how I build the next version. Imagine a crew working at this site. They know what they did today. Their supervisor needs to know where it happened, and the site owner wants to know what needs attention next. We already solve part of that problem for Wick’d. Now imagine a different contractor at a second site with its own crews and clients. Can we serve them with the same software? I believe we can. That’s the opportunity behind field operations, spatial intelligence and, eventually, aerial intelligence.",
-    "I’ll keep the product tour short. This is what we already have at Wick’d. A crew member can record work offline, enter production numbers and sign a daily report. Once the device syncs, management can review activity and safety information in the dashboard. Clients have a place to see their site history, photos and reports. The important part for me as the developer is that these three applications already share cloud infrastructure. We have 30 tables and 317 columns behind them. I want to preserve that investment and change how we organize access so another company can use the same product.",
-    "Today the software assumes one company. I’ll switch to the proposed design. Multi-tenancy simply means that companies share the software while each has a private workspace. Wick’d becomes the first. I’ll add another company. It starts empty, with its own administrator, permissions and branding. Selecting a different company here illustrates the separation. In production I would enforce that separation in the database and every request, then test that one company can’t read another’s records. Our Super Admin would manage subscriptions, support and licenses. We could maintain one product and deliver improvements to every company, while each stays in control of its own business.",
-    "I see two potential sources of recurring business. Utility Vision could license the software to contractors, solar operators and other utility service companies. We could configure the subscription around employees, project capacity, storage and modules. The second opportunity belongs to those companies. They could sell additional services to their own clients through the portal. Watch what happens when I select Thermal. The client now sees an inspection layer and an assessment report. Once we build that capability, an administrator could grant access without asking me to ship another version. These are proposals. We still need to validate what buyers value and how to package it.",
-    "I’ll play one simulated example at Tupelo. Today a crew can log acreage and sign a report. The searchable map is a prototype. The drone survey is a future concept. Imagine the drone flags vegetation in Block J. A supervisor reviews the image and sends the location to a worker. The crew mows four acres. That takes coverage from twelve to sixteen of the block’s thirty-two acres. The supervisor reviews the evidence before the result reaches the client. The value is that everyone can follow one issue from the first sign of trouble to a verified outcome. The next step is agreeing on what survey data we actually need.",
-    "I’ll keep mobile reliability, offline sync and data accuracy as continuous priorities. My proposed 2027 plan starts the company architecture and client access work together in Q1. We can begin those while the drone team defines requirements. Before drone-specific development, I need representative files and a clear picture of the assessment a client should receive. I’m asking for three decisions today. Approve Wick’d as our first tenant, authorize the foundational engineering, and have Nate, Kyle, Quang and Savannah finalize the drone product vision. As I build, I’ll keep asking whether each decision prepares us to serve our second, tenth and hundredth company."
+    "Imagine a crew working at this solar site. They know what they did today. Their supervisor needs to know where it happened, and the site owner wants to know what needs attention next. We already solve part of that problem for Wick’d. Now imagine a different contractor at a second site with its own crews and clients. Can we serve them with the same software? That’s the opportunity behind field operations, spatial intelligence and, eventually, aerial intelligence.",
+    "This is what we already have at Wick’d. A crew member can record work offline, enter production metrics and sign a daily report. Once the device syncs, management can review activity and safety information in the dashboard. Clients have a place to see their site history, photos and reports. All three applications share cloud infrastructure, so we can preserve that investment and organize access so another company can run on the same product.",
+    "Multi-tenancy means companies share one codebase while each runs inside its own isolated workspace. Utility Vision Super Admin sits above them to handle provisioning, subscriptions, feature flags and support. Wick’d is the first tenant. Click Onboard a company to add a fourth empty workspace with its own admin, permissions, branding and storage scope. In production, strict tenant isolation is enforced in the database and every request so no company can ever read another’s records.",
+    "The commercial model centers on modular service subscriptions. Every site starts with Field Ops for offline reporting, crew metrics and signed daily logs. From there, companies can activate Spatial for block-level maps and asset tracking, Aerial for drone vegetation surveys, and Thermal for radiometric anomaly inspections. Connected Ops brings all of them together in one automated loop from alert to verified client report. Watch the preview cycle through each service layer — administrators could enable these offerings without shipping a separate version.",
+    "Here is one simulated example at Tupelo Solar. Field Operations are available today, the searchable spatial map is a prototype, and aerial intelligence is a future concept. Play the workflow to watch a vegetation flag in Block J move from aerial survey to supervisor assignment, mobile crew log, coverage update, evidence approval and finally the Client Portal. Every step surfaces the real app interface handling that handoff.",
+    "Mobile reliability, offline sync and data accuracy stay continuous priorities throughout 2027. Company architecture and client service subscriptions start together in Q1 while the drone team defines deliverables, sample files and integration requirements before development begins. Every engineering milestone moves Utility Vision toward serving the second, tenth and hundredth solar company."
   ]
 }
