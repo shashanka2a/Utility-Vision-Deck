@@ -48,7 +48,6 @@ import {
   Focus,
   Search,
   Flame,
-  Waypoints,
   UserRoundCog,
   House,
   ChartNoAxesCombined,
@@ -253,83 +252,46 @@ function Flow({
 }
 
 function Hero() {
-  const manual = useRef(false),
-    reduced = useReducedMotion(),
-    [wide, setWide] = useState(!!reduced);
-  useEffect(() => {
-    if (!reduced && !wide && !manual.current) {
-      const id = setTimeout(() => setWide(true), 4400);
-      return () => clearTimeout(id);
-    }
-  }, [wide, reduced]);
+  const reduced = useReducedMotion();
+  const sites = [
+    {
+      city: "Tupelo, MS",
+      sub: "Wick’d · Field Ops",
+      coords: "34.3°N · 88.7°W",
+      color: "#ff6b35",
+      x: 118,
+      y: 222,
+      arc: "M118 222 C118 148, 224 106, 293 106",
+      delay: 0,
+    },
+    {
+      city: "Talladega, AL",
+      sub: "Company 2 · Spatial",
+      coords: "33.4°N · 86.1°W",
+      color: "#5ea8ff",
+      x: 325,
+      y: 252,
+      arc: "M325 252 L325 142",
+      delay: -0.7,
+    },
+    {
+      city: "Gainesville, FL",
+      sub: "Company 3 · Aerial",
+      coords: "29.7°N · 82.3°W",
+      color: "#48e8cb",
+      x: 532,
+      y: 226,
+      arc: "M532 226 C532 148, 426 106, 357 106",
+      delay: -1.4,
+    },
+  ];
   return (
     <div className="hero">
-      <motion.div
-        className="absolute inset-0"
-        initial={false}
-        animate={{ scale: wide ? 1 : 1.17 }}
-        transition={{ duration: 3.2, ease: [0.22, 0.61, 0.36, 1] }}
-        style={{ transformOrigin: "73% 45%" }}
-      >
-        <img
-          className="absolute inset-0 w-full h-full object-cover"
-          src={media["aerial.png"]}
-          alt="Solar arrays at sunset"
-        />
-        <svg viewBox="0 0 1600 900" className="absolute inset-0 w-full h-full">
-          <motion.path
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: reduced ? 0 : 1.8, ease: "easeOut" }}
-            d="M 805,252 L 1305,186 1598,208 1598,573 1248,645 808,331 765,294 Z"
-            fill="none"
-            stroke="#ff8a5c"
-            strokeOpacity=".78"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-          {wide && (
-            <motion.g
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: reduced ? 0 : 0.45, duration: 1.1 }}
-            >
-              <Flow d="M1215 420 Q980 120 797 170" color="#ff8a5c" />
-              <Flow
-                d="M1215 420 Q1415 265 1456 510"
-                color="#ff8a5c"
-                delay={-0.9}
-              />
-              <Flow
-                d="M1215 420 Q1005 320 964 559"
-                color="#ff8a5c"
-                delay={-0.5}
-              />
-            </motion.g>
-          )}
-        </svg>
-        {wide && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: reduced ? 0 : 0.65, duration: 0.9 }}
-          >
-            {[
-              ["Tupelo", 797, 170],
-              ["Sunridge", 1456, 510],
-              ["Talladega", 964, 559],
-            ].map(([name, x, y]) => (
-              <span key={name} className="sitePin" style={{ left: x, top: y }}>
-                <i />
-                {name}
-              </span>
-            ))}
-            <div className="core">
-              <Logo size={64} />
-            </div>
-          </motion.div>
-        )}
-      </motion.div>
+      <img
+        className="absolute inset-0 w-full h-full object-cover"
+        src={media["aerial.png"]}
+        alt="Solar arrays at sunset"
+      />
       <div className="shade" />
       <div className="heroText">
         <div className="eyebrow">
@@ -353,7 +315,7 @@ function Hero() {
                 className="flex items-center gap-3 capability"
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: reduced ? 0 : 0.35 + i * 0.22 }}
+                transition={{ delay: reduced ? 0 : 0.3 + i * 0.16 }}
               >
                 <I color={l.color} size={24} />
                 {l.name}
@@ -362,16 +324,157 @@ function Hero() {
           })}
         </div>
       </div>
-      <button
-        className="actionPill network"
-        onClick={() => {
-          manual.current = true;
-          setWide(!wide);
-        }}
+
+      <motion.div
+        className="heroNetCard"
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: reduced ? 0 : 0.6, ease: [0.22, 1, 0.36, 1] }}
       >
-        <Waypoints size={16} />
-        {wide ? "View single site" : "Connect sites"}
-      </button>
+        <div className="heroNetHead">
+          <span>
+            <i />
+            Multi-site network
+          </span>
+          <small>Separate cities · 1 platform</small>
+        </div>
+
+        <div className="heroNetStage">
+          <svg
+            viewBox="0 0 650 364"
+            className="absolute inset-0 w-full h-full"
+            aria-hidden="true"
+          >
+            <defs>
+              <pattern
+                id="heroGridDots"
+                width="26"
+                height="26"
+                patternUnits="userSpaceOnUse"
+              >
+                <circle cx="2" cy="2" r="1" fill="#ffffff" fillOpacity=".14" />
+              </pattern>
+              <radialGradient id="hubGlow" cx="50%" cy="29%" r="55%">
+                <stop offset="0%" stopColor="#ff6b35" stopOpacity=".24" />
+                <stop offset="55%" stopColor="#ff6b35" stopOpacity=".05" />
+                <stop offset="100%" stopColor="#ff6b35" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="650" height="364" fill="url(#heroGridDots)" />
+            <rect width="650" height="364" fill="url(#hubGlow)" />
+            <path
+              d="M0 98 Q325 46 650 98 M0 198 Q325 148 650 198 M0 298 Q325 258 650 298"
+              fill="none"
+              stroke="#ffffff"
+              strokeOpacity=".08"
+              strokeDasharray="4 7"
+            />
+            <path
+              d="M162 0 Q190 182 142 364 M325 0 V364 M488 0 Q460 182 508 364"
+              fill="none"
+              stroke="#ffffff"
+              strokeOpacity=".07"
+              strokeDasharray="4 7"
+            />
+            <circle
+              cx="325"
+              cy="106"
+              r="58"
+              fill="none"
+              stroke="#ff6b35"
+              strokeOpacity=".22"
+            />
+            <circle
+              cx="325"
+              cy="106"
+              r="98"
+              fill="none"
+              stroke="#ffffff"
+              strokeOpacity=".08"
+              strokeDasharray="3 6"
+            />
+            <circle
+              cx="325"
+              cy="106"
+              r="142"
+              fill="none"
+              stroke="#ffffff"
+              strokeOpacity=".05"
+            />
+            <path
+              d="M118 222 Q220 250 325 252 Q430 250 532 226"
+              fill="none"
+              stroke="#ffffff"
+              strokeOpacity=".12"
+              strokeWidth="1.2"
+              strokeDasharray="4 6"
+            />
+            {sites.map((s) => (
+              <Flow
+                key={s.city}
+                d={s.arc}
+                color={s.color}
+                delay={s.delay}
+                width={2}
+              />
+            ))}
+            {sites.map((s) => (
+              <g key={s.city + "-dot"}>
+                <circle
+                  cx={s.x}
+                  cy={s.y}
+                  r="14"
+                  fill={s.color}
+                  fillOpacity=".18"
+                />
+                <circle
+                  cx={s.x}
+                  cy={s.y}
+                  r="6"
+                  fill={s.color}
+                  stroke="#0b0d13"
+                  strokeWidth="2.5"
+                />
+              </g>
+            ))}
+          </svg>
+
+          <div className="hubNode">
+            <Logo size={46} />
+            <span>Utility Vision Cloud</span>
+          </div>
+
+          {sites.map((s) => (
+            <div
+              key={s.city}
+              className="cityNode"
+              style={{ ...theme(s.color), left: s.x, top: s.y + 18 }}
+            >
+              <div className="cityTop">
+                <i />
+                <strong>{s.city}</strong>
+              </div>
+              <span>{s.sub}</span>
+              <small>{s.coords}</small>
+            </div>
+          ))}
+        </div>
+
+        <div className="heroNetFoot">
+          <div>
+            <strong>Shared SaaS</strong>
+            <span>One platform for all</span>
+          </div>
+          <div>
+            <strong>Multi-tenancy</strong>
+            <span>Private per company</span>
+          </div>
+          <div>
+            <strong>GPS &amp; sync</strong>
+            <span>Every site connected</span>
+          </div>
+        </div>
+      </motion.div>
     </div>
   );
 }
@@ -2518,7 +2621,7 @@ function App() {
               const I = [
                 RadioTower,
                 Smartphone,
-                Waypoints,
+                Layers3,
                 SquareStack,
                 MapIcon,
                 ChartNoAxesCombined,
