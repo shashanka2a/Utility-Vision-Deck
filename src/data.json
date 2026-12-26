@@ -1,22 +1,26 @@
 {
   "titles": [
     "Utility Vision as a SaaS Platform",
-    "A working foundation at Wick’d",
+    "A Working Foundation at Wick’d",
     "Scaling Utility Vision Beyond Wick’d",
     "Modular Services on One Platform",
-    "2027 Product & Engineering Roadmap"
+    "2027 Product & Engineering Roadmap",
+    "From Foundation to Multi-Tenant SaaS"
   ],
   "chapters": [
     "The vision",
     "Current product",
     "Platform architecture",
     "Service offerings",
-    "Engineering roadmap"
+    "Engineering roadmap",
+    "Proof & next steps"
   ],
   "apps": [
     {
       "name": "Mobile App",
       "sub": "Field operations",
+      "site": "Artifact Solar Site",
+      "shortSite": "Artifact Solar Site",
       "icon": "phone",
       "features": [
         "Offline field reporting",
@@ -38,6 +42,8 @@
     {
       "name": "Dashboard",
       "sub": "Operations management",
+      "site": "Everglades Solar Corridor",
+      "shortSite": "Everglades Corridor",
       "icon": "dashboard",
       "features": [
         "Project and employee management",
@@ -59,6 +65,8 @@
     {
       "name": "Client Portal",
       "sub": "Client visibility",
+      "site": "Sunridge Solar Farm — Phase II",
+      "shortSite": "Sunridge · Phase II",
       "icon": "portal",
       "features": [
         "Site overview and maintenance history",
@@ -81,8 +89,8 @@
     {
       "name": "Wick’d",
       "code": "W",
-      "tier": "Tenant 01",
-      "color": "#ff6633",
+      "tier": "Tenant 01 · Flagship customer",
+      "color": "#ff6b35",
       "roles": "Admin · Crews · Clients",
       "apps": [
         "Mobile",
@@ -94,13 +102,40 @@
         "Spatial"
       ],
       "controls": "Custom brand · Safety reviews",
-      "storage": "Isolated DB & media"
+      "storage": "Isolated DB & media",
+      "schema": "tenant_wickd",
+      "roleMatrix": [
+        {
+          "role": "Company Admin",
+          "mobile": "Full",
+          "dashboard": "Full",
+          "portal": "Configure"
+        },
+        {
+          "role": "Field Crews",
+          "mobile": "Log & sign",
+          "dashboard": "—",
+          "portal": "—"
+        },
+        {
+          "role": "Clients",
+          "mobile": "—",
+          "dashboard": "—",
+          "portal": "View & requests"
+        }
+      ],
+      "sampleTables": [
+        "tenant_wickd.sites",
+        "tenant_wickd.daily_logs",
+        "tenant_wickd.chemical_apps",
+        "tenant_wickd.signed_reports"
+      ]
     },
     {
-      "name": "Company 2",
-      "code": "C2",
-      "tier": "Tenant 02",
-      "color": "#569bff",
+      "name": "Solar O&M Contractor",
+      "code": "OM",
+      "tier": "Tenant 02 · Archetype example",
+      "color": "#5ea8ff",
       "roles": "Admin · Leads · Owners",
       "apps": [
         "Mobile",
@@ -112,13 +147,40 @@
         "Aerial"
       ],
       "controls": "Custom logo · Weekly summaries",
-      "storage": "Isolated DB & surveys"
+      "storage": "Isolated DB & surveys",
+      "schema": "tenant_om",
+      "roleMatrix": [
+        {
+          "role": "Company Admin",
+          "mobile": "Full",
+          "dashboard": "Full",
+          "portal": "Configure"
+        },
+        {
+          "role": "Site Leads",
+          "mobile": "Log & inspect",
+          "dashboard": "Assigned sites",
+          "portal": "—"
+        },
+        {
+          "role": "Asset Owners",
+          "mobile": "—",
+          "dashboard": "—",
+          "portal": "Summaries & maps"
+        }
+      ],
+      "sampleTables": [
+        "tenant_om.sites",
+        "tenant_om.work_orders",
+        "tenant_om.drone_flights",
+        "tenant_om.veg_assessments"
+      ]
     },
     {
-      "name": "Company 3",
-      "code": "C3",
-      "tier": "Tenant 03",
-      "color": "#48dfbf",
+      "name": "Utility EPC / Asset Owner",
+      "code": "EP",
+      "tier": "Tenant 03 · Archetype example",
+      "color": "#48e8cb",
       "roles": "Admin · Inspectors · Clients",
       "apps": [
         "Mobile",
@@ -131,25 +193,34 @@
         "Thermal"
       ],
       "controls": "Report sign-off · Visibility rules",
-      "storage": "Isolated DB & thermal"
-    },
-    {
-      "name": "Company 4",
-      "code": "C4",
-      "tier": "New tenant",
-      "color": "#c0a1ff",
-      "roles": "Admin · Invite pending",
-      "apps": [
-        "Mobile",
-        "Dashboard",
-        "Portal"
+      "storage": "Isolated DB & thermal",
+      "schema": "tenant_epc",
+      "roleMatrix": [
+        {
+          "role": "Company Admin",
+          "mobile": "Full",
+          "dashboard": "Full",
+          "portal": "Approve publish"
+        },
+        {
+          "role": "Inspectors",
+          "mobile": "Field & QA",
+          "dashboard": "Review anomalies",
+          "portal": "—"
+        },
+        {
+          "role": "Stakeholders",
+          "mobile": "—",
+          "dashboard": "—",
+          "portal": "Approved reports"
+        }
       ],
-      "services": [
-        "Field Ops",
-        "Configurable"
-      ],
-      "controls": "Default roles · Ready",
-      "storage": "Empty workspace ready"
+      "sampleTables": [
+        "tenant_epc.portfolios",
+        "tenant_epc.block_assets",
+        "tenant_epc.thermal_runs",
+        "tenant_epc.anomaly_tickets"
+      ]
     }
   ],
   "admin": [
@@ -166,8 +237,15 @@
       "title": "Daily field activity",
       "label": "Sample daily field report",
       "badge": "Field Operations",
-      "color": "#ff6633",
+      "status": "Live",
+      "availability": "Live today",
+      "color": "#ff6b35",
       "features": "Capture daily work, track production, manage safety and generate signed reports.",
+      "deliverables": [
+        "Offline crew logs, chemical & metric capture",
+        "Safety talks, JSAs & equipment inspections",
+        "GPS-stamped photos & signed PDF reports"
+      ],
       "kpis": [
         [
           "98.4%",
@@ -188,8 +266,15 @@
       "title": "Site & block progress",
       "label": "Sample spatial report",
       "badge": "Spatial Intelligence",
+      "status": "Proposed",
+      "availability": "Target · Q1–Q2 2027",
       "color": "#5ea8ff",
       "features": "Locate assets, visualize site boundaries and track maintenance progress by block.",
+      "deliverables": [
+        "Interactive block boundaries & acre progress",
+        "Inverter, culvert & site asset pin layers",
+        "Block-level work history & crew overlays"
+      ],
       "kpis": [
         [
           "337 ac",
@@ -210,8 +295,15 @@
       "title": "Drone vegetation check",
       "label": "Sample aerial report",
       "badge": "Aerial Intelligence",
+      "status": "Proposed",
+      "availability": "Target · Q1–Q2 2027",
       "color": "#48e8cb",
       "features": "Use drone imagery to assess vegetation, identify overgrowth and monitor site conditions.",
+      "deliverables": [
+        "Orthomosaic flight-path & capture overlays",
+        "Overgrowth zone flagging for crew review",
+        "Before-and-after site condition tracking"
+      ],
       "kpis": [
         [
           "94%",
@@ -232,8 +324,15 @@
       "title": "Thermal panel check",
       "label": "Sample thermal report",
       "badge": "Thermal Inspections",
-      "color": "#ff7a47",
+      "status": "Proposed",
+      "availability": "Target · Q2–Q3 2027",
+      "color": "#c084fc",
       "features": "Identify potential equipment issues through thermal imaging and review anomalies by location.",
+      "deliverables": [
+        "Radiometric hotspot detection & ΔT scoring",
+        "Block-linked anomaly pins for maintenance",
+        "Client-ready inspection summary views"
+      ],
       "kpis": [
         [
           "99.2%",
@@ -250,86 +349,133 @@
       ]
     }
   ],
-  "layers": [
-    {
-      "name": "Field Operations",
-      "status": "Available today",
-      "color": "#ff6633",
-      "details": "Crews log daily work, acres completed, photos and signed reports right from the field—even without cell service."
-    },
-    {
-      "name": "Spatial Intelligence",
-      "status": "Prototype",
-      "color": "#549fff",
-      "details": "Find equipment, check site boundaries and track progress block by block. GPS checks and work history are part of the plan."
-    },
-    {
-      "name": "Aerial Intelligence",
-      "status": "Future concept",
-      "color": "#49e2c5",
-      "details": "Turn drone flights into clear visuals—vegetation checks, thermal imaging and early warnings before small issues grow."
-    }
-  ],
   "tracks": [
     {
       "id": "Track 0",
       "name": "Platform Stability & Improvements",
-      "when": "Ongoing",
-      "quarters": 3,
-      "barLabel": "Ongoing",
-      "color": "#ff6633",
+      "when": "Ongoing · 2027",
+      "startQuarter": 0,
+      "quarters": 4,
+      "barLabel": "Ongoing (Q1–Q4)",
+      "color": "#ff6b35",
       "scope": [
         "Improve mobile performance and reliability",
         "Strengthen offline data synchronization",
-        "Resolve bugs and improve existing workflows"
+        "Resolve bugs and refine daily field workflows"
       ],
-      "needs": "Continuous feedback from field crews and operational teams.",
-      "outcome": "Reliable day-to-day operations as the platform evolves."
-    },
-    {
-      "id": "Project 2",
-      "name": "Multi-Tenant SaaS & Super Admin",
-      "when": "Q1–Q3 2027",
-      "quarters": 3,
-      "barLabel": "Q1–Q3 2027",
-      "color": "#5ea8ff",
-      "scope": [
-        "Restructure the database for multi-tenancy",
-        "Introduce Super Admin and role-based permissions",
-        "Enable company onboarding and licensing"
-      ],
-      "needs": "Agreement on the platform architecture and a tested data migration plan.",
-      "outcome": "New companies can join Utility Vision with their own private workspace, without requiring a separate software deployment."
+      "needs": "Ongoing field crew feedback and prioritized defect triage.",
+      "outcome": "Crews rely on fast, dependable offline operations as new modules ship."
     },
     {
       "id": "Project 1A",
       "name": "Service Subscriptions & Access Control",
       "when": "Q1 2027",
+      "startQuarter": 0,
       "quarters": 1,
       "barLabel": "Q1 2027",
       "color": "#48e8cb",
       "scope": [
-        "Enable service activation and upgrades",
-        "Manage client access and permissions",
-        "Introduce internal review and approval workflows"
+        "Enable per-service activation and upgrades",
+        "Manage client access and role permissions",
+        "Add internal review and approval workflows"
       ],
-      "needs": "Defined service offerings, subscription tiers and client visibility rules.",
-      "outcome": "Administrators can manage subscriptions and control what clients see directly through the dashboard."
+      "needs": "Defined service tiers, pricing structure and client visibility rules.",
+      "outcome": "Admins activate services and control exactly what each client sees in the portal."
     },
     {
       "id": "Project 1B",
-      "name": "Drone Integration & Spatial Intelligence",
-      "when": "Q1–Q2 2027",
+      "name": "Drone, Spatial & Thermal Intelligence",
+      "when": "Q1–Q3 2027",
+      "startQuarter": 0,
       "quarters": 2,
-      "barLabel": "Q1–Q2 2027",
-      "color": "#9ca3af",
+      "barLabel": "Q1–Q2 · Drone & Spatial",
+      "secondaryBar": {
+        "startQuarter": 1,
+        "quarters": 2,
+        "label": "Q2–Q3 · Thermal",
+        "color": "#c084fc"
+      },
+      "color": "#5ea8ff",
       "scope": [
-        "Evaluate third-party software integrations",
-        "Integrate aerial imagery and geospatial data",
-        "Develop interactive inspection and assessment views"
+        "Integrate aerial imagery and block-level geospatial layers",
+        "Evaluate third-party drone and orthomosaic pipelines",
+        "Pilot Thermal Inspections anomaly overlays (Q2–Q3 2027)"
       ],
-      "needs": "Finalized use cases, sample drone datasets, processing tools and approved interface designs.",
-      "outcome": "Teams can combine aerial insights with field data to identify issues, prioritize maintenance and verify completed work."
+      "needs": "Confirmed pilot use cases, sample RGB & thermal drone datasets, and approved UI specs.",
+      "outcome": "Teams combine aerial, spatial and thermal insights with field logs to prioritize maintenance."
+    },
+    {
+      "id": "Project 2",
+      "name": "Multi-Tenant SaaS & Super Admin",
+      "when": "Q1–Q3 2027",
+      "startQuarter": 0,
+      "quarters": 3,
+      "barLabel": "Q1–Q3 2027",
+      "secondaryBar": {
+        "startQuarter": 3,
+        "quarters": 1,
+        "label": "Q4 · Onboard",
+        "color": "#c084fc",
+        "dashed": true
+      },
+      "color": "#c084fc",
+      "scope": [
+        "Restructure the database for strict tenant isolation",
+        "Launch Super Admin controls and scoped permissions",
+        "Enable repeatable company onboarding and licensing"
+      ],
+      "needs": "Signed-off tenancy architecture and a tested data migration plan.",
+      "outcome": "New companies launch in isolated workspaces with zero separate deployments."
     }
-  ]
+  ],
+  "closing": {
+    "kicker": "Foundation & next steps",
+    "lead": "Utility Vision already runs real field operations inside Wick’d—now ready to evolve into a modular multi-tenant SaaS platform.",
+    "metrics": [
+      {
+        "value": "3",
+        "label": "Integrated apps",
+        "detail": "Mobile, Dashboard & Client Portal on one database",
+        "color": "#ff6b35"
+      },
+      {
+        "value": "24",
+        "label": "Product screens",
+        "detail": "18 core screens + 6 spatial map prototype views",
+        "color": "#5ea8ff"
+      },
+      {
+        "value": "337 ac",
+        "label": "Mapped prototype",
+        "detail": "19 solar blocks modeled in Tupelo Solar overlay",
+        "color": "#48e8cb"
+      },
+      {
+        "value": "4",
+        "label": "Modular services",
+        "detail": "Field Ops live today; Spatial, Aerial & Thermal planned",
+        "color": "#c084fc"
+      }
+    ],
+    "nextSteps": [
+      {
+        "tag": "Decision 01",
+        "title": "Confirm SaaS architecture",
+        "detail": "Align on tenant isolation, schema strategy and Super Admin permission boundaries.",
+        "color": "#ff6b35"
+      },
+      {
+        "tag": "Decision 02",
+        "title": "Define service tiers",
+        "detail": "Lock module bundles, approval gates and client portal visibility rules for Q1.",
+        "color": "#48e8cb"
+      },
+      {
+        "tag": "Decision 03",
+        "title": "Greenlight pilot datasets",
+        "detail": "Select sample RGB and thermal drone flights to validate Q2–Q3 inspection views.",
+        "color": "#5ea8ff"
+      }
+    ]
+  }
 }

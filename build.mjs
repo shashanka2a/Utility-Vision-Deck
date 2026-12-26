@@ -29,9 +29,6 @@ const font = encode(
   "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
   "font/woff2",
 );
-const mapcss = fs
-  .readFileSync("node_modules/leaflet/dist/leaflet.css", "utf8")
-  .replace(/url\(images[^)]*\)/g, "none");
 const js = (
   await build({
     entryPoints: ["src/main.tsx"],
@@ -48,12 +45,11 @@ const notices = fs
   .replace(/<\/script/gi, "<\\/script");
 const favicon = encode("src/favicon.png", "image/png");
 const html =
-  '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Utility Vision | SaaS platform vision</title><link rel="icon" type="image/png" href="' +
+  '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Utility Vision | SaaS Platform Vision</title><link rel="icon" type="image/png" href="' +
   favicon +
   '"><link rel="apple-touch-icon" href="' +
   favicon +
   '"><style>' +
-  mapcss +
   "@font-face{font-family:Inter;src:url(" +
   font +
   ') format("woff2");font-weight:100 900;font-display:swap}' +
