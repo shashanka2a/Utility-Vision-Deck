@@ -363,21 +363,21 @@ function Hero({
             const I = serviceIcons[i];
             return (
               <div key={m.name} className="capability" style={theme(m.color)}>
-                <I color={m.color} size={20} />
+                <I color={m.color} size={14} />
                 <span>{m.name}</span>
               </div>
             );
           })}
         </div>
-        {!printMode && onExplore && (
-          <button type="button" className="heroCue" onClick={onExplore}>
-            <span>Press</span>
-            <kbd>→</kbd>
-            <span>or explore</span>
-            <ArrowRight size={15} />
-          </button>
-        )}
       </div>
+      {!printMode && onExplore && (
+        <button type="button" className="heroCue" onClick={onExplore}>
+          <span>Press</span>
+          <kbd>→</kbd>
+          <span>or explore</span>
+          <ArrowRight size={15} />
+        </button>
+      )}
     </div>
   );
 }
@@ -554,9 +554,7 @@ function Product({ printMode = false }: { printMode?: boolean }) {
                   <span className="appCardMeta">
                     <span className="appCardSite">{a.shortSite}</span>
                     {!printMode && (
-                      <em className="screenCountBadge">
-                        View {a.screens.length} screens ↗
-                      </em>
+                      <em className="screenCountBadge">View ↗</em>
                     )}
                   </span>
                 </span>
@@ -586,7 +584,7 @@ function Product({ printMode = false }: { printMode?: boolean }) {
               <span>
                 {activeApp.name} · {activeApp.site}
               </span>
-              <strong>View {activeApp.screens.length} screens ↗</strong>
+              <strong>View ↗</strong>
             </button>
           )}
           {app === 0 ? (
