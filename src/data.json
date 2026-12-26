@@ -4,7 +4,6 @@
     "A working foundation at Wick’d",
     "One platform for multiple companies",
     "Service subscriptions on one platform",
-    "Connecting fieldwork, maps and aerial intelligence",
     "Our path to a commercial SaaS product"
   ],
   "chapters": [
@@ -12,7 +11,6 @@
     "Current product",
     "Platform architecture",
     "Commercial opportunity",
-    "Connected operations",
     "Engineering roadmap"
   ],
   "apps": [
@@ -272,50 +270,6 @@
       "details": "Turn drone flights into clear visuals—vegetation checks, thermal imaging and early warnings before small issues grow."
     }
   ],
-  "workflow": [
-    [
-      "Drone flags vegetation",
-      "A survey identifies overgrowth in Block J.",
-      "Drone survey",
-      2
-    ],
-    [
-      "Supervisor reviews the finding",
-      "The supervisor checks the image and assigns the affected area.",
-      "Supervisor",
-      2
-    ],
-    [
-      "Crew receives the location",
-      "The field worker opens the mapped work area on the mobile app.",
-      "Location sent",
-      1
-    ],
-    [
-      "Crew mows four acres",
-      "The crew records the work and attaches a field photo.",
-      "4 acres logged",
-      0
-    ],
-    [
-      "Block progress updates",
-      "Four completed acres bring the total from 12 to 16 of 32 acres.",
-      "Progress synced",
-      1
-    ],
-    [
-      "Supervisor reviews evidence",
-      "The supervisor checks the location, photo and signed report before approval.",
-      "Evidence reviewed",
-      0
-    ],
-    [
-      "Client sees approved work",
-      "The portal shows the approved report and updated coverage for Block J.",
-      "Client portal",
-      1
-    ]
-  ],
   "tracks": [
     {
       "id": "Track 0",
@@ -383,7 +337,6 @@
     "Here is what is already up and running at Wick’d. Crews log daily work offline, capture GPS-backed metrics and sign reports in the Mobile App. Managers track progress in the Management Dashboard, and clients check updates in the Client Portal. All three share one foundation, so we can build on what already works instead of starting over.",
     "With multi-tenancy, every company shares the same SaaS platform while keeping its own private workspace. Utility Vision’s Super Admin sits on top to handle setup, billing, access and support. Wick’d is Tenant 01, and each company only ever sees its own people, projects and data.",
     "Instead of shipping separate products, we can offer four straightforward service tiers inside the UV Dashboard preview: Field Ops, Spatial, Aerial and Thermal. Every company starts with Field Ops for offline logs, GPS tracking and signed reports. From there, they can layer on spatial intelligence maps, drone vegetation checks and thermal imaging as they need them—without waiting on engineering.",
-    "Let’s walk through one everyday example at Tupelo Solar. Field Ops work today, our spatial intelligence map is a working prototype, and aerial checks are where we’re headed next. Press play to watch a vegetation flag in Block J move from a drone check to a supervisor, onto the crew’s phone with GPS details, back through approval and out to the Client Portal.",
     "We’ll keep today’s mobile app rock-solid the whole way through. In Q1, we can kick off client subscriptions and multi-tenancy planning while the drone team aligns on sample files and what a great assessment looks like. Every phase gets us closer to serving our second, tenth and hundredth solar company smoothly."
   ]
 }

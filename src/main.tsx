@@ -18,7 +18,6 @@ import {
   ArrowUpRight,
   ChevronRight,
   ChevronLeft,
-  ChevronDown,
   LayoutGrid,
   Maximize,
   Minimize,
@@ -26,9 +25,6 @@ import {
   X,
   Play,
   Pause,
-  RotateCcw,
-  Plus,
-  Minus,
   Check,
   CheckCheck,
   LockKeyhole,
@@ -39,21 +35,16 @@ import {
   RadioTower,
   Layers3,
   Drone,
-  MapPin,
   Map as MapIcon,
   SquareStack,
   ShieldCheck,
   FileCheck2,
   HardHat,
-  Focus,
-  Search,
   Flame,
   UserRoundCog,
   House,
   ChartNoAxesCombined,
-  Images,
 } from "lucide-react";
-import L from "leaflet";
 import data from "./data.json";
 import blocks from "./blocks.json";
 
@@ -66,7 +57,6 @@ const {
   models,
   tracks,
   layers,
-  workflow,
 } = data;
 
 const media: Record<string, string> = (window as any).media;
@@ -116,14 +106,6 @@ const CULVERTS = [
   [1005, 916],
   [654, 1096],
   [822, 1188],
-];
-const OBSERVATIONS: Array<[number, number, string]> = [
-  [1066, 470, "#ffaa33"],
-  [1061, 520, "#ffaa33"],
-  [1106, 535, "#ffaa33"],
-  [1132, 566, "#49e2c5"],
-  [1258, 546, "#49e2c5"],
-  [1100, 668, "#ffaa33"],
 ];
 
 function Logo({ size = 42 }: { size?: number }) {
@@ -253,38 +235,6 @@ function Flow({
 
 function Hero() {
   const reduced = useReducedMotion();
-  const sites = [
-    {
-      city: "Tupelo, MS",
-      sub: "Wick’d · Field Ops",
-      coords: "34.3°N · 88.7°W",
-      color: "#ff6b35",
-      x: 118,
-      y: 222,
-      arc: "M118 222 C118 148, 224 106, 293 106",
-      delay: 0,
-    },
-    {
-      city: "Talladega, AL",
-      sub: "Company 2 · Spatial",
-      coords: "33.4°N · 86.1°W",
-      color: "#5ea8ff",
-      x: 325,
-      y: 252,
-      arc: "M325 252 L325 142",
-      delay: -0.7,
-    },
-    {
-      city: "Gainesville, FL",
-      sub: "Company 3 · Aerial",
-      coords: "29.7°N · 82.3°W",
-      color: "#48e8cb",
-      x: 532,
-      y: 226,
-      arc: "M532 226 C532 148, 426 106, 357 106",
-      delay: -1.4,
-    },
-  ];
   return (
     <div className="hero">
       <img
@@ -325,156 +275,6 @@ function Hero() {
         </div>
       </div>
 
-      <motion.div
-        className="heroNetCard"
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: reduced ? 0 : 0.6, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <div className="heroNetHead">
-          <span>
-            <i />
-            Multi-site network
-          </span>
-          <small>Separate cities · 1 platform</small>
-        </div>
-
-        <div className="heroNetStage">
-          <svg
-            viewBox="0 0 650 364"
-            className="absolute inset-0 w-full h-full"
-            aria-hidden="true"
-          >
-            <defs>
-              <pattern
-                id="heroGridDots"
-                width="26"
-                height="26"
-                patternUnits="userSpaceOnUse"
-              >
-                <circle cx="2" cy="2" r="1" fill="#ffffff" fillOpacity=".14" />
-              </pattern>
-              <radialGradient id="hubGlow" cx="50%" cy="29%" r="55%">
-                <stop offset="0%" stopColor="#ff6b35" stopOpacity=".24" />
-                <stop offset="55%" stopColor="#ff6b35" stopOpacity=".05" />
-                <stop offset="100%" stopColor="#ff6b35" stopOpacity="0" />
-              </radialGradient>
-            </defs>
-            <rect width="650" height="364" fill="url(#heroGridDots)" />
-            <rect width="650" height="364" fill="url(#hubGlow)" />
-            <path
-              d="M0 98 Q325 46 650 98 M0 198 Q325 148 650 198 M0 298 Q325 258 650 298"
-              fill="none"
-              stroke="#ffffff"
-              strokeOpacity=".08"
-              strokeDasharray="4 7"
-            />
-            <path
-              d="M162 0 Q190 182 142 364 M325 0 V364 M488 0 Q460 182 508 364"
-              fill="none"
-              stroke="#ffffff"
-              strokeOpacity=".07"
-              strokeDasharray="4 7"
-            />
-            <circle
-              cx="325"
-              cy="106"
-              r="58"
-              fill="none"
-              stroke="#ff6b35"
-              strokeOpacity=".22"
-            />
-            <circle
-              cx="325"
-              cy="106"
-              r="98"
-              fill="none"
-              stroke="#ffffff"
-              strokeOpacity=".08"
-              strokeDasharray="3 6"
-            />
-            <circle
-              cx="325"
-              cy="106"
-              r="142"
-              fill="none"
-              stroke="#ffffff"
-              strokeOpacity=".05"
-            />
-            <path
-              d="M118 222 Q220 250 325 252 Q430 250 532 226"
-              fill="none"
-              stroke="#ffffff"
-              strokeOpacity=".12"
-              strokeWidth="1.2"
-              strokeDasharray="4 6"
-            />
-            {sites.map((s) => (
-              <Flow
-                key={s.city}
-                d={s.arc}
-                color={s.color}
-                delay={s.delay}
-                width={2}
-              />
-            ))}
-            {sites.map((s) => (
-              <g key={s.city + "-dot"}>
-                <circle
-                  cx={s.x}
-                  cy={s.y}
-                  r="14"
-                  fill={s.color}
-                  fillOpacity=".18"
-                />
-                <circle
-                  cx={s.x}
-                  cy={s.y}
-                  r="6"
-                  fill={s.color}
-                  stroke="#0b0d13"
-                  strokeWidth="2.5"
-                />
-              </g>
-            ))}
-          </svg>
-
-          <div className="hubNode">
-            <Logo size={46} />
-            <span>Utility Vision Cloud</span>
-          </div>
-
-          {sites.map((s) => (
-            <div
-              key={s.city}
-              className="cityNode"
-              style={{ ...theme(s.color), left: s.x, top: s.y + 18 }}
-            >
-              <div className="cityTop">
-                <i />
-                <strong>{s.city}</strong>
-              </div>
-              <span>{s.sub}</span>
-              <small>{s.coords}</small>
-            </div>
-          ))}
-        </div>
-
-        <div className="heroNetFoot">
-          <div>
-            <strong>Shared SaaS</strong>
-            <span>One platform for all</span>
-          </div>
-          <div>
-            <strong>Multi-tenancy</strong>
-            <span>Private per company</span>
-          </div>
-          <div>
-            <strong>GPS &amp; sync</strong>
-            <span>Every site connected</span>
-          </div>
-        </div>
-      </motion.div>
     </div>
   );
 }
@@ -537,212 +337,40 @@ function Gallery({
   );
 }
 
-function PhoneStatus({ time, dark = true }: { time: string; dark?: boolean }) {
-  const fg = dark ? "#f4f4f6" : "#f4f4f6";
+function Laptop({
+  src,
+  alt,
+  caption,
+  className = "",
+  onClick,
+}: {
+  src: string;
+  alt: string;
+  caption?: string;
+  className?: string;
+  onClick: () => void;
+}) {
   return (
-    <div className="pStatus" style={{ color: fg }}>
-      <span>{time}</span>
-      <svg width="42" height="10" viewBox="0 0 42 10" aria-hidden="true">
-        <rect x="0" y="6" width="2.4" height="4" rx="0.8" fill={fg} />
-        <rect x="3.8" y="4.2" width="2.4" height="5.8" rx="0.8" fill={fg} />
-        <rect x="7.6" y="2.2" width="2.4" height="7.8" rx="0.8" fill={fg} />
-        <rect x="11.4" y="0.5" width="2.4" height="9.5" rx="0.8" fill={fg} />
-        <path
-          d="M18 3.2 Q22 -0.2 26 3.2 M19.8 5.5 Q22 3.3 24.2 5.5 M21.4 7.7 H22.6"
-          fill="none"
-          stroke={fg}
-          strokeWidth="1.2"
-          strokeLinecap="round"
-        />
-        <rect
-          x="29"
-          y="1.2"
-          width="11"
-          height="7.6"
-          rx="2"
-          fill="none"
-          stroke={fg}
-          strokeOpacity=".6"
-          strokeWidth="1"
-        />
-        <rect x="30.6" y="2.8" width="7.8" height="4.4" rx="0.9" fill={fg} />
-        <rect x="40.6" y="3.5" width="1.2" height="3" rx="0.6" fill={fg} />
-      </svg>
-    </div>
-  );
-}
-
-function DailyMetricsPhone() {
-  return (
-    <div className="pScreen pDark">
-      <PhoneStatus time="9:22" />
-      <div className="pNav">
-        <span className="pBack">‹ Back</span>
-        <div className="pTitle">
-          <b>Daily Metrics</b>
-          <small>Dec 26</small>
-        </div>
-        <span style={{ width: 28 }} />
-      </div>
-      <div className="pBody">
-        <div className="pCard">
-          <div className="pCardHead">
-            <div className="pBadgeIcon">
-              <ChartNoAxesCombined size={11} />
-            </div>
-            <div>
-              <strong>Submitted metrics</strong>
-              <small>Tupelo Solar Site</small>
-            </div>
-            <span className="pEdit">Edit</span>
-          </div>
-          <div className="pGrid">
-            <div>
-              <small>Wicking Array</small>
-              <b>
-                40 <i>ac</i>
-              </b>
-            </div>
-            <div>
-              <small>Mowing</small>
-              <b>
-                16 <i>ac</i>
-              </b>
-            </div>
-            <div>
-              <small>Water Usage</small>
-              <b>
-                200 <i>gal</i>
-              </b>
-            </div>
-            <div>
-              <small>Operators</small>
-              <b>4</b>
-            </div>
-          </div>
-        </div>
-        <div className="pCard">
-          <div className="pRowHead">
-            <span>Production progress</span>
-            <small>Block J</small>
-          </div>
-          {[
-            ["Mowing", "50%", "#ff6633"],
-            ["Spraying", "82%", "#549fff"],
-            ["Equipment", "100%", "#49e2c5"],
-          ].map(([label, pct, col]) => (
-            <div className="pProgRow" key={label}>
-              <div>
-                <span>{label}</span>
-                <b style={{ color: col }}>{pct}</b>
-              </div>
-              <div className="pBar">
-                <i style={{ width: pct, background: col }} />
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="pSync">
-          <span className="pDot" />
-          <span>Synced · Offline ready</span>
-          <small>09:21</small>
+    <button
+      aria-label={"Open " + alt}
+      className={"laptopFrame " + className}
+      onClick={onClick}
+    >
+      <div className="laptopLid">
+        <span className="laptopCam" aria-hidden="true" />
+        <div className="laptopViewport">
+          <img src={src} alt={alt} />
         </div>
       </div>
-      <div className="pTabBar">
-        <span className="active">
-          <House size={11} />
-          Home
-        </span>
-        <span>
-          <ChartNoAxesCombined size={11} />
-          Activity
-        </span>
-        <span>
-          <Focus size={11} />
-          Map
-        </span>
-      </div>
-      <div className="pHomeBar" />
-    </div>
-  );
-}
-
-function DailyReportPhone() {
-  return (
-    <div className="pScreen pDark">
-      <PhoneStatus time="9:33" />
-      <div className="pNav">
-        <span className="pBack">‹ Back</span>
-        <div className="pTitle">
-          <b>Daily Report</b>
-        </div>
-        <span className="pSigned">
-          <Check size={8} /> Signed
-        </span>
-      </div>
-      <div className="pMeta">
-        <span>Sat, 12/26/2026</span>
-        <span>Job #9999</span>
-      </div>
-      <div className="pPaper">
-        <div className="pPaperHead">
-          <div>
-            <strong>Tupelo Solar Site</strong>
-            <small>Gainesville, Florida · 32608</small>
-          </div>
-          <div className="pWickd">
-            <b>W</b>
-            <span>WICK&apos;D</span>
-          </div>
-        </div>
-        <div className="pSectionBar">WEATHER</div>
-        <div className="pWeather">
-          <div>
-            <small>9 AM</small>
-            <b>86°F</b>
-            <span>Wind 8 mph</span>
-          </div>
-          <div>
-            <small>12 PM</small>
-            <b>93°F</b>
-            <span>Partly cloudy</span>
-          </div>
-          <div>
-            <small>4 PM</small>
-            <b>82°F</b>
-            <span>Wind 5 mph</span>
-          </div>
-        </div>
-        <div className="pWeatherMeta">Hi 93°F / Lo 75°F · Precip 0.20 in</div>
-        <div className="pSectionBar">GENERAL NOTES</div>
-        <div className="pNotes">
-          <div>
-            <b>1. Equipment</b> — Pre-op inspection complete.
-          </div>
-          <div>
-            <b>2. Weather</b> — Clear radar window all shift.
-          </div>
-          <div>
-            <b>3. Chemical</b> — Mix inventory verified on site.
-          </div>
-        </div>
-        <div className="pSectionBar">APPROVAL</div>
-        <div className="pSigRow">
-          <div>
-            <small>Crew Lead</small>
-            <div className="pSigLine">J. Carter</div>
-          </div>
-          <span className="pStamp">VERIFIED</span>
-        </div>
-      </div>
-      <div className="pHomeBar" />
-    </div>
+      <div className="laptopBase" aria-hidden="true" />
+      {caption && <span className="deviceCaption">{caption}</span>}
+    </button>
   );
 }
 
 function Product() {
   const [app, setApp] = useState(0),
-    [screen, setScreen] = useState(-1);
+    [galleryGroup, setGalleryGroup] = useState(-1);
   return (
     <div className="page built">
       <Title i={1} />
@@ -752,14 +380,17 @@ function Product() {
       </p>
       <div className="ecosystem">
         <svg viewBox="0 0 1456 505" className="absolute inset-0">
-          <Flow d="M363 142 C442 142, 442 252, 520 252" />
-          <Flow d="M363 252 L520 252" color="#5ea8ff" delay={-0.5} />
+          <Flow d="M340 142 C378 142, 378 252, 416 252" />
+          <Flow d="M340 252 L416 252" color="#5ea8ff" delay={-0.5} />
           <Flow
-            d="M363 362 C442 362, 442 252, 520 252"
+            d="M340 362 C378 362, 378 252, 416 252"
             color="#48e8cb"
             delay={-1.3}
           />
-          <Flow d="M624 252 L808 252" color={layers[app].color} />
+          <Flow
+            d={app === 0 ? "M516 252 L592 252" : "M516 252 L680 252"}
+            color={layers[app].color}
+          />
         </svg>
         <div className="appList">
           {apps.map((a, i) => {
@@ -782,65 +413,54 @@ function Product() {
           })}
         </div>
         <div className="db" aria-hidden="true">
-          <Database size={34} />
+          <Database size={32} />
           <span>UV Database</span>
         </div>
         <motion.div
           key={app}
-          className={"productView " + (app === 0 ? "mobile" : "desktop")}
+          className={"productView " + (app === 0 ? "trio" : "desktop")}
           initial={{ opacity: 0, x: 12 }}
           animate={{ opacity: 1, x: 0 }}
         >
           {app === 0 ? (
             <>
-              <button
-                aria-label="Open Daily metrics"
-                className="phoneFrame shot0"
-                onClick={() => setScreen(3)}
-              >
-                <DailyMetricsPhone />
-              </button>
-              <button
-                aria-label="Open Signed daily report"
-                className="phoneFrame shot1"
-                onClick={() => setScreen(5)}
-              >
-                <DailyReportPhone />
-              </button>
+              <Laptop
+                src={pictures[1][0]}
+                alt="Management Dashboard activity"
+                caption="Management Dashboard"
+                className="flankLeft"
+                onClick={() => setGalleryGroup(1)}
+              />
+              <Laptop
+                src={pictures[2][0]}
+                alt="Client Portal overview"
+                caption="Client Portal"
+                className="flankRight"
+                onClick={() => setGalleryGroup(2)}
+              />
               <button
                 aria-label="Open Daily field hub"
-                className="phoneFrame shot2"
-                onClick={() => setScreen(0)}
+                className="phoneFrame centerPhone"
+                onClick={() => setGalleryGroup(0)}
               >
                 <img src={pictures[0][0]} alt="Daily field hub" />
               </button>
             </>
           ) : (
-            <button
-              aria-label={"Open " + apps[app].screens[0]}
-              className="laptopFrame"
-              onClick={() => setScreen(0)}
-            >
-              <div className="laptopLid">
-                <span className="laptopCam" aria-hidden="true" />
-                <div className="laptopViewport">
-                  <img src={pictures[app][0]} alt={apps[app].screens[0]} />
-                </div>
-              </div>
-              <div className="laptopBase" aria-hidden="true" />
-            </button>
+            <Laptop
+              src={pictures[app][0]}
+              alt={apps[app].screens[0]}
+              onClick={() => setGalleryGroup(app)}
+            />
           )}
         </motion.div>
-        <div className="shotbar">
-          <button onClick={() => setScreen(0)} className="actionPill">
-            <Images size={16} />
-            Explore 6 screens
-            <ArrowUpRight size={15} />
-          </button>
-        </div>
       </div>
-      {screen !== -1 && (
-        <Gallery group={app} start={screen} close={() => setScreen(-1)} />
+      {galleryGroup !== -1 && (
+        <Gallery
+          group={galleryGroup}
+          start={0}
+          close={() => setGalleryGroup(-1)}
+        />
       )}
     </div>
   );
@@ -866,11 +486,58 @@ function Architecture() {
   const gap = 460,
     positions = [728 - gap, 728, 728 + gap];
   const pillars = [
-    [Layers3, "One codebase", "Updates reach everyone at once"],
-    [LockKeyhole, "Multi-tenancy", "Each company’s data stays private"],
-    [ShieldCheck, "Your brand & rules", "Custom logo, roles & workflows"],
-    [Plus, "Easy onboarding", "Launch new companies fast"],
-  ] as const;
+    {
+      title: "One codebase",
+      desc: "Updates reach everyone at once",
+      color: "#ff6b35",
+      icon: (
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M10 2.8L17 6.5L10 10.2L3 6.5L10 2.8Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+          <path d="M3 10.2L10 13.9L17 10.2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" strokeOpacity=".72" />
+          <path d="M3 13.8L10 17.5L17 13.8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" strokeOpacity=".42" />
+          <circle cx="10" cy="6.5" r="1.4" fill="currentColor" />
+        </svg>
+      ),
+    },
+    {
+      title: "Multi-tenancy",
+      desc: "Each company’s data stays private",
+      color: "#5ea8ff",
+      icon: (
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <rect x="2.5" y="4" width="5.8" height="12" rx="1.8" stroke="currentColor" strokeWidth="1.55" />
+          <rect x="11.7" y="4" width="5.8" height="12" rx="1.8" stroke="currentColor" strokeWidth="1.55" strokeOpacity=".75" />
+          <line x1="10" y1="2.5" x2="10" y2="17.5" stroke="currentColor" strokeWidth="1.4" strokeDasharray="2 2.2" strokeOpacity=".65" />
+          <circle cx="5.4" cy="10" r="1.2" fill="currentColor" />
+          <circle cx="14.6" cy="10" r="1.2" fill="currentColor" fillOpacity=".75" />
+        </svg>
+      ),
+    },
+    {
+      title: "Your brand & rules",
+      desc: "Custom logo, roles & workflows",
+      color: "#48e8cb",
+      icon: (
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M10 2.6L16.2 5.1V9.7C16.2 13.5 13.5 16.5 10 17.6C6.5 16.5 3.8 13.5 3.8 9.7V5.1L10 2.6Z" stroke="currentColor" strokeWidth="1.55" strokeLinejoin="round" />
+          <path d="M7.3 10.2L9.2 12.1L13.1 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      ),
+    },
+    {
+      title: "Modular subscriptions",
+      desc: "Turn services on per company",
+      color: "#c8aeff",
+      icon: (
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <rect x="2.6" y="4" width="14.8" height="5" rx="2.5" stroke="currentColor" strokeWidth="1.55" />
+          <circle cx="13" cy="6.5" r="1.6" fill="currentColor" />
+          <rect x="2.6" y="11" width="14.8" height="5" rx="2.5" stroke="currentColor" strokeWidth="1.55" strokeOpacity=".6" />
+          <circle cx="6.8" cy="13.5" r="1.6" fill="currentColor" fillOpacity=".6" />
+        </svg>
+      ),
+    },
+  ];
 
   return (
     <div className="page arch">
@@ -977,14 +644,15 @@ function Architecture() {
       </div>
 
       <div className="archPillars">
-        {pillars.map(([Icon, title, desc]) => (
-          <div key={title}>
-            <div className="pillarIcon">
-              <Icon size={18} />
-            </div>
-            <div>
-              <strong>{title}</strong>
-              <p>{desc}</p>
+        {pillars.map((p, i) => (
+          <div key={p.title} className="pillarCard" style={theme(p.color)}>
+            <div className="pillarIcon">{p.icon}</div>
+            <div className="pillarText">
+              <div className="pillarHead">
+                <strong>{p.title}</strong>
+                <span>{fmt(i + 1)}</span>
+              </div>
+              <p>{p.desc}</p>
             </div>
           </div>
         ))}
@@ -1786,548 +1454,12 @@ function Commercial() {
   );
 }
 
-const coord = (x: number, y: number): L.LatLngTuple => [1411 - y, x];
-
-function Geo({
-  layer,
-  step,
-  focus,
-  signal,
-  showBoundary,
-  showLabels,
-  showAssets,
-}: {
-  layer: number;
-  step: number;
-  focus: number;
-  signal: number;
-  showBoundary: boolean;
-  showLabels: boolean;
-  showAssets: boolean;
-}) {
-  const box = useRef<HTMLDivElement>(null),
-    mapRef = useRef<L.Map | null>(null);
-  const reduced = useReducedMotion(),
-    color = layers[layer].color;
-  useEffect(() => {
-    const map = L.map(box.current!, {
-      crs: L.CRS.Simple,
-      attributionControl: false,
-      zoomControl: false,
-      zoomSnap: 0.1,
-      zoomDelta: 0.4,
-      minZoom: -0.1,
-      maxZoom: 1.7,
-      scrollWheelZoom: false,
-      maxBounds: [
-        [0, 0],
-        [1411, 2216],
-      ],
-      maxBoundsViscosity: 1,
-      keyboard: false,
-      zoomAnimation: !reduced,
-    });
-    L.imageOverlay(media["tupelo.jpg"], [
-      [0, 0],
-      [1411, 2216],
-    ]).addTo(map);
-    map.setView(coord(723, 647), 0.3);
-    mapRef.current = map;
-    return () => {
-      map.remove();
-      mapRef.current = null;
-    };
-  }, [reduced]);
-  useEffect(() => {
-    const map = mapRef.current!;
-    if (!map) return;
-    const b = blocks[focus];
-    const z = step >= 0 ? 1.15 : signal > 0 ? 0.95 : 0.3;
-    const center = coord(b.x - 165 / 2 ** z, b.y + 12 / 2 ** z);
-    if (reduced) map.setView(center, z, { animate: false });
-    else map.flyTo(center, z, { duration: 0.72 });
-  }, [focus, step >= 0, signal, reduced]);
-  useEffect(() => {
-    const map = mapRef.current!;
-    if (!map) return;
-    const group = L.layerGroup().addTo(map);
-    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("viewBox", "0 0 2216 1411");
-    const progW = step >= 4 ? 174.5 : 130.9;
-    const blockPaths = showBoundary
-      ? blocks
-          .map(
-            (b, i) =>
-              '<path d="' +
-              b.path +
-              '" stroke="' +
-              (focus === i ? color : "#ff6633") +
-              '" stroke-opacity="' +
-              (focus === i ? 1 : 0.62) +
-              '" stroke-width="' +
-              (focus === i ? 2.8 : 1.4) +
-              '" fill="' +
-              (focus === i ? "url(#hatch)" : color) +
-              '" fill-opacity="' +
-              (focus === i ? 0.95 : 0.08) +
-              '"/>',
-          )
-          .join("")
-      : "";
-    const progressFill =
-      focus === 9 && layer !== 2
-        ? '<g clip-path="url(#blockJClip)"><rect x="651" y="611" width="' +
-          progW +
-          '" height="88" fill="' +
-          color +
-          '" opacity=".42"/></g>'
-        : "";
-    const assetsSvg = showAssets
-      ? INVERTERS.map(
-          ([x, y]) =>
-            '<rect x="' +
-            (x - 6) +
-            '" y="' +
-            (y - 6) +
-            '" width="12" height="12" rx="2" fill="#ffd24a" stroke="#111" stroke-width="1.5"/>',
-        ).join("") +
-        CULVERTS.map(
-          ([x, y]) =>
-            '<circle cx="' +
-            x +
-            '" cy="' +
-            y +
-            '" r="6" fill="#2cd4ff" stroke="#08101b" stroke-width="1.5"/>',
-        ).join("") +
-        OBSERVATIONS.map(
-          ([x, y, c]) =>
-            '<circle cx="' +
-            x +
-            '" cy="' +
-            y +
-            '" r="11" fill="' +
-            c +
-            '" fill-opacity=".28"/><circle cx="' +
-            x +
-            '" cy="' +
-            y +
-            '" r="5.5" fill="' +
-            c +
-            '" stroke="#fff" stroke-width="1.8"/>',
-        ).join("")
-      : "";
-    const aerialSvg =
-      (layer === 2 || step === 0 || step === 1) && focus === 9
-        ? '<path d="M664 556H978V596H664V637H978V677H664V718H978V758H664" fill="none" stroke="#96fff1" stroke-width="2" stroke-dasharray="7 5" class="surveyline"/><ellipse cx="909" cy="656" rx="48" ry="30" fill="#ff983358" stroke="#ffaf65" stroke-width="2" stroke-dasharray="4 3"/>'
-        : "";
-    svg.innerHTML =
-      '<defs><clipPath id="blockJClip"><path d="' +
-      blocks[9].path +
-      '"/></clipPath><pattern id="hatch" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(35)"><rect width="9" height="9" fill="' +
-      color +
-      '" opacity=".22"/><path d="M1 0V9" stroke="' +
-      color +
-      '" stroke-width="2.2" opacity=".62"/></pattern></defs>' +
-      blockPaths +
-      progressFill +
-      assetsSvg +
-      aerialSvg;
-    L.svgOverlay(svg, [
-      [0, 0],
-      [1411, 2216],
-    ]).addTo(group);
-    const label = (x: number, y: number, html: string, cls: string) =>
-      L.marker(coord(x, y), {
-        icon: L.divIcon({ html, className: cls, iconSize: [0, 0] }),
-        interactive: false,
-        keyboard: false,
-      }).addTo(group);
-    if (showLabels) {
-      blocks.forEach((b, i) => {
-        if (i !== focus && ![11, 14].includes(i))
-          label(b.x, b.y, "<span>" + b.name + "</span>", "blockLabel");
-      });
-    }
-    const b = blocks[focus];
-    label(
-      b.x,
-      b.y,
-      '<div style="--accent:' +
-        color +
-        '"><i></i><b>Block ' +
-        b.name +
-        "</b><small>" +
-        (step < 0 ? b.acres + " acres" : workflow[step][2]) +
-        "</small></div>",
-      "blockMarker",
-    );
-    if (layer === 0 && focus === 9)
-      label(
-        944,
-        664,
-        "<span>" +
-          (step === 3 ? "+4 ac logged" : step === 5 ? "Signed report" : "Crew log") +
-          "</span>",
-        "mapCrew",
-      );
-    if ((layer === 2 || step === 0) && focus === 9)
-      label(915, 642, "<span>Overgrowth alert</span>", "mapCrew");
-    return () => {
-      group.remove();
-    };
-  }, [layer, focus, step, showBoundary, showLabels, showAssets, color]);
-  return (
-    <>
-      <div className="geo" ref={box} />
-      <div className="zoom">
-        <Tool label="Zoom in" onClick={() => mapRef.current?.zoomIn()}>
-          <Plus />
-        </Tool>
-        <Tool label="Zoom out" onClick={() => mapRef.current?.zoomOut()}>
-          <Minus />
-        </Tool>
-        <Tool
-          label="Recenter map"
-          onClick={() => mapRef.current?.setView(coord(723, 647), 0.3)}
-        >
-          <Focus />
-        </Tool>
-      </div>
-    </>
-  );
-}
-
-function StepSurfaceCard({ step }: { step: number }) {
-  const meta = [
-    { app: "Aerial Survey", badge: "Overgrowth alert", color: "#49e2c5", icon: Drone },
-    { app: "Management Dashboard", badge: "Review & assign", color: "#549fff", icon: Monitor },
-    { app: "Mobile Field App", badge: "Dispatched", color: "#ff6633", icon: Smartphone },
-    { app: "Mobile Field App", badge: "Daily Metrics", color: "#ff6633", icon: HardHat },
-    { app: "Spatial Map Engine", badge: "Synced", color: "#549fff", icon: MapIcon },
-    { app: "Management Dashboard", badge: "Approved", color: "#49e2c5", icon: FileCheck2 },
-    { app: "Client Portal", badge: "Published", color: "#49e2c5", icon: PanelsTopLeft },
-  ][step];
-  const Icon = meta.icon;
-  return (
-    <motion.div
-      className="surfaceCard"
-      key={step}
-      style={theme(meta.color)}
-      initial={{ opacity: 0, y: -8 }}
-      animate={{ opacity: 1, y: 0 }}
-    >
-      <div className="surfaceHead">
-        <Icon size={15} />
-        <span>{meta.app}</span>
-        <b>{meta.badge}</b>
-      </div>
-      {step === 0 && (
-        <div className="surfaceBody">
-          <strong>Block J · Vegetation Flag</strong>
-          <small>Drone RGB + multispectral pass detected overgrowth along east row.</small>
-          <div className="surfaceTagRow">
-            <i>East perimeter</i>
-            <i>Ready for review</i>
-          </div>
-        </div>
-      )}
-      {step === 1 && (
-        <div className="surfaceBody">
-          <strong>Supervisor Queue · Tupelo</strong>
-          <div className="surfaceKV">
-            <span>Issue</span>
-            <b>Block J overgrowth</b>
-          </div>
-          <div className="surfaceKV">
-            <span>Action</span>
-            <b style={{ color: "#ff8c61" }}>Assign → Crew A</b>
-          </div>
-        </div>
-      )}
-      {step === 2 && (
-        <div className="surfaceBody">
-          <div className="miniAppPill">Tupelo Solar Site</div>
-          <strong>Block J · Work Order</strong>
-          <small>Target pin sent to offline mobile map · 32 ac total block.</small>
-        </div>
-      )}
-      {step === 3 && (
-        <div className="surfaceBody">
-          <strong>Submitted metrics · Dec 26</strong>
-          <div className="surfaceMetrics">
-            <div>
-              <b>+4 ac</b>
-              <small>Mowed</small>
-            </div>
-            <div>
-              <b>1 photo</b>
-              <small>GPS tagged</small>
-            </div>
-          </div>
-        </div>
-      )}
-      {step === 4 && (
-        <div className="surfaceBody">
-          <strong>Block J Coverage Updated</strong>
-          <div className="surfaceKV">
-            <span>Progress</span>
-            <b>12 → 16 / 32 ac (50%)</b>
-          </div>
-          <div className="surfaceProg">
-            <i style={{ width: "50%" }} />
-          </div>
-        </div>
-      )}
-      {step === 5 && (
-        <div className="surfaceBody">
-          <strong>Evidence Checklist</strong>
-          <div className="surfaceChecks">
-            <span>
-              <Check size={12} /> GPS match
-            </span>
-            <span>
-              <Check size={12} /> Field photo
-            </span>
-            <span>
-              <Check size={12} /> Signed PDF
-            </span>
-          </div>
-        </div>
-      )}
-      {step === 6 && (
-        <div className="surfaceBody">
-          <strong>Tupelo Solar · Block J</strong>
-          <small>Approved field report &amp; updated map coverage now live for client.</small>
-          <div className="surfaceTagRow">
-            <i className="green">Visible in portal</i>
-          </div>
-        </div>
-      )}
-    </motion.div>
-  );
-}
-
-function Intelligence() {
-  const [layer, setLayer] = useState(1),
-    [step, setStep] = useState(-1),
-    [playing, play] = useState(false),
-    [focus, setFocus] = useState(9),
-    [signal, tick] = useState(0),
-    [gallery, show] = useState(false),
-    [showBoundary, setBoundary] = useState(true),
-    [showLabels, setLabels] = useState(true),
-    [showAssets, setAssets] = useState(true);
-  const phase = layers[layer];
-  function jump(i: number) {
-    setFocus(9);
-    setStep(i);
-    if (i >= 0) setLayer(Number(workflow[i][3]));
-    if (i < 0 || i === 6) play(false);
-  }
-  useEffect(() => {
-    if (playing && !gallery) {
-      const id = setTimeout(() => jump(step + 1), 3800);
-      return () => clearTimeout(id);
-    }
-  }, [step, playing, gallery]);
-  function toggle() {
-    if (step < 0 || step === 6) {
-      jump(0);
-      play(true);
-    } else play(!playing);
-  }
-  return (
-    <div className="intelligence" style={theme(phase.color)}>
-      <Geo
-        layer={layer}
-        step={step}
-        focus={focus}
-        signal={signal}
-        showBoundary={showBoundary}
-        showLabels={showLabels}
-        showAssets={showAssets}
-      />
-      <div className="vignette" />
-      {step >= 0 && <StepSurfaceCard step={step} />}
-      <div className="mapIntro">
-        <h1>
-          Connecting fieldwork, <br />
-          maps and aerial <br />
-          intelligence
-        </h1>
-        <div className="layers">
-          {layers.map((l, i) => {
-            const I = layerIcons[i];
-            return (
-              <button
-                key={l.name}
-                style={theme(l.color)}
-                aria-pressed={layer === i}
-                onClick={() => {
-                  setLayer(i);
-                  jump(-1);
-                  setFocus(9);
-                  tick(0);
-                }}
-              >
-                <I />
-                {l.name}
-                <small>{l.status}</small>
-              </button>
-            );
-          })}
-        </div>
-        <p>{phase.details}</p>
-        <button className="actionPill mt-3" onClick={() => show(true)}>
-          <Smartphone size={15} />
-          View original map prototype
-          <ArrowUpRight size={15} />
-        </button>
-      </div>
-      <div className="mapLocation">
-        <MapPin size={18} />
-        Tupelo Solar · 337 ac <span>/</span>
-        <label>
-          <Search size={16} />
-          <select
-            aria-label="Find site block"
-            value={focus}
-            onChange={(e) => {
-              jump(-1);
-              setFocus(+e.target.value);
-              e.target.blur();
-              tick((i) => i + 1);
-            }}
-          >
-            {blocks.map((b, i) => (
-              <option key={i} value={i}>
-                Block {b.name}
-              </option>
-            ))}
-          </select>
-          <ChevronDown size={15} />
-        </label>
-      </div>
-      <div className="mapToggles">
-        <button
-          aria-pressed={showBoundary}
-          onClick={() => setBoundary(!showBoundary)}
-        >
-          <i style={{ background: "#ff6633" }} />
-          Boundary
-        </button>
-        <button aria-pressed={showLabels} onClick={() => setLabels(!showLabels)}>
-          <i style={{ background: "#549fff" }} />
-          Labels
-        </button>
-        <button aria-pressed={showAssets} onClick={() => setAssets(!showAssets)}>
-          <i style={{ background: "#ffd24a" }} />
-          Assets
-        </button>
-      </div>
-      <div className="mapLegend">
-        <span>
-          <i style={{ background: "#ff6633" }} /> Panel block
-        </span>
-        <span>
-          <i className="sq" style={{ background: "#ffd24a" }} /> Inverter
-        </span>
-        <span>
-          <i style={{ background: "#2cd4ff" }} /> Culvert
-        </span>
-        <span>
-          <i style={{ background: "#ffaa33" }} /> Observation
-        </span>
-        <span>
-          <i style={{ background: "#49e2c5" }} /> Survey
-        </span>
-      </div>
-      <div className="workflow">
-        <button
-          className="play"
-          aria-label={playing ? "Pause workflow" : "Play workflow"}
-          onClick={toggle}
-        >
-          {playing ? (
-            <Pause />
-          ) : step === 6 ? (
-            <RotateCcw />
-          ) : (
-            <Play fill="currentColor" />
-          )}
-        </button>
-        <div className="grow">
-          <div className="kicker">
-            Simulated workflow{" "}
-            {step >= 0 ? " /  " + fmt(step + 1) + " of 07" : ""}
-          </div>
-          <div className="workflowTitle" aria-live="polite">
-            {step < 0 ? "Play the Block J workflow" : workflow[step][0]}
-          </div>
-          <div className="muted">
-            {step < 0
-              ? "Follow a drone finding through to client visibility."
-              : workflow[step][1]}
-          </div>
-        </div>
-        <div className="acre">
-          <small>Block J</small>
-          <b>{step >= 4 ? 16 : 12}</b> / 32 acres
-          <div>
-            <motion.span animate={{ width: step >= 4 ? "50%" : "37.5%" }} />
-          </div>
-        </div>
-        <div className="flex gap-2">
-          <Tool
-            label="Previous step"
-            disabled={step < 0}
-            onClick={() => {
-              play(false);
-              jump(step - 1);
-            }}
-          >
-            <ChevronLeft />
-          </Tool>
-          <Tool
-            label="Next step"
-            disabled={step === 6}
-            onClick={() => {
-              play(false);
-              jump(step + 1);
-            }}
-          >
-            <ChevronRight />
-          </Tool>
-        </div>
-        <div className="timelineDots">
-          {workflow.map((w, i) => (
-            <button
-              aria-label={"Step " + (i + 1) + " " + w[0]}
-              title={String(w[0])}
-              key={i}
-              onClick={() => {
-                play(false);
-                jump(i);
-              }}
-              className={step >= i ? "done" : ""}
-            />
-          ))}
-        </div>
-      </div>
-      <small className="credit">
-        Esri World Imagery · Vantor · FDEP · Utility Vision map prototype
-      </small>
-      {gallery && <Gallery group={3} start={0} close={() => show(false)} />}
-    </div>
-  );
-}
-
 function Roadmap() {
   const [track, set] = useState(1),
     t = tracks[track];
   return (
     <div className="page roadmap">
-      <Title i={5} />
+      <Title i={4} />
       <p className="subtitle">
         We can build the SaaS foundation and subscriptions together while the
         drone team aligns on what they need.
@@ -2421,7 +1553,7 @@ function App() {
     if (i === 0) setSpeaker(false);
   }
   function next() {
-    if (slide < 5) go(slide + 1);
+    if (slide < 4) go(slide + 1);
   }
   function prev() {
     if (slide > 0) go(slide - 1);
@@ -2479,13 +1611,13 @@ function App() {
         setHelp(!help);
         return;
       }
-      if (+k > 0 && +k <= 6) {
+      if (+k > 0 && +k <= 5) {
         go(+k - 1);
         return;
       }
       if (overview || help) return;
       if (k === "home") go(0);
-      if (k === "end") go(5);
+      if (k === "end") go(4);
       if (k === " " && e.target instanceof HTMLButtonElement) return;
       if (["arrowright", "pagedown", " "].includes(k)) {
         e.preventDefault();
@@ -2522,7 +1654,6 @@ function App() {
                 <Product />,
                 <Architecture />,
                 <Commercial />,
-                <Intelligence />,
                 <Roadmap />,
               ][slide]
             }
@@ -2532,9 +1663,12 @@ function App() {
           <button
             className="wordmark"
             onClick={() => go(0)}
-            aria-label="Utility Vision"
+            aria-label="UtilityVision"
           >
-            <img src={media["wordmark.png"]} alt="Utility Vision" />
+            <Logo />
+            <span>
+              Utility<em>Vision</em>
+            </span>
           </button>
           <div className="chapter" aria-live="polite">
             {chapters[slide]}
@@ -2568,7 +1702,7 @@ function App() {
         </header>
         <footer>
           <div className="counter">
-            {fmt(slide + 1)} <span>/ 06</span>
+            {fmt(slide + 1)} <span>/ 05</span>
           </div>
           <div className="pagination">
             {titles.map((t, i) => (
@@ -2586,7 +1720,7 @@ function App() {
             <Tool label="Previous" onClick={prev} disabled={slide === 0}>
               <ArrowLeft />
             </Tool>
-            <Tool label="Next" onClick={next} disabled={slide === 5}>
+            <Tool label="Next" onClick={next} disabled={slide === 4}>
               <ArrowRight />
             </Tool>
           </div>
@@ -2595,7 +1729,7 @@ function App() {
           <aside className="notes">
             <div className="flex items-center justify-between">
               <span className="kicker">
-                Presenter notes · {fmt(slide + 1)} / 06
+                Presenter notes · {fmt(slide + 1)} / 05
               </span>
               <Tool label="Hide notes" onClick={() => setSpeaker(false)}>
                 <X />
@@ -2623,7 +1757,6 @@ function App() {
                 Smartphone,
                 Layers3,
                 SquareStack,
-                MapIcon,
                 ChartNoAxesCombined,
               ][i];
               return (
@@ -2647,7 +1780,7 @@ function App() {
               <h2>Keyboard shortcuts</h2>
               {[
                 ["←   →", "Previous / next slide"],
-                ["1 – 6", "Jump to a slide"],
+                ["1 – 5", "Jump to a slide"],
                 ["N", "Presenter notes"],
                 ["O", "Slide overview"],
                 ["F", "Fullscreen"],
