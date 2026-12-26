@@ -1559,16 +1559,16 @@ h3 {
 
 .serviceMetaBox {
   margin-top: 16px;
-  padding: 18px 18px;
+  padding: 18px 20px;
   border-radius: 14px;
   background: #11131a;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.11);
   border-left: 3px solid var(--accent);
   flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 11px;
+  gap: 12px;
 }
 
 .serviceMetaTop {
@@ -1606,8 +1606,8 @@ h3 {
 }
 
 .deliverables {
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 12px;
 }
 
 .deliverables h3 {
@@ -1616,7 +1616,7 @@ h3 {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #a9b0bc;
-  margin-bottom: 7px;
+  margin-bottom: 8px;
 }
 
 .deliverables ul {
@@ -1625,7 +1625,7 @@ h3 {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 7px;
 }
 
 .deliverables li {

@@ -240,7 +240,7 @@
       "status": "Live",
       "availability": "Live today",
       "color": "#ff6b35",
-      "features": "Capture daily work, track production, manage safety and generate signed reports.",
+      "features": "Daily field logs, safety checks and signed reports.",
       "deliverables": [
         "Offline crew logs, chemical & metric capture",
         "Safety talks, JSAs & equipment inspections",
@@ -269,7 +269,7 @@
       "status": "Proposed",
       "availability": "Target · Q1–Q2 2027",
       "color": "#5ea8ff",
-      "features": "Locate assets, visualize site boundaries and track maintenance progress by block.",
+      "features": "Map assets, boundaries and block-level progress.",
       "deliverables": [
         "Interactive block boundaries & acre progress",
         "Inverter, culvert & site asset pin layers",
@@ -298,7 +298,7 @@
       "status": "Proposed",
       "availability": "Target · Q1–Q2 2027",
       "color": "#48e8cb",
-      "features": "Use drone imagery to assess vegetation, identify overgrowth and monitor site conditions.",
+      "features": "Track vegetation and site conditions by drone.",
       "deliverables": [
         "Orthomosaic flight-path & capture overlays",
         "Overgrowth zone flagging for crew review",
@@ -327,7 +327,7 @@
       "status": "Proposed",
       "availability": "Target · Q2–Q3 2027",
       "color": "#c084fc",
-      "features": "Identify potential equipment issues through thermal imaging and review anomalies by location.",
+      "features": "Spot equipment hotspots and locate anomalies.",
       "deliverables": [
         "Radiometric hotspot detection & ΔT scoring",
         "Block-linked anomaly pins for maintenance",
