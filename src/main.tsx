@@ -578,8 +578,8 @@ function Architecture() {
     positions = [728 - gap, 728, 728 + gap];
   const pillars = [
     {
-      title: "One codebase",
-      desc: "Updates reach everyone at once",
+      title: "Shared Codebase",
+      desc: "Build once, deliver updates across companies",
       color: "#ff6b35",
       icon: (
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -591,8 +591,8 @@ function Architecture() {
       ),
     },
     {
-      title: "Multi-tenancy",
-      desc: "Each company’s data stays private",
+      title: "Data Isolation",
+      desc: "Keep each company’s data private",
       color: "#5ea8ff",
       icon: (
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -605,8 +605,8 @@ function Architecture() {
       ),
     },
     {
-      title: "Your brand & rules",
-      desc: "Custom logo, roles & workflows",
+      title: "Company Customization",
+      desc: "Configure branding, roles and workflows",
       color: "#48e8cb",
       icon: (
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -616,8 +616,8 @@ function Architecture() {
       ),
     },
     {
-      title: "Modular subscriptions",
-      desc: "Turn services on per company",
+      title: "Flexible Subscriptions",
+      desc: "Enable services based on business needs",
       color: "#c8aeff",
       icon: (
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -634,8 +634,8 @@ function Architecture() {
     <div className="page arch">
       <Title i={2} />
       <p className="subtitle">
-        One SaaS platform built with multi-tenancy—every company gets its own
-        private workspace.
+        A multi-tenant SaaS platform where each company manages its own teams,
+        projects and data while sharing the same technology.
       </p>
 
       <div className="saasCanvas">
@@ -1412,7 +1412,6 @@ function Commercial() {
     <div className="page revenue" style={theme(m.color)}>
       <Title i={3}>
         <div className="flex items-center gap-4">
-          <span className="kicker">Proposed service tiers</span>
           <button
             className="actionPill"
             onClick={() => setAuto(!auto)}
@@ -1423,10 +1422,14 @@ function Commercial() {
           </button>
         </div>
       </Title>
+      <p className="subtitle">
+        Companies can start with field reporting and expand into spatial
+        mapping, drone surveys and thermal inspections as their needs evolve.
+      </p>
       <div className="services">
         <div>
-          <div className="kicker">Pick a service</div>
-          <h2>Grow service by service</h2>
+          <div className="kicker">Explore services</div>
+          <h2>What each service offers</h2>
           {models.map((a, i) => {
             const Icon = serviceIcons[i];
             const active = service === i;
@@ -1546,25 +1549,20 @@ function Commercial() {
 }
 
 function Roadmap() {
-  const [track, set] = useState(2),
+  const [track, set] = useState(1),
     t = tracks[track];
-  const waterfall = [
-    ["P1", "Live bugs", "Preempts sprints", "#eef1f6"],
-    ["P2", "Core 1 & 2", "Primary build", "#ff703d"],
-    ["P3a", "Improvements", "Filler queue", "#c8aeff"],
-    ["P3b*", "CEO / AeroTerra", "After sign-off", "#f5b951"],
-  ] as const;
   return (
     <div className="page roadmap">
       <Title i={4} />
       <p className="subtitle">
-        Protect field reliability first, lock drone specs in Q1, and build
-        multi-tenancy into the schema from day one.
+        Our next phase focuses on expanding the platform to support multiple
+        companies, introducing subscription-based services and preparing for
+        drone integration.
       </p>
       <div className="masterRoad">
         <div className="roadLeft">
           <div className="roadHeader">
-            <span>Workstream</span>
+            <span>Proposed Development Priorities</span>
             <div>
               <span>Q1 2027</span>
               <span>Q2 2027</span>
@@ -1574,7 +1572,7 @@ function Roadmap() {
           <div className="trackList">
             {tracks.map((a, i) => (
               <button
-                className={"track " + (a.dashed ? "dashed" : "")}
+                className="track"
                 style={theme(a.color)}
                 aria-pressed={track === i}
                 key={a.id}
@@ -1589,25 +1587,17 @@ function Roadmap() {
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: 1 }}
                     transition={{
-                      duration: 0.65 + i * 0.08,
+                      duration: 0.65 + i * 0.1,
                       ease: "easeOut",
                     }}
                     style={{ width: (a.quarters / 3) * 100 + "%" }}
                   >
                     <span>{a.barLabel}</span>
-                    {a.id === "Track 0" && <ArrowRight size={14} />}
+                    {a.id === "Track 0" && <ArrowRight size={15} />}
                   </motion.div>
                 </div>
               </button>
             ))}
-          </div>
-          <div className="specGateBar">
-            <span className="gateTag">Priority Gate</span>
-            <p>
-              <strong>Drone-to-UV Spec-Lock:</strong> Kyle, Nate, Quang &amp;
-              Savannah (+ Gavin) lock tier deliverables, processing pipeline,
-              ingestion &amp; map UX before coding Project 1A views.
-            </p>
           </div>
         </div>
 
@@ -1622,42 +1612,21 @@ function Roadmap() {
           >
             <div className="detailTop">
               <span className="kicker">{t.id}</span>
-              <span className="gatePill">{t.gate}</span>
+              <span className="gatePill">{t.when}</span>
             </div>
-            <h3>{t.when}</h3>
+            <h3>{t.name}</h3>
             <List rows={t.scope} />
             <div className="detailFoot">
               <div>
-                <small>Team &amp; Lead</small>
-                <p>{t.owners}</p>
+                <small>What we need</small>
+                <p>{t.needs}</p>
               </div>
-              {"outcome" in t && t.outcome && (
-                <div>
-                  <small>Outcome</small>
-                  <p>{t.outcome}</p>
-                </div>
-              )}
+              <div>
+                <small>Expected outcome</small>
+                <p>{t.outcome}</p>
+              </div>
             </div>
           </motion.div>
-
-          <div className="execRules">
-            <div className="archRule">
-              <LockKeyhole size={14} />
-              <span>
-                <strong>Upfront rule:</strong> Attach Project 1 tiers to Project
-                2’s <code>Company ID</code> from day one — zero rework later.
-              </span>
-            </div>
-            <div className="waterfallGrid">
-              {waterfall.map(([code, label, note, col]) => (
-                <div key={code} style={theme(col)}>
-                  <b>{code}</b>
-                  <strong>{label}</strong>
-                  <span>{note}</span>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
       </div>
     </div>

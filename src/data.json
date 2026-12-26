@@ -2,9 +2,8 @@
   "titles": [
     "Utility Vision as a SaaS Platform",
     "A working foundation at Wick’d",
-    "One platform for multiple companies",
-    "Service subscriptions on one platform",
-    "Our path to a commercial SaaS product"
+    "Scaling Utility Vision Beyond Wick’d",
+    "Services That Grow With Your Business",
   ],
   "chapters": [
     "The vision",
@@ -162,12 +161,12 @@
   ],
   "models": [
     {
-      "name": "Field Ops",
+      "name": "Field Operations",
       "title": "Daily field activity",
       "label": "Sample daily field report",
-      "badge": "Field Ops",
+      "badge": "Field Operations",
       "color": "#ff6633",
-      "features": "Offline daily logs, mowing and chemical tracking, GPS routes, safety checks and signed reports.",
+      "features": "Capture daily work, track production, manage safety and generate signed reports.",
       "kpis": [
         [
           "98.4%",
@@ -184,12 +183,12 @@
       ]
     },
     {
-      "name": "Spatial",
+      "name": "Spatial Intelligence",
       "title": "Site & block progress",
       "label": "Sample spatial report",
-      "badge": "Spatial",
+      "badge": "Spatial Intelligence",
       "color": "#5ea8ff",
-      "features": "Site maps built with spatial intelligence—block progress, equipment locations and easy exports.",
+      "features": "Locate assets, visualize site boundaries and track maintenance progress by block.",
       "kpis": [
         [
           "337 ac",
@@ -206,12 +205,12 @@
       ]
     },
     {
-      "name": "Aerial",
+      "name": "Aerial Intelligence",
       "title": "Drone vegetation check",
       "label": "Sample aerial report",
-      "badge": "Aerial",
+      "badge": "Aerial Intelligence",
       "color": "#48e8cb",
-      "features": "Drone flights that spot overgrowth early and turn aerial imagery into simple compliance maps.",
+      "features": "Use drone imagery to assess vegetation, identify overgrowth and monitor site conditions.",
       "kpis": [
         [
           "94%",
@@ -228,12 +227,12 @@
       ]
     },
     {
-      "name": "Thermal",
+      "name": "Thermal Inspections",
       "title": "Thermal panel check",
       "label": "Sample thermal report",
-      "badge": "Thermal imaging",
+      "badge": "Thermal Inspections",
       "color": "#ff7a47",
-      "features": "Thermal imaging that flags warm spots on solar panels so inspectors know where to look first.",
+      "features": "Identify potential equipment issues through thermal imaging and review anomalies by location.",
       "kpis": [
         [
           "99.2%",
@@ -273,103 +272,63 @@
   "tracks": [
     {
       "id": "Track 0",
-      "name": "Core App Stability & Bugs",
-      "when": "Continuous",
-      "gate": "Active · Top priority",
-      "start": 0,
+      "name": "Platform Stability & Improvements",
+      "when": "Ongoing",
       "quarters": 3,
-      "dashed": false,
-      "barLabel": "Continuous · Always first",
+      "barLabel": "Ongoing",
       "color": "#eef1f6",
-      "owners": "Engineering · Coord: Savannah",
       "scope": [
-        "Protect daily logs, photo uploads & offline sync",
-        "Preempts active feature sprints when crews are impacted"
-      ]
-    },
-    {
-      "id": "Project 1A",
-      "name": "Client Portal Tiers & Admin",
-      "when": "Q1 2027",
-      "gate": "Gated on 1B Spec-Lock",
-      "start": 0,
-      "quarters": 1,
-      "dashed": false,
-      "barLabel": "Q1 · Tier UI",
-      "color": "#5ea8ff",
-      "owners": "Engineering · Spec: Savannah, Quang",
-      "scope": [
-        "Internal approval gating before client visibility",
-        "Client UI for Aerial, Thermal & future Acoustic views"
-      ]
-    },
-    {
-      "id": "Project 1B",
-      "name": "Drone Pipeline & Field Ops",
-      "when": "Jan – Q2 2027",
-      "gate": "Discovery & FAA Prep",
-      "start": 0,
-      "quarters": 2,
-      "dashed": false,
-      "barLabel": "Discovery · FAA prep · Pipeline",
-      "color": "#48e8cb",
-      "owners": "Lead: Kyle · Field: Gavin, Andrew · Arch: Quang",
-      "scope": [
-        "Complete FAA licensing prep & stockpile crew flight data",
-        "Lock processing pipeline (3rd-party vs. in-house)"
-      ]
-    },
-    {
-      "id": "Project 2",
-      "name": "Multi-Tenant SaaS & Super Admin",
-      "when": "Q1 – Q3 2027",
-      "gate": "Concurrent Schema",
-      "start": 0,
-      "quarters": 3,
-      "dashed": false,
-      "barLabel": "Schema → Multi-tenant SaaS",
-      "color": "#ff703d",
-      "owners": "Arch: Quang · Ops: Savannah · Engineering",
-      "scope": [
-        "Separate UV Super Admin from Wick’d workspace",
-        "Cross-company analytics, onboarding & support tools"
-      ]
-    },
-    {
-      "id": "Improvements",
-      "name": "UV Improvements List",
-      "when": "Rolling",
-      "gate": "Standby filler queue",
-      "start": 0,
-      "quarters": 3,
-      "dashed": true,
-      "barLabel": "Rolling · Filler queue",
-      "color": "#c8aeff",
-      "owners": "Queue: Savannah · Engineering",
-      "scope": [
-        "Prioritized UX and workflow refinements",
-        "Covers both internal field tools and portal views",
-        "Pulled only when P1 bugs are zero & core builds pause"
-      ],
-      "outcome": "Steady polish without derailing core roadmap velocity."
-    },
-    {
-      "id": "CEO Track",
-      "name": "AeroTerra & CEO Vision",
-      "when": "Jan 2027 & Rolling",
-      "gate": "Direction gate",
-      "start": 0,
-      "quarters": 3,
-      "dashed": true,
-      "barLabel": "Jan gate · Rolling after sign-off",
-      "color": "#f5b951",
-      "owners": "Decision: Nate · Brief: Quang, Savannah",
-      "scope": [
-        "Consolidate AeroTerra umbrella brand (Wick’d, UV, Drones, Civil)",
-        "Add additional CEO-directed company tech tasks",
-        "Enters schedule only after written scope sign-off"
-      ],
-      "outcome": "Clear umbrella web presence aligned with leadership vision."
-    }
-  ]
+        "Improve mobile performance and reliability",
+      "Strengthen offline data synchronization",
+      "Maintain data accuracy across applications",
+      "Resolve bugs and improve existing workflows"
+    ],
+    "needs": "Continuous feedback from field crews and operational teams.",
+    "outcome": "Reliable day-to-day operations as the platform evolves."
+  },
+  {
+    "id": "Project 2",
+    "name": "Multi-Tenant SaaS & Super Admin",
+    "when": "Q1–Q3 2027",
+    "quarters": 3,
+    "barLabel": "Q1–Q3 2027",
+    "color": "#ff703d",
+    "scope": [
+        "Restructure the database for multi-tenancy",
+    "Transition Wick’d into the first company workspace",
+    "Introduce Super Admin and role-based permissions",
+    "Enable company onboarding and licensing"
+  ],
+  "needs": "Agreement on the platform architecture and a tested data migration plan.",
+  "outcome": "New companies can join Utility Vision with their own private workspace, without requiring a separate software deployment."
+},
+{
+  "id": "Project 1A",
+  "name": "Service Subscriptions & Access Control",
+  "when": "Q1 2027",
+  "quarters": 1,
+  "barLabel": "Q1 2027",
+  "color": "#5ea8ff",
+  "scope": [
+    "Enable service activation and upgrades",
+    "Manage client access and permissions",
+    "Introduce internal review and approval workflows"
+  ],
+  "outcome": "Administrators can manage subscriptions and control what clients see directly through the dashboard."
+},
+{
+  "id": "Project 1B",
+  "name": "Drone Integration & Spatial Intelligence",
+  "when": "Q1–Q2 2027",
+  "quarters": 2,
+  "barLabel": "Q1–Q2 2027",
+  "color": "#48e8cb",
+  "scope": [
+    "Evaluate third-party software integrations",
+    "Integrate aerial imagery and geospatial data",
+    "Develop interactive inspection and assessment views"
+  ],
+  "outcome": "Teams can combine aerial insights with field data to identify issues, prioritize maintenance and verify completed work."
+}
+]
 }
