@@ -1803,143 +1803,131 @@ function Roadmap({
         multi-tenancy in parallel.
       </p>
       <div className="masterRoad">
-        <div className="roadLeft">
-          <div className="roadHeader">
-            <div className="roadTitleCell">
-              <span>2027 Workstreams</span>
-              {!printMode && (
-                <button
-                  type="button"
-                  className="actionPill compactPill"
-                  onClick={onToggleLoop}
-                  aria-label={loopPaused ? "Play roadmap loop" : "Pause roadmap loop"}
-                  aria-pressed={!loopPaused}
-                >
-                  {auto ? (
-                    <Pause size={12} />
-                  ) : (
-                    <Play size={12} fill="currentColor" />
-                  )}
-                  {auto ? "Looping" : "Paused"}
-                </button>
-              )}
-            </div>
-            <div className="quarterCols">
-              <span>Q1 2027</span>
-              <span>Q2 2027</span>
-              <span>Q3 2027</span>
-              <span>Q4 2027</span>
-            </div>
+        <div className="roadHeader">
+          <div className="roadTitleCell">
+            <span>2027 Workstreams</span>
+            {!printMode && (
+              <button
+                type="button"
+                className="actionPill compactPill"
+                onClick={onToggleLoop}
+                aria-label={loopPaused ? "Play roadmap loop" : "Pause roadmap loop"}
+                aria-pressed={!loopPaused}
+              >
+                {auto ? (
+                  <Pause size={12} />
+                ) : (
+                  <Play size={12} fill="currentColor" />
+                )}
+                {auto ? "Looping" : "Paused"}
+              </button>
+            )}
           </div>
-          <div className="trackList">
-            {tracks.map((a, i) => {
-              const active = track === i;
-              const sec =
-                "secondaryBar" in a ? a.secondaryBar : undefined;
-              return (
-                <button
-                  type="button"
-                  className={"track" + (sec ? " hasSubLane" : "")}
-                  style={theme(a.color)}
-                  aria-pressed={active}
-                  key={a.id}
-                  onClick={() => set(i)}
-                >
-                  <div className="trackMeta">
-                    <small>{a.id}</small>
-                    <strong>{a.name}</strong>
-                  </div>
-                  <div className="barGrid">
-                    <div className={"barLane" + (sec ? " dual" : "")}>
+          <div className="quarterCols">
+            <span>Q1 2027</span>
+            <span>Q2 2027</span>
+            <span>Q3 2027</span>
+            <span>Q4 2027</span>
+          </div>
+        </div>
+        <div className="trackList">
+          {tracks.map((a, i) => {
+            const active = track === i;
+            const sec =
+              "secondaryBar" in a ? a.secondaryBar : undefined;
+            return (
+              <button
+                type="button"
+                className={"track" + (sec ? " hasSubLane" : "")}
+                style={theme(a.color)}
+                aria-pressed={active}
+                key={a.id}
+                onClick={() => set(i)}
+              >
+                <div className="trackMeta">
+                  <small>{a.id}</small>
+                  <strong>{a.name}</strong>
+                </div>
+                <div className="barGrid">
+                  <div className={"barLane" + (sec ? " dual" : "")}>
+                    <motion.div
+                      className="ganttBar"
+                      initial={reduced ? false : { scaleX: 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{
+                        duration: reduced ? 0 : 0.55 + i * 0.08,
+                        ease: "easeOut",
+                      }}
+                      style={{
+                        marginLeft: (a.startQuarter / 4) * 100 + "%",
+                        width: (a.quarters / 4) * 100 + "%",
+                      }}
+                    >
+                      <span>{a.barLabel}</span>
+                      {a.id === "Track 0" && <ArrowRight size={14} />}
+                    </motion.div>
+                    {sec && (
                       <motion.div
-                        className="ganttBar"
+                        className={
+                          "ganttBar subBar" + (sec.dashed ? " dashed" : "")
+                        }
                         initial={reduced ? false : { scaleX: 0 }}
                         animate={{ scaleX: 1 }}
                         transition={{
-                          duration: reduced ? 0 : 0.55 + i * 0.08,
+                          duration: reduced ? 0 : 0.65,
+                          delay: reduced ? 0 : 0.14,
                           ease: "easeOut",
                         }}
                         style={{
-                          marginLeft: (a.startQuarter / 4) * 100 + "%",
-                          width: (a.quarters / 4) * 100 + "%",
+                          ...theme(sec.color),
+                          marginLeft: (sec.startQuarter / 4) * 100 + "%",
+                          width: (sec.quarters / 4) * 100 + "%",
                         }}
                       >
-                        <span>{a.barLabel}</span>
-                        {a.id === "Track 0" && <ArrowRight size={14} />}
+                        <span>{sec.label}</span>
                       </motion.div>
-                      {sec && (
-                        <motion.div
-                          className={
-                            "ganttBar subBar" + (sec.dashed ? " dashed" : "")
-                          }
-                          initial={reduced ? false : { scaleX: 0 }}
-                          animate={{ scaleX: 1 }}
-                          transition={{
-                            duration: reduced ? 0 : 0.65,
-                            delay: reduced ? 0 : 0.14,
-                            ease: "easeOut",
-                          }}
-                          style={{
-                            ...theme(sec.color),
-                            marginLeft: (sec.startQuarter / 4) * 100 + "%",
-                            width: (sec.quarters / 4) * 100 + "%",
-                          }}
-                        >
-                          <span>{sec.label}</span>
-                        </motion.div>
-                      )}
-                    </div>
+                    )}
                   </div>
-                  {active && auto && (
-                    <motion.i
-                      key={track + "-roadbar"}
-                      className="loopProgress"
-                      initial={{ scaleX: 0 }}
-                      animate={{ scaleX: 1 }}
-                      transition={{ duration: 6.5, ease: "linear" }}
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </div>
-          <div className="roadNote">
-            <Flame size={14} color="#c084fc" />
-            <span>
-              <strong>Thermal Inspections</strong> is scheduled under Project
-              1B for <strong>Q2–Q3 2027</strong> pilot validation, ahead of Q4
-              external tenant onboarding.
-            </span>
-          </div>
+                </div>
+                {active && auto && (
+                  <motion.i
+                    key={track + "-roadbar"}
+                    className="loopProgress"
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: 6.5, ease: "linear" }}
+                  />
+                )}
+              </button>
+            );
+          })}
         </div>
 
-        <div className="roadRight">
-          <motion.div
-            className="workDetail"
-            style={theme(t.color)}
-            key={t.id}
-            initial={reduced ? false : { opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.2 }}
-          >
-            <div className="detailTop">
-              <span className="kicker">{t.id}</span>
-              <span className="gatePill">{t.when}</span>
+        <motion.div
+          className="workDetail"
+          style={theme(t.color)}
+          key={t.id}
+          initial={reduced ? false : { opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.2 }}
+        >
+          <div className="detailTop">
+            <span className="kicker">{t.id}</span>
+            <span className="gatePill">{t.when}</span>
+          </div>
+          <h2>{t.name}</h2>
+          <List rows={t.scope} />
+          <div className="detailFoot">
+            <div>
+              <small>Key milestone & inputs</small>
+              <p>{t.needs}</p>
             </div>
-            <h2>{t.name}</h2>
-            <List rows={t.scope} />
-            <div className="detailFoot">
-              <div>
-                <small>Key milestone & inputs</small>
-                <p>{t.needs}</p>
-              </div>
-              <div>
-                <small>Customer outcome</small>
-                <p>{t.outcome}</p>
-              </div>
+            <div>
+              <small>Customer outcome</small>
+              <p>{t.outcome}</p>
             </div>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </div>
     </div>
   );
