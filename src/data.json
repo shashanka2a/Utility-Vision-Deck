@@ -1,0 +1,304 @@
+{
+  "titles": [
+    "Utility Vision as a SaaS Platform",
+    "A working foundation at Wick’d",
+    "One platform for multiple companies",
+    "Two subscription models for Utility Vision",
+    "Connecting fieldwork, maps and aerial intelligence",
+    "Our path to a commercial SaaS product"
+  ],
+  "chapters": [
+    "The vision",
+    "Current product",
+    "Platform architecture",
+    "Commercial opportunity",
+    "Connected operations",
+    "Engineering roadmap"
+  ],
+  "apps": [
+    {
+      "name": "Mobile App",
+      "sub": "Field operations",
+      "icon": "phone",
+      "features": [
+        "Offline field reporting",
+        "Production metrics and chemical logs",
+        "GPS-tagged observations",
+        "Equipment inspections",
+        "Safety talks and job safety analyses",
+        "Digital signatures and daily reports"
+      ],
+      "screens": [
+        "Daily field hub",
+        "Compliance calendar",
+        "Job safety analysis",
+        "Daily metrics",
+        "Chemical application",
+        "Signed daily report"
+      ]
+    },
+    {
+      "name": "Management Dashboard",
+      "sub": "Operations management",
+      "icon": "dashboard",
+      "features": [
+        "Project and employee management",
+        "Operational analytics",
+        "Safety and incident management",
+        "Scheduling and weather",
+        "Automated PDF reporting",
+        "Company settings"
+      ],
+      "screens": [
+        "Activity feed",
+        "Activity filters",
+        "Project directory",
+        "Daily reports",
+        "Insights",
+        "New project"
+      ]
+    },
+    {
+      "name": "Client Portal",
+      "sub": "Client visibility",
+      "icon": "portal",
+      "features": [
+        "Site overview and maintenance history",
+        "Interactive site maps",
+        "Site health and observations",
+        "Photo galleries",
+        "Client communication"
+      ],
+      "screens": [
+        "Site overview",
+        "Information request",
+        "Issue history",
+        "Photo gallery",
+        "Reports",
+        "Project map"
+      ]
+    }
+  ],
+  "companies": [
+    {
+      "name": "Wick’d",
+      "color": "#ff6633",
+      "project": "Tupelo Solar",
+      "client": "Site owner",
+      "access": "Crew lead · submit field logs",
+      "settings": "Safety review required"
+    },
+    {
+      "name": "Company 2",
+      "color": "#569bff",
+      "project": "North Ridge",
+      "client": "Regional utility",
+      "access": "Supervisor · approve reports",
+      "settings": "Weekly client summary"
+    },
+    {
+      "name": "Company 3",
+      "color": "#48dfbf",
+      "project": "River Bend",
+      "client": "Solar operator",
+      "access": "Client · approved reports only",
+      "settings": "Photo approval required"
+    },
+    {
+      "name": "Company 4",
+      "color": "#c0a1ff",
+      "project": "No projects yet",
+      "client": "No clients yet",
+      "access": "Company admin · invite team",
+      "settings": "Default settings"
+    }
+  ],
+  "admin": [
+    "Onboard or offboard companies",
+    "Manage subscriptions",
+    "Control feature access",
+    "Review platform usage",
+    "Support customers and resolve issues",
+    "Manage accounts and licenses"
+  ],
+  "models": [
+    {
+      "name": "Base",
+      "title": "Site health",
+      "label": "Approved activity",
+      "features": "Field reporting, approved photos, schedules and site health."
+    },
+    {
+      "name": "Spatial",
+      "title": "Block-level progress",
+      "label": "Spatial report",
+      "features": "Map assets, track progress by block and export geospatial reports."
+    },
+    {
+      "name": "Aerial",
+      "title": "Vegetation survey",
+      "label": "Compliance map",
+      "features": "Inspect drone imagery, analyze vegetation and map compliance."
+    },
+    {
+      "name": "Thermal",
+      "title": "Thermal inspection",
+      "label": "Thermal assessment report",
+      "features": "Inspect a thermal layer and review potential solar anomalies."
+    },
+    {
+      "name": "Future services",
+      "title": "Predictive maintenance",
+      "label": "Inspection outlook",
+      "features": "Combine acoustic assessments and LiDAR with maintenance forecasts."
+    }
+  ],
+  "layers": [
+    {
+      "name": "Field Operations",
+      "status": "Available today",
+      "color": "#ff6633",
+      "details": "Daily logs, completed acreage, field observations, photos and signed reports."
+    },
+    {
+      "name": "Spatial Intelligence",
+      "status": "Prototype",
+      "color": "#549fff",
+      "details": "Search assets, check boundaries and review work by block. GPS verification and coverage history are part of the prototype vision."
+    },
+    {
+      "name": "Aerial Intelligence",
+      "status": "Future concept",
+      "color": "#49e2c5",
+      "details": "Review drone surveys, RGB and multispectral imagery, thermal anomalies and vegetation compliance. Digital twins could help predict maintenance."
+    }
+  ],
+  "workflow": [
+    [
+      "Drone flags vegetation",
+      "A survey identifies overgrowth in Block J.",
+      "Drone survey",
+      2
+    ],
+    [
+      "Supervisor reviews the finding",
+      "The supervisor checks the image and assigns the affected area.",
+      "Supervisor",
+      2
+    ],
+    [
+      "Crew receives the location",
+      "The field worker opens the mapped work area on the mobile app.",
+      "Location sent",
+      1
+    ],
+    [
+      "Crew mows four acres",
+      "The crew records the work and attaches a field photo.",
+      "4 acres logged",
+      0
+    ],
+    [
+      "Block progress updates",
+      "Four completed acres bring the total from 12 to 16 of 32 acres.",
+      "Progress synced",
+      1
+    ],
+    [
+      "Supervisor reviews evidence",
+      "The supervisor checks the location, photo and signed report before approval.",
+      "Evidence reviewed",
+      0
+    ],
+    [
+      "Client sees approved work",
+      "The portal shows the approved report and updated coverage for Block J.",
+      "Client portal",
+      1
+    ]
+  ],
+  "tracks": [
+    {
+      "id": "Track 0",
+      "name": "Protect existing operations",
+      "when": "Continuous priority",
+      "quarters": 3,
+      "color": "#ebedf2",
+      "scope": [
+        "Mobile reliability",
+        "Offline synchronization",
+        "Data accuracy",
+        "Performance and bug fixes"
+      ],
+      "needs": "Ongoing crew feedback and testing under field conditions.",
+      "outcome": "Crews can keep working throughout the transition."
+    },
+    {
+      "id": "Project 2",
+      "name": "SaaS architecture and Super Admin",
+      "when": "Proposed Q1–Q3 2027",
+      "quarters": 3,
+      "color": "#ff6633",
+      "scope": [
+        "Multi-tenant database and data isolation",
+        "Migrate Wick’d as Company 1",
+        "Super Admin, roles and permissions",
+        "Company onboarding and licensing"
+      ],
+      "needs": "Leadership approval, a company data model and tested migration safeguards.",
+      "outcome": "A second company can join without a separate software deployment."
+    },
+    {
+      "id": "Project 1A",
+      "name": "Client subscriptions and administration",
+      "when": "Proposed Q1 2027",
+      "quarters": 1,
+      "color": "#549fff",
+      "scope": [
+        "Subscription management",
+        "Configurable feature access",
+        "Internal review and approval",
+        "Curated client content"
+      ],
+      "needs": "Agreement on company IDs, permissions and who approves client content.",
+      "outcome": "Admins can change client access without an engineering release."
+    },
+    {
+      "id": "Project 1B",
+      "name": "Drone and spatial integration",
+      "when": "Discovery and development · Q1–Q2 2027",
+      "quarters": 2,
+      "color": "#49e2c5",
+      "scope": [
+        "Processing workflows",
+        "Sample files and formats",
+        "Geospatial integration",
+        "Assessment displays and future automation"
+      ],
+      "needs": "Nate, Kyle, Quang and Savannah define deliverables, sample data, user experience and integration requirements before development.",
+      "outcome": "A validated path from a survey file to an actionable site assessment."
+    }
+  ],
+  "decisions": [
+    [
+      "Approve the SaaS direction",
+      "Make Wick’d the first company on a multi-tenant Utility Vision platform."
+    ],
+    [
+      "Authorize foundational engineering",
+      "Begin database restructuring, company isolation, Super Admin and subscription infrastructure."
+    ],
+    [
+      "Finalize the drone product vision",
+      "Nate, Kyle, Quang and Savannah define deliverables, sample data, user experience and integration requirements before drone development begins."
+    ]
+  ],
+  "notes": [
+    "I’m Shashank, the developer behind Utility Vision. I want to start with a decision that will shape how I build the next version. Imagine a crew working at this site. They know what they did today. Their supervisor needs to know where it happened, and the site owner wants to know what needs attention next. We already solve part of that problem for Wick’d. Now imagine a different contractor at a second site with its own crews and clients. Can we serve them with the same software? I believe we can. That’s the opportunity behind field operations, spatial intelligence and, eventually, aerial intelligence.",
+    "I’ll keep the product tour short. This is what we already have at Wick’d. A crew member can record work offline, enter production numbers and sign a daily report. Once the device syncs, management can review activity and safety information in the dashboard. Clients have a place to see their site history, photos and reports. The important part for me as the developer is that these three applications already share cloud infrastructure. We have 30 tables and 317 columns behind them. I want to preserve that investment and change how we organize access so another company can use the same product.",
+    "Today the software assumes one company. I’ll switch to the proposed design. Multi-tenancy simply means that companies share the software while each has a private workspace. Wick’d becomes the first. I’ll add another company. It starts empty, with its own administrator, permissions and branding. Selecting a different company here illustrates the separation. In production I would enforce that separation in the database and every request, then test that one company can’t read another’s records. Our Super Admin would manage subscriptions, support and licenses. We could maintain one product and deliver improvements to every company, while each stays in control of its own business.",
+    "I see two potential sources of recurring business. Utility Vision could license the software to contractors, solar operators and other utility service companies. We could configure the subscription around employees, project capacity, storage and modules. The second opportunity belongs to those companies. They could sell additional services to their own clients through the portal. Watch what happens when I select Thermal. The client now sees an inspection layer and an assessment report. Once we build that capability, an administrator could grant access without asking me to ship another version. These are proposals. We still need to validate what buyers value and how to package it.",
+    "I’ll play one simulated example at Tupelo. Today a crew can log acreage and sign a report. The searchable map is a prototype. The drone survey is a future concept. Imagine the drone flags vegetation in Block J. A supervisor reviews the image and sends the location to a worker. The crew mows four acres. That takes coverage from twelve to sixteen of the block’s thirty-two acres. The supervisor reviews the evidence before the result reaches the client. The value is that everyone can follow one issue from the first sign of trouble to a verified outcome. The next step is agreeing on what survey data we actually need.",
+    "I’ll keep mobile reliability, offline sync and data accuracy as continuous priorities. My proposed 2027 plan starts the company architecture and client access work together in Q1. We can begin those while the drone team defines requirements. Before drone-specific development, I need representative files and a clear picture of the assessment a client should receive. I’m asking for three decisions today. Approve Wick’d as our first tenant, authorize the foundational engineering, and have Nate, Kyle, Quang and Savannah finalize the drone product vision. As I build, I’ll keep asking whether each decision prepares us to serve our second, tenth and hundredth company."
+  ]
+}
