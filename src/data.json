@@ -1,17 +1,17 @@
 {
   "titles": [
     "Utility Vision as a SaaS Platform",
-    "A Working Foundation at Wick’d",
-    "Scaling Utility Vision Beyond Wick’d",
-    "Modular Services on One Platform",
-    "2027 Product & Engineering Roadmap"
+    "A Working Foundation",
+    "Scaling Utility Vision",
+    "Modular Services",
+    "2027 Product Roadmap"
   ],
   "chapters": [
     "The vision",
     "Current product",
     "Platform architecture",
     "Service offerings",
-    "Engineering roadmap"
+    "Product roadmap"
   ],
   "apps": [
     {
@@ -85,8 +85,8 @@
   ],
   "companies": [
     {
-      "name": "Wick’d",
-      "code": "W",
+      "name": "Solar Services Co.",
+      "code": "SS",
       "tier": "Tenant 01 · Flagship customer",
       "color": "#ff6b35",
       "roles": "Admin · Crews · Clients",
@@ -101,7 +101,7 @@
       ],
       "controls": "Custom brand · Safety reviews",
       "storage": "Isolated DB & media",
-      "schema": "tenant_wickd",
+      "schema": "tenant_services",
       "roleMatrix": [
         {
           "role": "Company Admin",
@@ -123,10 +123,10 @@
         }
       ],
       "sampleTables": [
-        "tenant_wickd.sites",
-        "tenant_wickd.daily_logs",
-        "tenant_wickd.chemical_apps",
-        "tenant_wickd.signed_reports"
+        "tenant_services.sites",
+        "tenant_services.daily_logs",
+        "tenant_services.chemical_apps",
+        "tenant_services.signed_reports"
       ]
     },
     {
