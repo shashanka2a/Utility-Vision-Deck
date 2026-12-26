@@ -2631,7 +2631,6 @@ li svg {
 /* Slide 4 — Service Offerings (30/70 Grid, Fixed Height, #FF6633 Accent) */
 .page.revenue {
   --o: #ff6633;
-  inset: 118px 70px 96px;
   display: flex;
   flex-direction: column;
 }

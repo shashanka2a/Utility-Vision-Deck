@@ -313,6 +313,7 @@
         "Manage client access and permissions",
         "Introduce internal review and approval workflows"
       ],
+      "needs": "Defined service offerings, subscription tiers and client visibility rules.",
       "outcome": "Administrators can manage subscriptions and control what clients see directly through the dashboard."
     },
     {
@@ -327,6 +328,7 @@
         "Integrate aerial imagery and geospatial data",
         "Develop interactive inspection and assessment views"
       ],
+      "needs": "Finalized use cases, sample drone datasets, processing tools and approved interface designs.",
       "outcome": "Teams can combine aerial insights with field data to identify issues, prioritize maintenance and verify completed work."
     }
   ]
