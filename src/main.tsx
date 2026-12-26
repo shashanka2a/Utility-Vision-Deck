@@ -465,8 +465,8 @@ function Product() {
             <>
               <Laptop
                 src={pictures[1][0]}
-                alt="Management Dashboard activity"
-                caption="Management Dashboard"
+                alt="Dashboard activity"
+                caption="Dashboard"
                 className="flankLeft"
                 onClick={() => setGalleryGroup(1)}
               />
@@ -618,11 +618,6 @@ function Architecture() {
           <ArrowUpRight className="ml-auto rootArrow" size={20} />
         </button>
 
-        <div className="isolationPill">
-          <LockKeyhole size={13} />
-          Multi-tenancy · Private company data
-        </div>
-
         <AnimatePresence>
           {positions.map((x, i) => {
             const a = companies[i];
@@ -719,7 +714,7 @@ const PREVIEW_BLOCKS = [
   { name: "J", acres: "16/32", x: 825, y: 654, p: blocks[9].path, label: true },
   { name: "I", acres: "31 ac", x: 826, y: 749, p: blocks[8].path, label: false },
   { name: "K", acres: "9 ac", x: 1090, y: 600, p: blocks[10].path, label: true },
-  { name: "M", acres: "21 ac", x: 1216, y: 690, p: blocks[12].path, label: true },
+  { name: "M", acres: "21 ac", x: 1216, y: 676, p: blocks[12].path, label: true },
   { name: "N", acres: "16 ac", x: 1372, y: 600, p: blocks[13].path, label: true },
 ];
 
@@ -1400,9 +1395,8 @@ function Commercial() {
         </button>
       </Title>
       <p className="subtitle">
-        Companies can offer field reporting as a core subscription and expand
-        client access to spatial intelligence, drone surveys and thermal
-        inspections.
+        Start with core field reporting, then unlock spatial intelligence, drone
+        surveys and thermal inspections as add-on subscriptions.
       </p>
       <div className="services">
         <div className="servicesNav">
@@ -1421,13 +1415,13 @@ function Commercial() {
                 onClick={() => select(i)}
               >
                 <Icon size={20} />
-                <span>{a.name}</span>
+                <span className="svcLabel">{a.name}</span>
                 <em className={"svcStatus " + (isCore ? "live" : "proposed")}>
                   {isCore ? "Live" : "Proposed"}
                 </em>
                 <i className="svcCheck">{active && <Check size={13} />}</i>
                 {active && auto && !report && !reduced && (
-                  <motion.span
+                  <motion.i
                     key={service + "-bar"}
                     className="loopProgress"
                     initial={{ scaleX: 0 }}

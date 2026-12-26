@@ -845,55 +845,6 @@ h3 {
 .tenantBox small {
   margin: 0 0 6px;
 }
-.services,
-.software {
-  display: grid;
-  grid-template-columns: 420px 1fr;
-  gap: 85px;
-  margin-top: 52px;
-}
-.services h2 {
-  margin: 12px 0 25px;
-}
-.serviceItem {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  font-size: 21px;
-  width: 100%;
-  height: 63px;
-  border-bottom: 1px solid var(--line);
-  color: #cbccd1;
-  font-weight: 500;
-}
-.serviceItem svg {
-  width: 22px;
-}
-.serviceItem span {
-  margin-left: auto;
-  border: 1px solid #ffffff45;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-}
-.serviceItem[aria-pressed="true"] {
-  color: white;
-}
-.serviceItem[aria-pressed="true"] > svg {
-  color: var(--o);
-}
-.serviceItem[aria-pressed="true"] span {
-  background: var(--o);
-  border-color: var(--o);
-}
-.serviceDescription {
-  color: #cbccd3;
-  font-size: 21px;
-  line-height: 1.45;
-  margin-top: 24px;
-}
 .mock,
 .config {
   background: #101012;
@@ -2692,7 +2643,6 @@ li svg {
 }
 .revenue .subtitle {
   margin-top: 16px;
-  max-width: 1180px;
   font-size: 22px;
   font-weight: 400;
   line-height: 1.5;
@@ -2736,6 +2686,14 @@ li svg {
   color: #c8ccd4;
   overflow: hidden;
   text-align: left;
+  white-space: nowrap;
+}
+.svcLabel {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .revenue .serviceItem[aria-pressed="true"] {
   color: #ffffff;
